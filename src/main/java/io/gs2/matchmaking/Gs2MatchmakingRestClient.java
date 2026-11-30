@@ -176,6 +176,8 @@ public class Gs2MatchmakingRestClient extends AbstractGs2Client<Gs2MatchmakingRe
                     put("enableCollaborateSeasonRating", request.getEnableCollaborateSeasonRating());
                     put("collaborateSeasonRatingNamespaceId", request.getCollaborateSeasonRatingNamespaceId());
                     put("collaborateSeasonRatingTtl", request.getCollaborateSeasonRatingTtl());
+                    put("enableCollaborateChat", request.getEnableCollaborateChat());
+                    put("collaborateChatNamespaceId", request.getCollaborateChatNamespaceId());
                     put("changeRatingScript", request.getChangeRatingScript() != null ? request.getChangeRatingScript().toJson() : null);
                     put("joinNotification", request.getJoinNotification() != null ? request.getJoinNotification().toJson() : null);
                     put("leaveNotification", request.getLeaveNotification() != null ? request.getLeaveNotification().toJson() : null);
@@ -437,6 +439,8 @@ public class Gs2MatchmakingRestClient extends AbstractGs2Client<Gs2MatchmakingRe
                     put("enableCollaborateSeasonRating", request.getEnableCollaborateSeasonRating());
                     put("collaborateSeasonRatingNamespaceId", request.getCollaborateSeasonRatingNamespaceId());
                     put("collaborateSeasonRatingTtl", request.getCollaborateSeasonRatingTtl());
+                    put("enableCollaborateChat", request.getEnableCollaborateChat());
+                    put("collaborateChatNamespaceId", request.getCollaborateChatNamespaceId());
                     put("changeRatingScript", request.getChangeRatingScript() != null ? request.getChangeRatingScript().toJson() : null);
                     put("joinNotification", request.getJoinNotification() != null ? request.getJoinNotification().toJson() : null);
                     put("leaveNotification", request.getLeaveNotification() != null ? request.getLeaveNotification().toJson() : null);

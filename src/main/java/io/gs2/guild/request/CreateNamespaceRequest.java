@@ -52,6 +52,8 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
     private ScriptSetting leaveGuildScript;
     private ScriptSetting changeRoleScript;
     private ScriptSetting deleteGuildScript;
+    private String enableCollaborateChat;
+    private String collaborateChatNamespaceId;
     private LogSetting logSetting;
 	public String getName() {
 		return name;
@@ -236,6 +238,26 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
 		this.deleteGuildScript = deleteGuildScript;
 		return this;
 	}
+	public String getEnableCollaborateChat() {
+		return enableCollaborateChat;
+	}
+	public void setEnableCollaborateChat(String enableCollaborateChat) {
+		this.enableCollaborateChat = enableCollaborateChat;
+	}
+	public CreateNamespaceRequest withEnableCollaborateChat(String enableCollaborateChat) {
+		this.enableCollaborateChat = enableCollaborateChat;
+		return this;
+	}
+	public String getCollaborateChatNamespaceId() {
+		return collaborateChatNamespaceId;
+	}
+	public void setCollaborateChatNamespaceId(String collaborateChatNamespaceId) {
+		this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+	}
+	public CreateNamespaceRequest withCollaborateChatNamespaceId(String collaborateChatNamespaceId) {
+		this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -270,6 +292,8 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
             .withLeaveGuildScript(data.get("leaveGuildScript") == null || data.get("leaveGuildScript").isNull() ? null : ScriptSetting.fromJson(data.get("leaveGuildScript")))
             .withChangeRoleScript(data.get("changeRoleScript") == null || data.get("changeRoleScript").isNull() ? null : ScriptSetting.fromJson(data.get("changeRoleScript")))
             .withDeleteGuildScript(data.get("deleteGuildScript") == null || data.get("deleteGuildScript").isNull() ? null : ScriptSetting.fromJson(data.get("deleteGuildScript")))
+            .withEnableCollaborateChat(data.get("enableCollaborateChat") == null || data.get("enableCollaborateChat").isNull() ? null : data.get("enableCollaborateChat").asText())
+            .withCollaborateChatNamespaceId(data.get("collaborateChatNamespaceId") == null || data.get("collaborateChatNamespaceId").isNull() ? null : data.get("collaborateChatNamespaceId").asText())
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")));
     }
 
@@ -294,6 +318,8 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
                 put("leaveGuildScript", getLeaveGuildScript() != null ? getLeaveGuildScript().toJson() : null);
                 put("changeRoleScript", getChangeRoleScript() != null ? getChangeRoleScript().toJson() : null);
                 put("deleteGuildScript", getDeleteGuildScript() != null ? getDeleteGuildScript().toJson() : null);
+                put("enableCollaborateChat", getEnableCollaborateChat());
+                put("collaborateChatNamespaceId", getCollaborateChatNamespaceId());
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
             }}
         );

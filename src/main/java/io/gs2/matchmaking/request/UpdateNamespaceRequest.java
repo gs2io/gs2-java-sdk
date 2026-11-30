@@ -50,6 +50,8 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
     private String enableCollaborateSeasonRating;
     private String collaborateSeasonRatingNamespaceId;
     private Integer collaborateSeasonRatingTtl;
+    private String enableCollaborateChat;
+    private String collaborateChatNamespaceId;
     private ScriptSetting changeRatingScript;
     private NotificationSetting joinNotification;
     private NotificationSetting leaveNotification;
@@ -219,6 +221,26 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
 		this.collaborateSeasonRatingTtl = collaborateSeasonRatingTtl;
 		return this;
 	}
+	public String getEnableCollaborateChat() {
+		return enableCollaborateChat;
+	}
+	public void setEnableCollaborateChat(String enableCollaborateChat) {
+		this.enableCollaborateChat = enableCollaborateChat;
+	}
+	public UpdateNamespaceRequest withEnableCollaborateChat(String enableCollaborateChat) {
+		this.enableCollaborateChat = enableCollaborateChat;
+		return this;
+	}
+	public String getCollaborateChatNamespaceId() {
+		return collaborateChatNamespaceId;
+	}
+	public void setCollaborateChatNamespaceId(String collaborateChatNamespaceId) {
+		this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+	}
+	public UpdateNamespaceRequest withCollaborateChatNamespaceId(String collaborateChatNamespaceId) {
+		this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+		return this;
+	}
 	public ScriptSetting getChangeRatingScript() {
 		return changeRatingScript;
 	}
@@ -301,6 +323,8 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
             .withEnableCollaborateSeasonRating(data.get("enableCollaborateSeasonRating") == null || data.get("enableCollaborateSeasonRating").isNull() ? null : data.get("enableCollaborateSeasonRating").asText())
             .withCollaborateSeasonRatingNamespaceId(data.get("collaborateSeasonRatingNamespaceId") == null || data.get("collaborateSeasonRatingNamespaceId").isNull() ? null : data.get("collaborateSeasonRatingNamespaceId").asText())
             .withCollaborateSeasonRatingTtl(data.get("collaborateSeasonRatingTtl") == null || data.get("collaborateSeasonRatingTtl").isNull() ? null : data.get("collaborateSeasonRatingTtl").intValue())
+            .withEnableCollaborateChat(data.get("enableCollaborateChat") == null || data.get("enableCollaborateChat").isNull() ? null : data.get("enableCollaborateChat").asText())
+            .withCollaborateChatNamespaceId(data.get("collaborateChatNamespaceId") == null || data.get("collaborateChatNamespaceId").isNull() ? null : data.get("collaborateChatNamespaceId").asText())
             .withChangeRatingScript(data.get("changeRatingScript") == null || data.get("changeRatingScript").isNull() ? null : ScriptSetting.fromJson(data.get("changeRatingScript")))
             .withJoinNotification(data.get("joinNotification") == null || data.get("joinNotification").isNull() ? null : NotificationSetting.fromJson(data.get("joinNotification")))
             .withLeaveNotification(data.get("leaveNotification") == null || data.get("leaveNotification").isNull() ? null : NotificationSetting.fromJson(data.get("leaveNotification")))
@@ -328,6 +352,8 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
                 put("enableCollaborateSeasonRating", getEnableCollaborateSeasonRating());
                 put("collaborateSeasonRatingNamespaceId", getCollaborateSeasonRatingNamespaceId());
                 put("collaborateSeasonRatingTtl", getCollaborateSeasonRatingTtl());
+                put("enableCollaborateChat", getEnableCollaborateChat());
+                put("collaborateChatNamespaceId", getCollaborateChatNamespaceId());
                 put("changeRatingScript", getChangeRatingScript() != null ? getChangeRatingScript().toJson() : null);
                 put("joinNotification", getJoinNotification() != null ? getJoinNotification().toJson() : null);
                 put("leaveNotification", getLeaveNotification() != null ? getLeaveNotification().toJson() : null);

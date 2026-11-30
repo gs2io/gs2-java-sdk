@@ -46,6 +46,8 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	private String enableCollaborateSeasonRating;
 	private String collaborateSeasonRatingNamespaceId;
 	private Integer collaborateSeasonRatingTtl;
+	private String enableCollaborateChat;
+	private String collaborateChatNamespaceId;
 	private ScriptSetting changeRatingScript;
 	private NotificationSetting joinNotification;
 	private NotificationSetting leaveNotification;
@@ -228,6 +230,26 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		this.collaborateSeasonRatingTtl = collaborateSeasonRatingTtl;
 		return this;
 	}
+	public String getEnableCollaborateChat() {
+		return enableCollaborateChat;
+	}
+	public void setEnableCollaborateChat(String enableCollaborateChat) {
+		this.enableCollaborateChat = enableCollaborateChat;
+	}
+	public Namespace withEnableCollaborateChat(String enableCollaborateChat) {
+		this.enableCollaborateChat = enableCollaborateChat;
+		return this;
+	}
+	public String getCollaborateChatNamespaceId() {
+		return collaborateChatNamespaceId;
+	}
+	public void setCollaborateChatNamespaceId(String collaborateChatNamespaceId) {
+		this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+	}
+	public Namespace withCollaborateChatNamespaceId(String collaborateChatNamespaceId) {
+		this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+		return this;
+	}
 	public ScriptSetting getChangeRatingScript() {
 		return changeRatingScript;
 	}
@@ -341,6 +363,8 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
             .withEnableCollaborateSeasonRating(data.get("enableCollaborateSeasonRating") == null || data.get("enableCollaborateSeasonRating").isNull() ? null : data.get("enableCollaborateSeasonRating").asText())
             .withCollaborateSeasonRatingNamespaceId(data.get("collaborateSeasonRatingNamespaceId") == null || data.get("collaborateSeasonRatingNamespaceId").isNull() ? null : data.get("collaborateSeasonRatingNamespaceId").asText())
             .withCollaborateSeasonRatingTtl(data.get("collaborateSeasonRatingTtl") == null || data.get("collaborateSeasonRatingTtl").isNull() ? null : data.get("collaborateSeasonRatingTtl").intValue())
+            .withEnableCollaborateChat(data.get("enableCollaborateChat") == null || data.get("enableCollaborateChat").isNull() ? null : data.get("enableCollaborateChat").asText())
+            .withCollaborateChatNamespaceId(data.get("collaborateChatNamespaceId") == null || data.get("collaborateChatNamespaceId").isNull() ? null : data.get("collaborateChatNamespaceId").asText())
             .withChangeRatingScript(data.get("changeRatingScript") == null || data.get("changeRatingScript").isNull() ? null : ScriptSetting.fromJson(data.get("changeRatingScript")))
             .withJoinNotification(data.get("joinNotification") == null || data.get("joinNotification").isNull() ? null : NotificationSetting.fromJson(data.get("joinNotification")))
             .withLeaveNotification(data.get("leaveNotification") == null || data.get("leaveNotification").isNull() ? null : NotificationSetting.fromJson(data.get("leaveNotification")))
@@ -372,6 +396,8 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
                 put("enableCollaborateSeasonRating", getEnableCollaborateSeasonRating());
                 put("collaborateSeasonRatingNamespaceId", getCollaborateSeasonRatingNamespaceId());
                 put("collaborateSeasonRatingTtl", getCollaborateSeasonRatingTtl());
+                put("enableCollaborateChat", getEnableCollaborateChat());
+                put("collaborateChatNamespaceId", getCollaborateChatNamespaceId());
                 put("changeRatingScript", getChangeRatingScript() != null ? getChangeRatingScript().toJson() : null);
                 put("joinNotification", getJoinNotification() != null ? getJoinNotification().toJson() : null);
                 put("leaveNotification", getLeaveNotification() != null ? getLeaveNotification().toJson() : null);
@@ -411,6 +437,8 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
         result = prime * result + ((this.enableCollaborateSeasonRating == null) ? 0 : this.enableCollaborateSeasonRating.hashCode());
         result = prime * result + ((this.collaborateSeasonRatingNamespaceId == null) ? 0 : this.collaborateSeasonRatingNamespaceId.hashCode());
         result = prime * result + ((this.collaborateSeasonRatingTtl == null) ? 0 : this.collaborateSeasonRatingTtl.hashCode());
+        result = prime * result + ((this.enableCollaborateChat == null) ? 0 : this.enableCollaborateChat.hashCode());
+        result = prime * result + ((this.collaborateChatNamespaceId == null) ? 0 : this.collaborateChatNamespaceId.hashCode());
         result = prime * result + ((this.changeRatingScript == null) ? 0 : this.changeRatingScript.hashCode());
         result = prime * result + ((this.joinNotification == null) ? 0 : this.joinNotification.hashCode());
         result = prime * result + ((this.leaveNotification == null) ? 0 : this.leaveNotification.hashCode());
@@ -515,6 +543,16 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		if (collaborateSeasonRatingTtl == null) {
 			return other.collaborateSeasonRatingTtl == null;
 		} else if (!collaborateSeasonRatingTtl.equals(other.collaborateSeasonRatingTtl)) {
+			return false;
+		}
+		if (enableCollaborateChat == null) {
+			return other.enableCollaborateChat == null;
+		} else if (!enableCollaborateChat.equals(other.enableCollaborateChat)) {
+			return false;
+		}
+		if (collaborateChatNamespaceId == null) {
+			return other.collaborateChatNamespaceId == null;
+		} else if (!collaborateChatNamespaceId.equals(other.collaborateChatNamespaceId)) {
 			return false;
 		}
 		if (changeRatingScript == null) {

@@ -48,6 +48,8 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	private ScriptSetting leaveGuildScript;
 	private ScriptSetting changeRoleScript;
 	private ScriptSetting deleteGuildScript;
+	private String enableCollaborateChat;
+	private String collaborateChatNamespaceId;
 	private LogSetting logSetting;
 	private Long createdAt;
 	private Long updatedAt;
@@ -245,6 +247,26 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		this.deleteGuildScript = deleteGuildScript;
 		return this;
 	}
+	public String getEnableCollaborateChat() {
+		return enableCollaborateChat;
+	}
+	public void setEnableCollaborateChat(String enableCollaborateChat) {
+		this.enableCollaborateChat = enableCollaborateChat;
+	}
+	public Namespace withEnableCollaborateChat(String enableCollaborateChat) {
+		this.enableCollaborateChat = enableCollaborateChat;
+		return this;
+	}
+	public String getCollaborateChatNamespaceId() {
+		return collaborateChatNamespaceId;
+	}
+	public void setCollaborateChatNamespaceId(String collaborateChatNamespaceId) {
+		this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+	}
+	public Namespace withCollaborateChatNamespaceId(String collaborateChatNamespaceId) {
+		this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -310,6 +332,8 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
             .withLeaveGuildScript(data.get("leaveGuildScript") == null || data.get("leaveGuildScript").isNull() ? null : ScriptSetting.fromJson(data.get("leaveGuildScript")))
             .withChangeRoleScript(data.get("changeRoleScript") == null || data.get("changeRoleScript").isNull() ? null : ScriptSetting.fromJson(data.get("changeRoleScript")))
             .withDeleteGuildScript(data.get("deleteGuildScript") == null || data.get("deleteGuildScript").isNull() ? null : ScriptSetting.fromJson(data.get("deleteGuildScript")))
+            .withEnableCollaborateChat(data.get("enableCollaborateChat") == null || data.get("enableCollaborateChat").isNull() ? null : data.get("enableCollaborateChat").asText())
+            .withCollaborateChatNamespaceId(data.get("collaborateChatNamespaceId") == null || data.get("collaborateChatNamespaceId").isNull() ? null : data.get("collaborateChatNamespaceId").asText())
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
@@ -338,6 +362,8 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
                 put("leaveGuildScript", getLeaveGuildScript() != null ? getLeaveGuildScript().toJson() : null);
                 put("changeRoleScript", getChangeRoleScript() != null ? getChangeRoleScript().toJson() : null);
                 put("deleteGuildScript", getDeleteGuildScript() != null ? getDeleteGuildScript().toJson() : null);
+                put("enableCollaborateChat", getEnableCollaborateChat());
+                put("collaborateChatNamespaceId", getCollaborateChatNamespaceId());
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
@@ -374,6 +400,8 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
         result = prime * result + ((this.leaveGuildScript == null) ? 0 : this.leaveGuildScript.hashCode());
         result = prime * result + ((this.changeRoleScript == null) ? 0 : this.changeRoleScript.hashCode());
         result = prime * result + ((this.deleteGuildScript == null) ? 0 : this.deleteGuildScript.hashCode());
+        result = prime * result + ((this.enableCollaborateChat == null) ? 0 : this.enableCollaborateChat.hashCode());
+        result = prime * result + ((this.collaborateChatNamespaceId == null) ? 0 : this.collaborateChatNamespaceId.hashCode());
         result = prime * result + ((this.logSetting == null) ? 0 : this.logSetting.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
@@ -483,6 +511,16 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		if (deleteGuildScript == null) {
 			return other.deleteGuildScript == null;
 		} else if (!deleteGuildScript.equals(other.deleteGuildScript)) {
+			return false;
+		}
+		if (enableCollaborateChat == null) {
+			return other.enableCollaborateChat == null;
+		} else if (!enableCollaborateChat.equals(other.enableCollaborateChat)) {
+			return false;
+		}
+		if (collaborateChatNamespaceId == null) {
+			return other.collaborateChatNamespaceId == null;
+		} else if (!collaborateChatNamespaceId.equals(other.collaborateChatNamespaceId)) {
 			return false;
 		}
 		if (logSetting == null) {

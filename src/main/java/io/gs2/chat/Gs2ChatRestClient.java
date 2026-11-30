@@ -1438,6 +1438,12 @@ public class Gs2ChatRestClient extends AbstractGs2Client<Gs2ChatRestClient> {
                             return item;
                         }
                     ).collect(Collectors.toList()));
+                    put("verifyActions", request.getVerifyActions() == null ? null :
+                        request.getVerifyActions().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -1708,6 +1714,12 @@ public class Gs2ChatRestClient extends AbstractGs2Client<Gs2ChatRestClient> {
                         }
                     ).collect(Collectors.toList()));
                     put("userId", request.getUserId());
+                    put("verifyActions", request.getVerifyActions() == null ? null :
+                        request.getVerifyActions().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());

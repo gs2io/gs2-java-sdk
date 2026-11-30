@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
+import io.gs2.chat.model.VerifyAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -34,6 +35,7 @@ public class UpdateRoomFromBackendRequest extends Gs2BasicRequest<UpdateRoomFrom
     private String password;
     private List<String> whiteListUserIds;
     private String userId;
+    private List<VerifyAction> verifyActions;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -96,6 +98,16 @@ public class UpdateRoomFromBackendRequest extends Gs2BasicRequest<UpdateRoomFrom
 		this.userId = userId;
 		return this;
 	}
+	public List<VerifyAction> getVerifyActions() {
+		return verifyActions;
+	}
+	public void setVerifyActions(List<VerifyAction> verifyActions) {
+		this.verifyActions = verifyActions;
+	}
+	public UpdateRoomFromBackendRequest withVerifyActions(List<VerifyAction> verifyActions) {
+		this.verifyActions = verifyActions;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -135,6 +147,12 @@ public class UpdateRoomFromBackendRequest extends Gs2BasicRequest<UpdateRoomFrom
                 }
             ).collect(Collectors.toList()))
             .withUserId(data.get("userId") == null || data.get("userId").isNull() ? null : data.get("userId").asText())
+            .withVerifyActions(data.get("verifyActions") == null || data.get("verifyActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("verifyActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return VerifyAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -151,6 +169,12 @@ public class UpdateRoomFromBackendRequest extends Gs2BasicRequest<UpdateRoomFrom
                     }
                 ).collect(Collectors.toList()));
                 put("userId", getUserId());
+                put("verifyActions", getVerifyActions() == null ? null :
+                    getVerifyActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

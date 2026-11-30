@@ -35,6 +35,7 @@ public class Room implements IModel, Serializable, Comparable<Room> {
 	private String metadata;
 	private String password;
 	private List<String> whiteListUserIds;
+	private List<VerifyAction> verifyActions;
 	private Long createdAt;
 	private Long updatedAt;
 	private Long revision;
@@ -98,6 +99,16 @@ public class Room implements IModel, Serializable, Comparable<Room> {
 		this.whiteListUserIds = whiteListUserIds;
 		return this;
 	}
+	public List<VerifyAction> getVerifyActions() {
+		return verifyActions;
+	}
+	public void setVerifyActions(List<VerifyAction> verifyActions) {
+		this.verifyActions = verifyActions;
+	}
+	public Room withVerifyActions(List<VerifyAction> verifyActions) {
+		this.verifyActions = verifyActions;
+		return this;
+	}
 	public Long getCreatedAt() {
 		return createdAt;
 	}
@@ -144,6 +155,12 @@ public class Room implements IModel, Serializable, Comparable<Room> {
                     return item.asText();
                 }
             ).collect(Collectors.toList()))
+            .withVerifyActions(data.get("verifyActions") == null || data.get("verifyActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("verifyActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return VerifyAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
             .withRevision(data.get("revision") == null || data.get("revision").isNull() ? null : data.get("revision").longValue());
@@ -160,6 +177,12 @@ public class Room implements IModel, Serializable, Comparable<Room> {
                 put("whiteListUserIds", getWhiteListUserIds() == null ? null :
                     getWhiteListUserIds().stream().map(item -> {
                         return item;
+                    }
+                ).collect(Collectors.toList()));
+                put("verifyActions", getVerifyActions() == null ? null :
+                    getVerifyActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
                     }
                 ).collect(Collectors.toList()));
                 put("createdAt", getCreatedAt());
@@ -184,6 +207,7 @@ public class Room implements IModel, Serializable, Comparable<Room> {
         result = prime * result + ((this.metadata == null) ? 0 : this.metadata.hashCode());
         result = prime * result + ((this.password == null) ? 0 : this.password.hashCode());
         result = prime * result + ((this.whiteListUserIds == null) ? 0 : this.whiteListUserIds.hashCode());
+        result = prime * result + ((this.verifyActions == null) ? 0 : this.verifyActions.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
         result = prime * result + ((this.revision == null) ? 0 : this.revision.hashCode());
@@ -227,6 +251,11 @@ public class Room implements IModel, Serializable, Comparable<Room> {
 		if (whiteListUserIds == null) {
 			return other.whiteListUserIds == null;
 		} else if (!whiteListUserIds.equals(other.whiteListUserIds)) {
+			return false;
+		}
+		if (verifyActions == null) {
+			return other.verifyActions == null;
+		} else if (!verifyActions.equals(other.verifyActions)) {
 			return false;
 		}
 		if (createdAt == null) {

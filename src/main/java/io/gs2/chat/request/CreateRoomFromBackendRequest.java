@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
+import io.gs2.chat.model.VerifyAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -34,6 +35,7 @@ public class CreateRoomFromBackendRequest extends Gs2BasicRequest<CreateRoomFrom
     private String metadata;
     private String password;
     private List<String> whiteListUserIds;
+    private List<VerifyAction> verifyActions;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -96,6 +98,16 @@ public class CreateRoomFromBackendRequest extends Gs2BasicRequest<CreateRoomFrom
 		this.whiteListUserIds = whiteListUserIds;
 		return this;
 	}
+	public List<VerifyAction> getVerifyActions() {
+		return verifyActions;
+	}
+	public void setVerifyActions(List<VerifyAction> verifyActions) {
+		this.verifyActions = verifyActions;
+	}
+	public CreateRoomFromBackendRequest withVerifyActions(List<VerifyAction> verifyActions) {
+		this.verifyActions = verifyActions;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -135,6 +147,12 @@ public class CreateRoomFromBackendRequest extends Gs2BasicRequest<CreateRoomFrom
                     return item.asText();
                 }
             ).collect(Collectors.toList()))
+            .withVerifyActions(data.get("verifyActions") == null || data.get("verifyActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("verifyActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return VerifyAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -149,6 +167,12 @@ public class CreateRoomFromBackendRequest extends Gs2BasicRequest<CreateRoomFrom
                 put("whiteListUserIds", getWhiteListUserIds() == null ? null :
                     getWhiteListUserIds().stream().map(item -> {
                         return item;
+                    }
+                ).collect(Collectors.toList()));
+                put("verifyActions", getVerifyActions() == null ? null :
+                    getVerifyActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
                     }
                 ).collect(Collectors.toList()));
                 put("timeOffsetToken", getTimeOffsetToken());
