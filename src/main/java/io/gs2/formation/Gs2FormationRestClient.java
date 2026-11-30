@@ -5260,6 +5260,100 @@ public class Gs2FormationRestClient extends AbstractGs2Client<Gs2FormationRestCl
         return resultAsyncResult[0].getResult();
     }
 
+    class SetFormWithVerifyTask extends Gs2RestSessionTask<SetFormWithVerifyResult> {
+        private SetFormWithVerifyRequest request;
+
+        public SetFormWithVerifyTask(
+            SetFormWithVerifyRequest request,
+            AsyncAction<AsyncResult<SetFormWithVerifyResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public SetFormWithVerifyResult parse(JsonNode data) {
+            return SetFormWithVerifyResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "formation")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/mold/{moldModelName}/form/{index}/verify";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{moldModelName}", this.request.getMoldModelName() == null || this.request.getMoldModelName().length() == 0 ? "null" : String.valueOf(this.request.getMoldModelName()));
+            url = url.replace("{index}", this.request.getIndex() == null  ? "null" : String.valueOf(this.request.getIndex()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("slots", request.getSlots() == null ? null :
+                        request.getSlots().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.PUT)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void setFormWithVerifyAsync(
+            SetFormWithVerifyRequest request,
+            AsyncAction<AsyncResult<SetFormWithVerifyResult>> callback
+    ) {
+        SetFormWithVerifyTask task = new SetFormWithVerifyTask(request, callback);
+        session.execute(task);
+    }
+
+    public SetFormWithVerifyResult setFormWithVerify(
+            SetFormWithVerifyRequest request
+    ) {
+        final AsyncResult<SetFormWithVerifyResult>[] resultAsyncResult = new AsyncResult[]{null};
+        setFormWithVerifyAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class AcquireActionsToFormPropertiesTask extends Gs2RestSessionTask<AcquireActionsToFormPropertiesResult> {
         private AcquireActionsToFormPropertiesRequest request;
 
@@ -6757,6 +6851,100 @@ public class Gs2FormationRestClient extends AbstractGs2Client<Gs2FormationRestCl
     ) {
         final AsyncResult<SetPropertyFormWithSignatureResult>[] resultAsyncResult = new AsyncResult[]{null};
         setPropertyFormWithSignatureAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class SetPropertyFormWithVerifyTask extends Gs2RestSessionTask<SetPropertyFormWithVerifyResult> {
+        private SetPropertyFormWithVerifyRequest request;
+
+        public SetPropertyFormWithVerifyTask(
+            SetPropertyFormWithVerifyRequest request,
+            AsyncAction<AsyncResult<SetPropertyFormWithVerifyResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public SetPropertyFormWithVerifyResult parse(JsonNode data) {
+            return SetPropertyFormWithVerifyResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "formation")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/property/{propertyFormModelName}/form/{propertyId}/verify";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{propertyFormModelName}", this.request.getPropertyFormModelName() == null || this.request.getPropertyFormModelName().length() == 0 ? "null" : String.valueOf(this.request.getPropertyFormModelName()));
+            url = url.replace("{propertyId}", this.request.getPropertyId() == null || this.request.getPropertyId().length() == 0 ? "null" : String.valueOf(this.request.getPropertyId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("slots", request.getSlots() == null ? null :
+                        request.getSlots().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.PUT)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void setPropertyFormWithVerifyAsync(
+            SetPropertyFormWithVerifyRequest request,
+            AsyncAction<AsyncResult<SetPropertyFormWithVerifyResult>> callback
+    ) {
+        SetPropertyFormWithVerifyTask task = new SetPropertyFormWithVerifyTask(request, callback);
+        session.execute(task);
+    }
+
+    public SetPropertyFormWithVerifyResult setPropertyFormWithVerify(
+            SetPropertyFormWithVerifyRequest request
+    ) {
+        final AsyncResult<SetPropertyFormWithVerifyResult>[] resultAsyncResult = new AsyncResult[]{null};
+        setPropertyFormWithVerifyAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );
