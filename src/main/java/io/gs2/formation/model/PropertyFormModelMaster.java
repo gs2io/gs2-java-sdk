@@ -34,6 +34,8 @@ public class PropertyFormModelMaster implements IModel, Serializable, Comparable
 	private String description;
 	private String metadata;
 	private List<SlotModel> slots;
+	private String enableUniquePropertyId;
+	private String uniquePropertyIdRegex;
 	private Long createdAt;
 	private Long updatedAt;
 	private Long revision;
@@ -87,6 +89,26 @@ public class PropertyFormModelMaster implements IModel, Serializable, Comparable
 		this.slots = slots;
 		return this;
 	}
+	public String getEnableUniquePropertyId() {
+		return enableUniquePropertyId;
+	}
+	public void setEnableUniquePropertyId(String enableUniquePropertyId) {
+		this.enableUniquePropertyId = enableUniquePropertyId;
+	}
+	public PropertyFormModelMaster withEnableUniquePropertyId(String enableUniquePropertyId) {
+		this.enableUniquePropertyId = enableUniquePropertyId;
+		return this;
+	}
+	public String getUniquePropertyIdRegex() {
+		return uniquePropertyIdRegex;
+	}
+	public void setUniquePropertyIdRegex(String uniquePropertyIdRegex) {
+		this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+	}
+	public PropertyFormModelMaster withUniquePropertyIdRegex(String uniquePropertyIdRegex) {
+		this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+		return this;
+	}
 	public Long getCreatedAt() {
 		return createdAt;
 	}
@@ -133,6 +155,8 @@ public class PropertyFormModelMaster implements IModel, Serializable, Comparable
                     return SlotModel.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withEnableUniquePropertyId(data.get("enableUniquePropertyId") == null || data.get("enableUniquePropertyId").isNull() ? null : data.get("enableUniquePropertyId").asText())
+            .withUniquePropertyIdRegex(data.get("uniquePropertyIdRegex") == null || data.get("uniquePropertyIdRegex").isNull() ? null : data.get("uniquePropertyIdRegex").asText())
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
             .withRevision(data.get("revision") == null || data.get("revision").isNull() ? null : data.get("revision").longValue());
@@ -151,6 +175,8 @@ public class PropertyFormModelMaster implements IModel, Serializable, Comparable
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("enableUniquePropertyId", getEnableUniquePropertyId());
+                put("uniquePropertyIdRegex", getUniquePropertyIdRegex());
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
                 put("revision", getRevision());
@@ -172,6 +198,8 @@ public class PropertyFormModelMaster implements IModel, Serializable, Comparable
         result = prime * result + ((this.description == null) ? 0 : this.description.hashCode());
         result = prime * result + ((this.metadata == null) ? 0 : this.metadata.hashCode());
         result = prime * result + ((this.slots == null) ? 0 : this.slots.hashCode());
+        result = prime * result + ((this.enableUniquePropertyId == null) ? 0 : this.enableUniquePropertyId.hashCode());
+        result = prime * result + ((this.uniquePropertyIdRegex == null) ? 0 : this.uniquePropertyIdRegex.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
         result = prime * result + ((this.revision == null) ? 0 : this.revision.hashCode());
@@ -210,6 +238,16 @@ public class PropertyFormModelMaster implements IModel, Serializable, Comparable
 		if (slots == null) {
 			return other.slots == null;
 		} else if (!slots.equals(other.slots)) {
+			return false;
+		}
+		if (enableUniquePropertyId == null) {
+			return other.enableUniquePropertyId == null;
+		} else if (!enableUniquePropertyId.equals(other.enableUniquePropertyId)) {
+			return false;
+		}
+		if (uniquePropertyIdRegex == null) {
+			return other.uniquePropertyIdRegex == null;
+		} else if (!uniquePropertyIdRegex.equals(other.uniquePropertyIdRegex)) {
 			return false;
 		}
 		if (createdAt == null) {

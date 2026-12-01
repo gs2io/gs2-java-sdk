@@ -34,6 +34,8 @@ public class CreateFormModelMasterRequest extends Gs2BasicRequest<CreateFormMode
     private String description;
     private String metadata;
     private List<SlotModel> slots;
+    private String enableUniquePropertyId;
+    private String uniquePropertyIdRegex;
 	public String getNamespaceName() {
 		return namespaceName;
 	}
@@ -84,6 +86,26 @@ public class CreateFormModelMasterRequest extends Gs2BasicRequest<CreateFormMode
 		this.slots = slots;
 		return this;
 	}
+	public String getEnableUniquePropertyId() {
+		return enableUniquePropertyId;
+	}
+	public void setEnableUniquePropertyId(String enableUniquePropertyId) {
+		this.enableUniquePropertyId = enableUniquePropertyId;
+	}
+	public CreateFormModelMasterRequest withEnableUniquePropertyId(String enableUniquePropertyId) {
+		this.enableUniquePropertyId = enableUniquePropertyId;
+		return this;
+	}
+	public String getUniquePropertyIdRegex() {
+		return uniquePropertyIdRegex;
+	}
+	public void setUniquePropertyIdRegex(String uniquePropertyIdRegex) {
+		this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+	}
+	public CreateFormModelMasterRequest withUniquePropertyIdRegex(String uniquePropertyIdRegex) {
+		this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+		return this;
+	}
 
     public static CreateFormModelMasterRequest fromJson(JsonNode data) {
         if (data == null) {
@@ -99,7 +121,9 @@ public class CreateFormModelMasterRequest extends Gs2BasicRequest<CreateFormMode
                     //noinspection Convert2MethodRef
                     return SlotModel.fromJson(item);
                 }
-            ).collect(Collectors.toList()));
+            ).collect(Collectors.toList()))
+            .withEnableUniquePropertyId(data.get("enableUniquePropertyId") == null || data.get("enableUniquePropertyId").isNull() ? null : data.get("enableUniquePropertyId").asText())
+            .withUniquePropertyIdRegex(data.get("uniquePropertyIdRegex") == null || data.get("uniquePropertyIdRegex").isNull() ? null : data.get("uniquePropertyIdRegex").asText());
     }
 
     public JsonNode toJson() {
@@ -115,6 +139,8 @@ public class CreateFormModelMasterRequest extends Gs2BasicRequest<CreateFormMode
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("enableUniquePropertyId", getEnableUniquePropertyId());
+                put("uniquePropertyIdRegex", getUniquePropertyIdRegex());
             }}
         );
     }

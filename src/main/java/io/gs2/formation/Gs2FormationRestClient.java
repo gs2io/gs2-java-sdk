@@ -1415,6 +1415,8 @@ public class Gs2FormationRestClient extends AbstractGs2Client<Gs2FormationRestCl
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("enableUniquePropertyId", request.getEnableUniquePropertyId());
+                    put("uniquePropertyIdRegex", request.getUniquePropertyIdRegex());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -1585,6 +1587,8 @@ public class Gs2FormationRestClient extends AbstractGs2Client<Gs2FormationRestCl
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("enableUniquePropertyId", request.getEnableUniquePropertyId());
+                    put("uniquePropertyIdRegex", request.getUniquePropertyIdRegex());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -2589,6 +2593,8 @@ public class Gs2FormationRestClient extends AbstractGs2Client<Gs2FormationRestCl
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("enableUniquePropertyId", request.getEnableUniquePropertyId());
+                    put("uniquePropertyIdRegex", request.getUniquePropertyIdRegex());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -2759,6 +2765,8 @@ public class Gs2FormationRestClient extends AbstractGs2Client<Gs2FormationRestCl
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("enableUniquePropertyId", request.getEnableUniquePropertyId());
+                    put("uniquePropertyIdRegex", request.getUniquePropertyIdRegex());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
