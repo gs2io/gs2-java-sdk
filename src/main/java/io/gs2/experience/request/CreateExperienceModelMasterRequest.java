@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
+import io.gs2.experience.model.LevelSyncSetting;
 import io.gs2.experience.model.AcquireActionRate;
 
 @SuppressWarnings("serial")
@@ -37,6 +38,7 @@ public class CreateExperienceModelMasterRequest extends Gs2BasicRequest<CreateEx
     private Long defaultRankCap;
     private Long maxRankCap;
     private String rankThresholdName;
+    private LevelSyncSetting levelSync;
     private List<AcquireActionRate> acquireActionRates;
 	public String getNamespaceName() {
 		return namespaceName;
@@ -118,6 +120,16 @@ public class CreateExperienceModelMasterRequest extends Gs2BasicRequest<CreateEx
 		this.rankThresholdName = rankThresholdName;
 		return this;
 	}
+	public LevelSyncSetting getLevelSync() {
+		return levelSync;
+	}
+	public void setLevelSync(LevelSyncSetting levelSync) {
+		this.levelSync = levelSync;
+	}
+	public CreateExperienceModelMasterRequest withLevelSync(LevelSyncSetting levelSync) {
+		this.levelSync = levelSync;
+		return this;
+	}
 	public List<AcquireActionRate> getAcquireActionRates() {
 		return acquireActionRates;
 	}
@@ -142,6 +154,7 @@ public class CreateExperienceModelMasterRequest extends Gs2BasicRequest<CreateEx
             .withDefaultRankCap(data.get("defaultRankCap") == null || data.get("defaultRankCap").isNull() ? null : data.get("defaultRankCap").longValue())
             .withMaxRankCap(data.get("maxRankCap") == null || data.get("maxRankCap").isNull() ? null : data.get("maxRankCap").longValue())
             .withRankThresholdName(data.get("rankThresholdName") == null || data.get("rankThresholdName").isNull() ? null : data.get("rankThresholdName").asText())
+            .withLevelSync(data.get("levelSync") == null || data.get("levelSync").isNull() ? null : LevelSyncSetting.fromJson(data.get("levelSync")))
             .withAcquireActionRates(data.get("acquireActionRates") == null || data.get("acquireActionRates").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("acquireActionRates").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
@@ -161,6 +174,7 @@ public class CreateExperienceModelMasterRequest extends Gs2BasicRequest<CreateEx
                 put("defaultRankCap", getDefaultRankCap());
                 put("maxRankCap", getMaxRankCap());
                 put("rankThresholdName", getRankThresholdName());
+                put("levelSync", getLevelSync() != null ? getLevelSync().toJson() : null);
                 put("acquireActionRates", getAcquireActionRates() == null ? null :
                     getAcquireActionRates().stream().map(item -> {
                         //noinspection Convert2MethodRef

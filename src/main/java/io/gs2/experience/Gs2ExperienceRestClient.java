@@ -1336,6 +1336,7 @@ public class Gs2ExperienceRestClient extends AbstractGs2Client<Gs2ExperienceRest
                     put("defaultRankCap", request.getDefaultRankCap());
                     put("maxRankCap", request.getMaxRankCap());
                     put("rankThresholdName", request.getRankThresholdName());
+                    put("levelSync", request.getLevelSync() != null ? request.getLevelSync().toJson() : null);
                     put("acquireActionRates", request.getAcquireActionRates() == null ? null :
                         request.getAcquireActionRates().stream().map(item -> {
                             //noinspection Convert2MethodRef
@@ -1510,6 +1511,7 @@ public class Gs2ExperienceRestClient extends AbstractGs2Client<Gs2ExperienceRest
                     put("defaultRankCap", request.getDefaultRankCap());
                     put("maxRankCap", request.getMaxRankCap());
                     put("rankThresholdName", request.getRankThresholdName());
+                    put("levelSync", request.getLevelSync() != null ? request.getLevelSync().toJson() : null);
                     put("acquireActionRates", request.getAcquireActionRates() == null ? null :
                         request.getAcquireActionRates().stream().map(item -> {
                             //noinspection Convert2MethodRef
@@ -4051,6 +4053,7 @@ public class Gs2ExperienceRestClient extends AbstractGs2Client<Gs2ExperienceRest
                     put("propertyId", request.getPropertyId());
                     put("rankValue", request.getRankValue());
                     put("multiplyValueSpecifyingQuantity", request.getMultiplyValueSpecifyingQuantity());
+                    put("useEffectiveRank", request.getUseEffectiveRank());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -4143,6 +4146,7 @@ public class Gs2ExperienceRestClient extends AbstractGs2Client<Gs2ExperienceRest
                     put("propertyId", request.getPropertyId());
                     put("rankValue", request.getRankValue());
                     put("multiplyValueSpecifyingQuantity", request.getMultiplyValueSpecifyingQuantity());
+                    put("useEffectiveRank", request.getUseEffectiveRank());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -4903,6 +4907,7 @@ public class Gs2ExperienceRestClient extends AbstractGs2Client<Gs2ExperienceRest
                         }
                     ).collect(Collectors.toList()));
                     put("baseRate", request.getBaseRate());
+                    put("useEffectiveRank", request.getUseEffectiveRank());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -5182,6 +5187,1043 @@ public class Gs2ExperienceRestClient extends AbstractGs2Client<Gs2ExperienceRest
     ) {
         final AsyncResult<VerifyRankCapByStampTaskResult>[] resultAsyncResult = new AsyncResult[]{null};
         verifyRankCapByStampTaskAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class GetLevelSyncTask extends Gs2RestSessionTask<GetLevelSyncResult> {
+        private GetLevelSyncRequest request;
+
+        public GetLevelSyncTask(
+            GetLevelSyncRequest request,
+            AsyncAction<AsyncResult<GetLevelSyncResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public GetLevelSyncResult parse(JsonNode data) {
+            return GetLevelSyncResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/levelSync/{experienceName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{experienceName}", this.request.getExperienceName() == null || this.request.getExperienceName().length() == 0 ? "null" : String.valueOf(this.request.getExperienceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void getLevelSyncAsync(
+            GetLevelSyncRequest request,
+            AsyncAction<AsyncResult<GetLevelSyncResult>> callback
+    ) {
+        GetLevelSyncTask task = new GetLevelSyncTask(request, callback);
+        session.execute(task);
+    }
+
+    public GetLevelSyncResult getLevelSync(
+            GetLevelSyncRequest request
+    ) {
+        final AsyncResult<GetLevelSyncResult>[] resultAsyncResult = new AsyncResult[]{null};
+        getLevelSyncAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class GetLevelSyncByUserIdTask extends Gs2RestSessionTask<GetLevelSyncByUserIdResult> {
+        private GetLevelSyncByUserIdRequest request;
+
+        public GetLevelSyncByUserIdTask(
+            GetLevelSyncByUserIdRequest request,
+            AsyncAction<AsyncResult<GetLevelSyncByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public GetLevelSyncByUserIdResult parse(JsonNode data) {
+            return GetLevelSyncByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/levelSync/{experienceName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{experienceName}", this.request.getExperienceName() == null || this.request.getExperienceName().length() == 0 ? "null" : String.valueOf(this.request.getExperienceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void getLevelSyncByUserIdAsync(
+            GetLevelSyncByUserIdRequest request,
+            AsyncAction<AsyncResult<GetLevelSyncByUserIdResult>> callback
+    ) {
+        GetLevelSyncByUserIdTask task = new GetLevelSyncByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public GetLevelSyncByUserIdResult getLevelSyncByUserId(
+            GetLevelSyncByUserIdRequest request
+    ) {
+        final AsyncResult<GetLevelSyncByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        getLevelSyncByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class SetLevelSyncTask extends Gs2RestSessionTask<SetLevelSyncResult> {
+        private SetLevelSyncRequest request;
+
+        public SetLevelSyncTask(
+            SetLevelSyncRequest request,
+            AsyncAction<AsyncResult<SetLevelSyncResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public SetLevelSyncResult parse(JsonNode data) {
+            return SetLevelSyncResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/levelSync/{experienceName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{experienceName}", this.request.getExperienceName() == null || this.request.getExperienceName().length() == 0 ? "null" : String.valueOf(this.request.getExperienceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("propertyIds", request.getPropertyIds() == null ? null :
+                        request.getPropertyIds().stream().map(item -> {
+                            return item;
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.PUT)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void setLevelSyncAsync(
+            SetLevelSyncRequest request,
+            AsyncAction<AsyncResult<SetLevelSyncResult>> callback
+    ) {
+        SetLevelSyncTask task = new SetLevelSyncTask(request, callback);
+        session.execute(task);
+    }
+
+    public SetLevelSyncResult setLevelSync(
+            SetLevelSyncRequest request
+    ) {
+        final AsyncResult<SetLevelSyncResult>[] resultAsyncResult = new AsyncResult[]{null};
+        setLevelSyncAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class SetLevelSyncByUserIdTask extends Gs2RestSessionTask<SetLevelSyncByUserIdResult> {
+        private SetLevelSyncByUserIdRequest request;
+
+        public SetLevelSyncByUserIdTask(
+            SetLevelSyncByUserIdRequest request,
+            AsyncAction<AsyncResult<SetLevelSyncByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public SetLevelSyncByUserIdResult parse(JsonNode data) {
+            return SetLevelSyncByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/levelSync/{experienceName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{experienceName}", this.request.getExperienceName() == null || this.request.getExperienceName().length() == 0 ? "null" : String.valueOf(this.request.getExperienceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("propertyIds", request.getPropertyIds() == null ? null :
+                        request.getPropertyIds().stream().map(item -> {
+                            return item;
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.PUT)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void setLevelSyncByUserIdAsync(
+            SetLevelSyncByUserIdRequest request,
+            AsyncAction<AsyncResult<SetLevelSyncByUserIdResult>> callback
+    ) {
+        SetLevelSyncByUserIdTask task = new SetLevelSyncByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public SetLevelSyncByUserIdResult setLevelSyncByUserId(
+            SetLevelSyncByUserIdRequest request
+    ) {
+        final AsyncResult<SetLevelSyncByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        setLevelSyncByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class SetLevelSyncCapacityByUserIdTask extends Gs2RestSessionTask<SetLevelSyncCapacityByUserIdResult> {
+        private SetLevelSyncCapacityByUserIdRequest request;
+
+        public SetLevelSyncCapacityByUserIdTask(
+            SetLevelSyncCapacityByUserIdRequest request,
+            AsyncAction<AsyncResult<SetLevelSyncCapacityByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public SetLevelSyncCapacityByUserIdResult parse(JsonNode data) {
+            return SetLevelSyncCapacityByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/levelSync/{experienceName}/capacity";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{experienceName}", this.request.getExperienceName() == null || this.request.getExperienceName().length() == 0 ? "null" : String.valueOf(this.request.getExperienceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("capacity", request.getCapacity());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.PUT)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void setLevelSyncCapacityByUserIdAsync(
+            SetLevelSyncCapacityByUserIdRequest request,
+            AsyncAction<AsyncResult<SetLevelSyncCapacityByUserIdResult>> callback
+    ) {
+        SetLevelSyncCapacityByUserIdTask task = new SetLevelSyncCapacityByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public SetLevelSyncCapacityByUserIdResult setLevelSyncCapacityByUserId(
+            SetLevelSyncCapacityByUserIdRequest request
+    ) {
+        final AsyncResult<SetLevelSyncCapacityByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        setLevelSyncCapacityByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class AddLevelSyncCapacityByUserIdTask extends Gs2RestSessionTask<AddLevelSyncCapacityByUserIdResult> {
+        private AddLevelSyncCapacityByUserIdRequest request;
+
+        public AddLevelSyncCapacityByUserIdTask(
+            AddLevelSyncCapacityByUserIdRequest request,
+            AsyncAction<AsyncResult<AddLevelSyncCapacityByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public AddLevelSyncCapacityByUserIdResult parse(JsonNode data) {
+            return AddLevelSyncCapacityByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/levelSync/{experienceName}/capacity";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{experienceName}", this.request.getExperienceName() == null || this.request.getExperienceName().length() == 0 ? "null" : String.valueOf(this.request.getExperienceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("capacity", request.getCapacity());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void addLevelSyncCapacityByUserIdAsync(
+            AddLevelSyncCapacityByUserIdRequest request,
+            AsyncAction<AsyncResult<AddLevelSyncCapacityByUserIdResult>> callback
+    ) {
+        AddLevelSyncCapacityByUserIdTask task = new AddLevelSyncCapacityByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public AddLevelSyncCapacityByUserIdResult addLevelSyncCapacityByUserId(
+            AddLevelSyncCapacityByUserIdRequest request
+    ) {
+        final AsyncResult<AddLevelSyncCapacityByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        addLevelSyncCapacityByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class SubLevelSyncCapacityTask extends Gs2RestSessionTask<SubLevelSyncCapacityResult> {
+        private SubLevelSyncCapacityRequest request;
+
+        public SubLevelSyncCapacityTask(
+            SubLevelSyncCapacityRequest request,
+            AsyncAction<AsyncResult<SubLevelSyncCapacityResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public SubLevelSyncCapacityResult parse(JsonNode data) {
+            return SubLevelSyncCapacityResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/levelSync/{experienceName}/capacity/sub";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{experienceName}", this.request.getExperienceName() == null || this.request.getExperienceName().length() == 0 ? "null" : String.valueOf(this.request.getExperienceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("capacity", request.getCapacity());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void subLevelSyncCapacityAsync(
+            SubLevelSyncCapacityRequest request,
+            AsyncAction<AsyncResult<SubLevelSyncCapacityResult>> callback
+    ) {
+        SubLevelSyncCapacityTask task = new SubLevelSyncCapacityTask(request, callback);
+        session.execute(task);
+    }
+
+    public SubLevelSyncCapacityResult subLevelSyncCapacity(
+            SubLevelSyncCapacityRequest request
+    ) {
+        final AsyncResult<SubLevelSyncCapacityResult>[] resultAsyncResult = new AsyncResult[]{null};
+        subLevelSyncCapacityAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class SubLevelSyncCapacityByUserIdTask extends Gs2RestSessionTask<SubLevelSyncCapacityByUserIdResult> {
+        private SubLevelSyncCapacityByUserIdRequest request;
+
+        public SubLevelSyncCapacityByUserIdTask(
+            SubLevelSyncCapacityByUserIdRequest request,
+            AsyncAction<AsyncResult<SubLevelSyncCapacityByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public SubLevelSyncCapacityByUserIdResult parse(JsonNode data) {
+            return SubLevelSyncCapacityByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/levelSync/{experienceName}/capacity/sub";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{experienceName}", this.request.getExperienceName() == null || this.request.getExperienceName().length() == 0 ? "null" : String.valueOf(this.request.getExperienceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("capacity", request.getCapacity());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void subLevelSyncCapacityByUserIdAsync(
+            SubLevelSyncCapacityByUserIdRequest request,
+            AsyncAction<AsyncResult<SubLevelSyncCapacityByUserIdResult>> callback
+    ) {
+        SubLevelSyncCapacityByUserIdTask task = new SubLevelSyncCapacityByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public SubLevelSyncCapacityByUserIdResult subLevelSyncCapacityByUserId(
+            SubLevelSyncCapacityByUserIdRequest request
+    ) {
+        final AsyncResult<SubLevelSyncCapacityByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        subLevelSyncCapacityByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DeleteLevelSyncByUserIdTask extends Gs2RestSessionTask<DeleteLevelSyncByUserIdResult> {
+        private DeleteLevelSyncByUserIdRequest request;
+
+        public DeleteLevelSyncByUserIdTask(
+            DeleteLevelSyncByUserIdRequest request,
+            AsyncAction<AsyncResult<DeleteLevelSyncByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DeleteLevelSyncByUserIdResult parse(JsonNode data) {
+            return DeleteLevelSyncByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/levelSync/{experienceName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{experienceName}", this.request.getExperienceName() == null || this.request.getExperienceName().length() == 0 ? "null" : String.valueOf(this.request.getExperienceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.DELETE)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void deleteLevelSyncByUserIdAsync(
+            DeleteLevelSyncByUserIdRequest request,
+            AsyncAction<AsyncResult<DeleteLevelSyncByUserIdResult>> callback
+    ) {
+        DeleteLevelSyncByUserIdTask task = new DeleteLevelSyncByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public DeleteLevelSyncByUserIdResult deleteLevelSyncByUserId(
+            DeleteLevelSyncByUserIdRequest request
+    ) {
+        final AsyncResult<DeleteLevelSyncByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        deleteLevelSyncByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class AddLevelSyncCapacityByStampSheetTask extends Gs2RestSessionTask<AddLevelSyncCapacityByStampSheetResult> {
+        private AddLevelSyncCapacityByStampSheetRequest request;
+
+        public AddLevelSyncCapacityByStampSheetTask(
+            AddLevelSyncCapacityByStampSheetRequest request,
+            AsyncAction<AsyncResult<AddLevelSyncCapacityByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public AddLevelSyncCapacityByStampSheetResult parse(JsonNode data) {
+            return AddLevelSyncCapacityByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/levelSync/capacity/add";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void addLevelSyncCapacityByStampSheetAsync(
+            AddLevelSyncCapacityByStampSheetRequest request,
+            AsyncAction<AsyncResult<AddLevelSyncCapacityByStampSheetResult>> callback
+    ) {
+        AddLevelSyncCapacityByStampSheetTask task = new AddLevelSyncCapacityByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public AddLevelSyncCapacityByStampSheetResult addLevelSyncCapacityByStampSheet(
+            AddLevelSyncCapacityByStampSheetRequest request
+    ) {
+        final AsyncResult<AddLevelSyncCapacityByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        addLevelSyncCapacityByStampSheetAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class SubLevelSyncCapacityByStampTaskTask extends Gs2RestSessionTask<SubLevelSyncCapacityByStampTaskResult> {
+        private SubLevelSyncCapacityByStampTaskRequest request;
+
+        public SubLevelSyncCapacityByStampTaskTask(
+            SubLevelSyncCapacityByStampTaskRequest request,
+            AsyncAction<AsyncResult<SubLevelSyncCapacityByStampTaskResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public SubLevelSyncCapacityByStampTaskResult parse(JsonNode data) {
+            return SubLevelSyncCapacityByStampTaskResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/levelSync/capacity/sub";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampTask", request.getStampTask());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void subLevelSyncCapacityByStampTaskAsync(
+            SubLevelSyncCapacityByStampTaskRequest request,
+            AsyncAction<AsyncResult<SubLevelSyncCapacityByStampTaskResult>> callback
+    ) {
+        SubLevelSyncCapacityByStampTaskTask task = new SubLevelSyncCapacityByStampTaskTask(request, callback);
+        session.execute(task);
+    }
+
+    public SubLevelSyncCapacityByStampTaskResult subLevelSyncCapacityByStampTask(
+            SubLevelSyncCapacityByStampTaskRequest request
+    ) {
+        final AsyncResult<SubLevelSyncCapacityByStampTaskResult>[] resultAsyncResult = new AsyncResult[]{null};
+        subLevelSyncCapacityByStampTaskAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class SetLevelSyncCapacityByStampSheetTask extends Gs2RestSessionTask<SetLevelSyncCapacityByStampSheetResult> {
+        private SetLevelSyncCapacityByStampSheetRequest request;
+
+        public SetLevelSyncCapacityByStampSheetTask(
+            SetLevelSyncCapacityByStampSheetRequest request,
+            AsyncAction<AsyncResult<SetLevelSyncCapacityByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public SetLevelSyncCapacityByStampSheetResult parse(JsonNode data) {
+            return SetLevelSyncCapacityByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/levelSync/capacity/set";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void setLevelSyncCapacityByStampSheetAsync(
+            SetLevelSyncCapacityByStampSheetRequest request,
+            AsyncAction<AsyncResult<SetLevelSyncCapacityByStampSheetResult>> callback
+    ) {
+        SetLevelSyncCapacityByStampSheetTask task = new SetLevelSyncCapacityByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public SetLevelSyncCapacityByStampSheetResult setLevelSyncCapacityByStampSheet(
+            SetLevelSyncCapacityByStampSheetRequest request
+    ) {
+        final AsyncResult<SetLevelSyncCapacityByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        setLevelSyncCapacityByStampSheetAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );

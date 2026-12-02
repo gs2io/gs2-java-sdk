@@ -36,6 +36,7 @@ public class MultiplyAcquireActionsByUserIdRequest extends Gs2BasicRequest<Multi
     private String rateName;
     private List<AcquireAction> acquireActions;
     private Float baseRate;
+    private Boolean useEffectiveRank;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -108,6 +109,16 @@ public class MultiplyAcquireActionsByUserIdRequest extends Gs2BasicRequest<Multi
 		this.baseRate = baseRate;
 		return this;
 	}
+	public Boolean getUseEffectiveRank() {
+		return useEffectiveRank;
+	}
+	public void setUseEffectiveRank(Boolean useEffectiveRank) {
+		this.useEffectiveRank = useEffectiveRank;
+	}
+	public MultiplyAcquireActionsByUserIdRequest withUseEffectiveRank(Boolean useEffectiveRank) {
+		this.useEffectiveRank = useEffectiveRank;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -149,6 +160,7 @@ public class MultiplyAcquireActionsByUserIdRequest extends Gs2BasicRequest<Multi
                 }
             ).collect(Collectors.toList()))
             .withBaseRate(data.get("baseRate") == null || data.get("baseRate").isNull() ? null : data.get("baseRate").floatValue())
+            .withUseEffectiveRank(data.get("useEffectiveRank") == null || data.get("useEffectiveRank").isNull() ? null : data.get("useEffectiveRank").booleanValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -167,6 +179,7 @@ public class MultiplyAcquireActionsByUserIdRequest extends Gs2BasicRequest<Multi
                     }
                 ).collect(Collectors.toList()));
                 put("baseRate", getBaseRate());
+                put("useEffectiveRank", getUseEffectiveRank());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

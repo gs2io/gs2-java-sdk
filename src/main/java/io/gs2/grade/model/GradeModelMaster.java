@@ -35,6 +35,7 @@ public class GradeModelMaster implements IModel, Serializable, Comparable<GradeM
 	private String metadata;
 	private List<DefaultGradeModel> defaultGrades;
 	private String experienceModelId;
+	private String acquireExperienceSuffix;
 	private List<GradeEntryModel> gradeEntries;
 	private List<AcquireActionRate> acquireActionRates;
 	private Long createdAt;
@@ -98,6 +99,16 @@ public class GradeModelMaster implements IModel, Serializable, Comparable<GradeM
 	}
 	public GradeModelMaster withExperienceModelId(String experienceModelId) {
 		this.experienceModelId = experienceModelId;
+		return this;
+	}
+	public String getAcquireExperienceSuffix() {
+		return acquireExperienceSuffix;
+	}
+	public void setAcquireExperienceSuffix(String acquireExperienceSuffix) {
+		this.acquireExperienceSuffix = acquireExperienceSuffix;
+	}
+	public GradeModelMaster withAcquireExperienceSuffix(String acquireExperienceSuffix) {
+		this.acquireExperienceSuffix = acquireExperienceSuffix;
 		return this;
 	}
 	public List<GradeEntryModel> getGradeEntries() {
@@ -167,6 +178,7 @@ public class GradeModelMaster implements IModel, Serializable, Comparable<GradeM
                 }
             ).collect(Collectors.toList()))
             .withExperienceModelId(data.get("experienceModelId") == null || data.get("experienceModelId").isNull() ? null : data.get("experienceModelId").asText())
+            .withAcquireExperienceSuffix(data.get("acquireExperienceSuffix") == null || data.get("acquireExperienceSuffix").isNull() ? null : data.get("acquireExperienceSuffix").asText())
             .withGradeEntries(data.get("gradeEntries") == null || data.get("gradeEntries").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("gradeEntries").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
@@ -198,6 +210,7 @@ public class GradeModelMaster implements IModel, Serializable, Comparable<GradeM
                     }
                 ).collect(Collectors.toList()));
                 put("experienceModelId", getExperienceModelId());
+                put("acquireExperienceSuffix", getAcquireExperienceSuffix());
                 put("gradeEntries", getGradeEntries() == null ? null :
                     getGradeEntries().stream().map(item -> {
                         //noinspection Convert2MethodRef
@@ -232,6 +245,7 @@ public class GradeModelMaster implements IModel, Serializable, Comparable<GradeM
         result = prime * result + ((this.metadata == null) ? 0 : this.metadata.hashCode());
         result = prime * result + ((this.defaultGrades == null) ? 0 : this.defaultGrades.hashCode());
         result = prime * result + ((this.experienceModelId == null) ? 0 : this.experienceModelId.hashCode());
+        result = prime * result + ((this.acquireExperienceSuffix == null) ? 0 : this.acquireExperienceSuffix.hashCode());
         result = prime * result + ((this.gradeEntries == null) ? 0 : this.gradeEntries.hashCode());
         result = prime * result + ((this.acquireActionRates == null) ? 0 : this.acquireActionRates.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
@@ -277,6 +291,11 @@ public class GradeModelMaster implements IModel, Serializable, Comparable<GradeM
 		if (experienceModelId == null) {
 			return other.experienceModelId == null;
 		} else if (!experienceModelId.equals(other.experienceModelId)) {
+			return false;
+		}
+		if (acquireExperienceSuffix == null) {
+			return other.acquireExperienceSuffix == null;
+		} else if (!acquireExperienceSuffix.equals(other.acquireExperienceSuffix)) {
 			return false;
 		}
 		if (gradeEntries == null) {

@@ -1331,6 +1331,7 @@ public class Gs2GradeRestClient extends AbstractGs2Client<Gs2GradeRestClient> {
                         }
                     ).collect(Collectors.toList()));
                     put("experienceModelId", request.getExperienceModelId());
+                    put("acquireExperienceSuffix", request.getAcquireExperienceSuffix());
                     put("gradeEntries", request.getGradeEntries() == null ? null :
                         request.getGradeEntries().stream().map(item -> {
                             //noinspection Convert2MethodRef
@@ -1514,6 +1515,7 @@ public class Gs2GradeRestClient extends AbstractGs2Client<Gs2GradeRestClient> {
                         }
                     ).collect(Collectors.toList()));
                     put("experienceModelId", request.getExperienceModelId());
+                    put("acquireExperienceSuffix", request.getAcquireExperienceSuffix());
                     put("gradeEntries", request.getGradeEntries() == null ? null :
                         request.getGradeEntries().stream().map(item -> {
                             //noinspection Convert2MethodRef

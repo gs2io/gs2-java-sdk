@@ -35,6 +35,7 @@ public class VerifyRankByUserIdRequest extends Gs2BasicRequest<VerifyRankByUserI
     private String propertyId;
     private Long rankValue;
     private Boolean multiplyValueSpecifyingQuantity;
+    private Boolean useEffectiveRank;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -107,6 +108,16 @@ public class VerifyRankByUserIdRequest extends Gs2BasicRequest<VerifyRankByUserI
 		this.multiplyValueSpecifyingQuantity = multiplyValueSpecifyingQuantity;
 		return this;
 	}
+	public Boolean getUseEffectiveRank() {
+		return useEffectiveRank;
+	}
+	public void setUseEffectiveRank(Boolean useEffectiveRank) {
+		this.useEffectiveRank = useEffectiveRank;
+	}
+	public VerifyRankByUserIdRequest withUseEffectiveRank(Boolean useEffectiveRank) {
+		this.useEffectiveRank = useEffectiveRank;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -143,6 +154,7 @@ public class VerifyRankByUserIdRequest extends Gs2BasicRequest<VerifyRankByUserI
             .withPropertyId(data.get("propertyId") == null || data.get("propertyId").isNull() ? null : data.get("propertyId").asText())
             .withRankValue(data.get("rankValue") == null || data.get("rankValue").isNull() ? null : data.get("rankValue").longValue())
             .withMultiplyValueSpecifyingQuantity(data.get("multiplyValueSpecifyingQuantity") == null || data.get("multiplyValueSpecifyingQuantity").isNull() ? null : data.get("multiplyValueSpecifyingQuantity").booleanValue())
+            .withUseEffectiveRank(data.get("useEffectiveRank") == null || data.get("useEffectiveRank").isNull() ? null : data.get("useEffectiveRank").booleanValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -156,6 +168,7 @@ public class VerifyRankByUserIdRequest extends Gs2BasicRequest<VerifyRankByUserI
                 put("propertyId", getPropertyId());
                 put("rankValue", getRankValue());
                 put("multiplyValueSpecifyingQuantity", getMultiplyValueSpecifyingQuantity());
+                put("useEffectiveRank", getUseEffectiveRank());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

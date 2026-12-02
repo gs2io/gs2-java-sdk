@@ -37,6 +37,7 @@ public class ExperienceModelMaster implements IModel, Serializable, Comparable<E
 	private Long defaultRankCap;
 	private Long maxRankCap;
 	private String rankThresholdName;
+	private LevelSyncSetting levelSync;
 	private List<AcquireActionRate> acquireActionRates;
 	private Long createdAt;
 	private Long updatedAt;
@@ -121,6 +122,16 @@ public class ExperienceModelMaster implements IModel, Serializable, Comparable<E
 		this.rankThresholdName = rankThresholdName;
 		return this;
 	}
+	public LevelSyncSetting getLevelSync() {
+		return levelSync;
+	}
+	public void setLevelSync(LevelSyncSetting levelSync) {
+		this.levelSync = levelSync;
+	}
+	public ExperienceModelMaster withLevelSync(LevelSyncSetting levelSync) {
+		this.levelSync = levelSync;
+		return this;
+	}
 	public List<AcquireActionRate> getAcquireActionRates() {
 		return acquireActionRates;
 	}
@@ -175,6 +186,7 @@ public class ExperienceModelMaster implements IModel, Serializable, Comparable<E
             .withDefaultRankCap(data.get("defaultRankCap") == null || data.get("defaultRankCap").isNull() ? null : data.get("defaultRankCap").longValue())
             .withMaxRankCap(data.get("maxRankCap") == null || data.get("maxRankCap").isNull() ? null : data.get("maxRankCap").longValue())
             .withRankThresholdName(data.get("rankThresholdName") == null || data.get("rankThresholdName").isNull() ? null : data.get("rankThresholdName").asText())
+            .withLevelSync(data.get("levelSync") == null || data.get("levelSync").isNull() ? null : LevelSyncSetting.fromJson(data.get("levelSync")))
             .withAcquireActionRates(data.get("acquireActionRates") == null || data.get("acquireActionRates").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("acquireActionRates").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
@@ -197,6 +209,7 @@ public class ExperienceModelMaster implements IModel, Serializable, Comparable<E
                 put("defaultRankCap", getDefaultRankCap());
                 put("maxRankCap", getMaxRankCap());
                 put("rankThresholdName", getRankThresholdName());
+                put("levelSync", getLevelSync() != null ? getLevelSync().toJson() : null);
                 put("acquireActionRates", getAcquireActionRates() == null ? null :
                     getAcquireActionRates().stream().map(item -> {
                         //noinspection Convert2MethodRef
@@ -227,6 +240,7 @@ public class ExperienceModelMaster implements IModel, Serializable, Comparable<E
         result = prime * result + ((this.defaultRankCap == null) ? 0 : this.defaultRankCap.hashCode());
         result = prime * result + ((this.maxRankCap == null) ? 0 : this.maxRankCap.hashCode());
         result = prime * result + ((this.rankThresholdName == null) ? 0 : this.rankThresholdName.hashCode());
+        result = prime * result + ((this.levelSync == null) ? 0 : this.levelSync.hashCode());
         result = prime * result + ((this.acquireActionRates == null) ? 0 : this.acquireActionRates.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
@@ -281,6 +295,11 @@ public class ExperienceModelMaster implements IModel, Serializable, Comparable<E
 		if (rankThresholdName == null) {
 			return other.rankThresholdName == null;
 		} else if (!rankThresholdName.equals(other.rankThresholdName)) {
+			return false;
+		}
+		if (levelSync == null) {
+			return other.levelSync == null;
+		} else if (!levelSync.equals(other.levelSync)) {
 			return false;
 		}
 		if (acquireActionRates == null) {

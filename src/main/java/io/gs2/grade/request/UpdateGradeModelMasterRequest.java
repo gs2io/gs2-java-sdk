@@ -37,6 +37,7 @@ public class UpdateGradeModelMasterRequest extends Gs2BasicRequest<UpdateGradeMo
     private String metadata;
     private List<DefaultGradeModel> defaultGrades;
     private String experienceModelId;
+    private String acquireExperienceSuffix;
     private List<GradeEntryModel> gradeEntries;
     private List<AcquireActionRate> acquireActionRates;
 	public String getNamespaceName() {
@@ -99,6 +100,16 @@ public class UpdateGradeModelMasterRequest extends Gs2BasicRequest<UpdateGradeMo
 		this.experienceModelId = experienceModelId;
 		return this;
 	}
+	public String getAcquireExperienceSuffix() {
+		return acquireExperienceSuffix;
+	}
+	public void setAcquireExperienceSuffix(String acquireExperienceSuffix) {
+		this.acquireExperienceSuffix = acquireExperienceSuffix;
+	}
+	public UpdateGradeModelMasterRequest withAcquireExperienceSuffix(String acquireExperienceSuffix) {
+		this.acquireExperienceSuffix = acquireExperienceSuffix;
+		return this;
+	}
 	public List<GradeEntryModel> getGradeEntries() {
 		return gradeEntries;
 	}
@@ -136,6 +147,7 @@ public class UpdateGradeModelMasterRequest extends Gs2BasicRequest<UpdateGradeMo
                 }
             ).collect(Collectors.toList()))
             .withExperienceModelId(data.get("experienceModelId") == null || data.get("experienceModelId").isNull() ? null : data.get("experienceModelId").asText())
+            .withAcquireExperienceSuffix(data.get("acquireExperienceSuffix") == null || data.get("acquireExperienceSuffix").isNull() ? null : data.get("acquireExperienceSuffix").asText())
             .withGradeEntries(data.get("gradeEntries") == null || data.get("gradeEntries").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("gradeEntries").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
@@ -164,6 +176,7 @@ public class UpdateGradeModelMasterRequest extends Gs2BasicRequest<UpdateGradeMo
                     }
                 ).collect(Collectors.toList()));
                 put("experienceModelId", getExperienceModelId());
+                put("acquireExperienceSuffix", getAcquireExperienceSuffix());
                 put("gradeEntries", getGradeEntries() == null ? null :
                     getGradeEntries().stream().map(item -> {
                         //noinspection Convert2MethodRef
