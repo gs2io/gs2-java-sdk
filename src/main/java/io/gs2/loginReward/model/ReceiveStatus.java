@@ -34,6 +34,8 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
 	private String userId;
 	private List<Boolean> receivedSteps;
 	private Long lastReceivedAt;
+	private Boolean receivable;
+	private Long nextReceivableAt;
 	private Long createdAt;
 	private Long updatedAt;
 	private Long revision;
@@ -87,6 +89,26 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
 		this.lastReceivedAt = lastReceivedAt;
 		return this;
 	}
+	public Boolean getReceivable() {
+		return receivable;
+	}
+	public void setReceivable(Boolean receivable) {
+		this.receivable = receivable;
+	}
+	public ReceiveStatus withReceivable(Boolean receivable) {
+		this.receivable = receivable;
+		return this;
+	}
+	public Long getNextReceivableAt() {
+		return nextReceivableAt;
+	}
+	public void setNextReceivableAt(Long nextReceivableAt) {
+		this.nextReceivableAt = nextReceivableAt;
+	}
+	public ReceiveStatus withNextReceivableAt(Long nextReceivableAt) {
+		this.nextReceivableAt = nextReceivableAt;
+		return this;
+	}
 	public Long getCreatedAt() {
 		return createdAt;
 	}
@@ -132,6 +154,8 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
                 }
             ).collect(Collectors.toList()))
             .withLastReceivedAt(data.get("lastReceivedAt") == null || data.get("lastReceivedAt").isNull() ? null : data.get("lastReceivedAt").longValue())
+            .withReceivable(data.get("receivable") == null || data.get("receivable").isNull() ? null : data.get("receivable").booleanValue())
+            .withNextReceivableAt(data.get("nextReceivableAt") == null || data.get("nextReceivableAt").isNull() ? null : data.get("nextReceivableAt").longValue())
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
             .withRevision(data.get("revision") == null || data.get("revision").isNull() ? null : data.get("revision").longValue());
@@ -149,6 +173,8 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
                     }
                 ).collect(Collectors.toList()));
                 put("lastReceivedAt", getLastReceivedAt());
+                put("receivable", getReceivable());
+                put("nextReceivableAt", getNextReceivableAt());
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
                 put("revision", getRevision());
@@ -170,6 +196,8 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
         result = prime * result + ((this.userId == null) ? 0 : this.userId.hashCode());
         result = prime * result + ((this.receivedSteps == null) ? 0 : this.receivedSteps.hashCode());
         result = prime * result + ((this.lastReceivedAt == null) ? 0 : this.lastReceivedAt.hashCode());
+        result = prime * result + ((this.receivable == null) ? 0 : this.receivable.hashCode());
+        result = prime * result + ((this.nextReceivableAt == null) ? 0 : this.nextReceivableAt.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
         result = prime * result + ((this.revision == null) ? 0 : this.revision.hashCode());
@@ -208,6 +236,16 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
 		if (lastReceivedAt == null) {
 			return other.lastReceivedAt == null;
 		} else if (!lastReceivedAt.equals(other.lastReceivedAt)) {
+			return false;
+		}
+		if (receivable == null) {
+			return other.receivable == null;
+		} else if (!receivable.equals(other.receivable)) {
+			return false;
+		}
+		if (nextReceivableAt == null) {
+			return other.nextReceivableAt == null;
+		} else if (!nextReceivableAt.equals(other.nextReceivableAt)) {
 			return false;
 		}
 		if (createdAt == null) {
