@@ -3841,4 +3841,171 @@ public class Gs2LogRestClient extends AbstractGs2Client<Gs2LogRestClient> {
 
         return resultAsyncResult[0].getResult();
     }
+
+    class QueryResourceFlowTask extends Gs2RestSessionTask<QueryResourceFlowResult> {
+        private QueryResourceFlowRequest request;
+
+        public QueryResourceFlowTask(
+            QueryResourceFlowRequest request,
+            AsyncAction<AsyncResult<QueryResourceFlowResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public QueryResourceFlowResult parse(JsonNode data) {
+            return QueryResourceFlowResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "log")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/metrics/resourceFlow";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("begin", request.getBegin());
+                    put("end", request.getEnd());
+                    put("pivotType", request.getPivotType());
+                    put("pivotKey", request.getPivotKey());
+                    put("maxNodesPerColumn", request.getMaxNodesPerColumn());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void queryResourceFlowAsync(
+            QueryResourceFlowRequest request,
+            AsyncAction<AsyncResult<QueryResourceFlowResult>> callback
+    ) {
+        QueryResourceFlowTask task = new QueryResourceFlowTask(request, callback);
+        session.execute(task);
+    }
+
+    public QueryResourceFlowResult queryResourceFlow(
+            QueryResourceFlowRequest request
+    ) {
+        final AsyncResult<QueryResourceFlowResult>[] resultAsyncResult = new AsyncResult[]{null};
+        queryResourceFlowAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DescribeResourceFlowPivotsTask extends Gs2RestSessionTask<DescribeResourceFlowPivotsResult> {
+        private DescribeResourceFlowPivotsRequest request;
+
+        public DescribeResourceFlowPivotsTask(
+            DescribeResourceFlowPivotsRequest request,
+            AsyncAction<AsyncResult<DescribeResourceFlowPivotsResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeResourceFlowPivotsResult parse(JsonNode data) {
+            return DescribeResourceFlowPivotsResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "log")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/metrics/resourceFlow/pivots";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("begin", request.getBegin());
+                    put("end", request.getEnd());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeResourceFlowPivotsAsync(
+            DescribeResourceFlowPivotsRequest request,
+            AsyncAction<AsyncResult<DescribeResourceFlowPivotsResult>> callback
+    ) {
+        DescribeResourceFlowPivotsTask task = new DescribeResourceFlowPivotsTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeResourceFlowPivotsResult describeResourceFlowPivots(
+            DescribeResourceFlowPivotsRequest request
+    ) {
+        final AsyncResult<DescribeResourceFlowPivotsResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeResourceFlowPivotsAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
 }
