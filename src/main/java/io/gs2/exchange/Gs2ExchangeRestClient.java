@@ -1505,6 +1505,13 @@ public class Gs2ExchangeRestClient extends AbstractGs2Client<Gs2ExchangeRestClie
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("cancelMode", request.getCancelMode());
+                    put("cancelAcquireActions", request.getCancelAcquireActions() == null ? null :
+                        request.getCancelAcquireActions().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("verifyActions", request.getVerifyActions() == null ? null :
                         request.getVerifyActions().stream().map(item -> {
                             //noinspection Convert2MethodRef
@@ -1685,6 +1692,13 @@ public class Gs2ExchangeRestClient extends AbstractGs2Client<Gs2ExchangeRestClie
                     put("lockTime", request.getLockTime());
                     put("acquireActions", request.getAcquireActions() == null ? null :
                         request.getAcquireActions().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
+                    put("cancelMode", request.getCancelMode());
+                    put("cancelAcquireActions", request.getCancelAcquireActions() == null ? null :
+                        request.getCancelAcquireActions().stream().map(item -> {
                             //noinspection Convert2MethodRef
                             return item.toJson();
                         }
@@ -3453,6 +3467,12 @@ public class Gs2ExchangeRestClient extends AbstractGs2Client<Gs2ExchangeRestClie
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("revertAcquireActions", request.getRevertAcquireActions() == null ? null :
+                        request.getRevertAcquireActions().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -4049,6 +4069,193 @@ public class Gs2ExchangeRestClient extends AbstractGs2Client<Gs2ExchangeRestClie
         return resultAsyncResult[0].getResult();
     }
 
+    class CancelAwaitTask extends Gs2RestSessionTask<CancelAwaitResult> {
+        private CancelAwaitRequest request;
+
+        public CancelAwaitTask(
+            CancelAwaitRequest request,
+            AsyncAction<AsyncResult<CancelAwaitResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public CancelAwaitResult parse(JsonNode data) {
+            return CancelAwaitResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "exchange")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/exchange/await/{awaitName}/cancel";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{awaitName}", this.request.getAwaitName() == null || this.request.getAwaitName().length() == 0 ? "null" : String.valueOf(this.request.getAwaitName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("config", request.getConfig() == null ? null :
+                        request.getConfig().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void cancelAwaitAsync(
+            CancelAwaitRequest request,
+            AsyncAction<AsyncResult<CancelAwaitResult>> callback
+    ) {
+        CancelAwaitTask task = new CancelAwaitTask(request, callback);
+        session.execute(task);
+    }
+
+    public CancelAwaitResult cancelAwait(
+            CancelAwaitRequest request
+    ) {
+        final AsyncResult<CancelAwaitResult>[] resultAsyncResult = new AsyncResult[]{null};
+        cancelAwaitAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class CancelAwaitByUserIdTask extends Gs2RestSessionTask<CancelAwaitByUserIdResult> {
+        private CancelAwaitByUserIdRequest request;
+
+        public CancelAwaitByUserIdTask(
+            CancelAwaitByUserIdRequest request,
+            AsyncAction<AsyncResult<CancelAwaitByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public CancelAwaitByUserIdResult parse(JsonNode data) {
+            return CancelAwaitByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "exchange")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/exchange/await/{awaitName}/cancel";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{awaitName}", this.request.getAwaitName() == null || this.request.getAwaitName().length() == 0 ? "null" : String.valueOf(this.request.getAwaitName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("config", request.getConfig() == null ? null :
+                        request.getConfig().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void cancelAwaitByUserIdAsync(
+            CancelAwaitByUserIdRequest request,
+            AsyncAction<AsyncResult<CancelAwaitByUserIdResult>> callback
+    ) {
+        CancelAwaitByUserIdTask task = new CancelAwaitByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public CancelAwaitByUserIdResult cancelAwaitByUserId(
+            CancelAwaitByUserIdRequest request
+    ) {
+        final AsyncResult<CancelAwaitByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        cancelAwaitByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class AcquireForceByUserIdTask extends Gs2RestSessionTask<AcquireForceByUserIdResult> {
         private AcquireForceByUserIdRequest request;
 
@@ -4218,6 +4425,94 @@ public class Gs2ExchangeRestClient extends AbstractGs2Client<Gs2ExchangeRestClie
     ) {
         final AsyncResult<SkipByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
         skipByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class RestoreAwaitByUserIdTask extends Gs2RestSessionTask<RestoreAwaitByUserIdResult> {
+        private RestoreAwaitByUserIdRequest request;
+
+        public RestoreAwaitByUserIdTask(
+            RestoreAwaitByUserIdRequest request,
+            AsyncAction<AsyncResult<RestoreAwaitByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public RestoreAwaitByUserIdResult parse(JsonNode data) {
+            return RestoreAwaitByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "exchange")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/exchange/await/restore";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("exchangeAwait", request.getExchangeAwait() != null ? request.getExchangeAwait().toJson() : null);
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void restoreAwaitByUserIdAsync(
+            RestoreAwaitByUserIdRequest request,
+            AsyncAction<AsyncResult<RestoreAwaitByUserIdResult>> callback
+    ) {
+        RestoreAwaitByUserIdTask task = new RestoreAwaitByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public RestoreAwaitByUserIdResult restoreAwaitByUserId(
+            RestoreAwaitByUserIdRequest request
+    ) {
+        final AsyncResult<RestoreAwaitByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        restoreAwaitByUserIdAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );
@@ -4473,6 +4768,86 @@ public class Gs2ExchangeRestClient extends AbstractGs2Client<Gs2ExchangeRestClie
     ) {
         final AsyncResult<CreateAwaitByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
         createAwaitByStampSheetAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class RestoreAwaitByStampSheetTask extends Gs2RestSessionTask<RestoreAwaitByStampSheetResult> {
+        private RestoreAwaitByStampSheetRequest request;
+
+        public RestoreAwaitByStampSheetTask(
+            RestoreAwaitByStampSheetRequest request,
+            AsyncAction<AsyncResult<RestoreAwaitByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public RestoreAwaitByStampSheetResult parse(JsonNode data) {
+            return RestoreAwaitByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "exchange")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/await/restore";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void restoreAwaitByStampSheetAsync(
+            RestoreAwaitByStampSheetRequest request,
+            AsyncAction<AsyncResult<RestoreAwaitByStampSheetResult>> callback
+    ) {
+        RestoreAwaitByStampSheetTask task = new RestoreAwaitByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public RestoreAwaitByStampSheetResult restoreAwaitByStampSheet(
+            RestoreAwaitByStampSheetRequest request
+    ) {
+        final AsyncResult<RestoreAwaitByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        restoreAwaitByStampSheetAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );

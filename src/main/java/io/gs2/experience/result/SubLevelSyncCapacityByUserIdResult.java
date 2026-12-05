@@ -30,12 +30,14 @@ import io.gs2.experience.model.Threshold;
 import io.gs2.experience.model.LevelSyncSetting;
 import io.gs2.experience.model.AcquireActionRate;
 import io.gs2.experience.model.ExperienceModel;
+import io.gs2.experience.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class SubLevelSyncCapacityByUserIdResult implements IResult, Serializable {
     private LevelSync item;
     private ExperienceModel experienceModel;
+    private List<AcquireAction> revertAcquireActions;
 
 	public LevelSync getItem() {
 		return item;
@@ -63,13 +65,32 @@ public class SubLevelSyncCapacityByUserIdResult implements IResult, Serializable
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public SubLevelSyncCapacityByUserIdResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static SubLevelSyncCapacityByUserIdResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
         }
         return new SubLevelSyncCapacityByUserIdResult()
             .withItem(data.get("item") == null || data.get("item").isNull() ? null : LevelSync.fromJson(data.get("item")))
-            .withExperienceModel(data.get("experienceModel") == null || data.get("experienceModel").isNull() ? null : ExperienceModel.fromJson(data.get("experienceModel")));
+            .withExperienceModel(data.get("experienceModel") == null || data.get("experienceModel").isNull() ? null : ExperienceModel.fromJson(data.get("experienceModel")))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -77,6 +98,12 @@ public class SubLevelSyncCapacityByUserIdResult implements IResult, Serializable
             new HashMap<String, Object>() {{
                 put("item", getItem() != null ? getItem().toJson() : null);
                 put("experienceModel", getExperienceModel() != null ? getExperienceModel().toJson() : null);
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

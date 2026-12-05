@@ -33,6 +33,7 @@ public class Status implements IModel, Serializable, Comparable<Status> {
 	private String userId;
 	private String propertyId;
 	private List<String> releasedNodeNames;
+	private List<AcquireAction> revertAcquireActions;
 	private Long createdAt;
 	private Long updatedAt;
 	private Long revision;
@@ -74,6 +75,16 @@ public class Status implements IModel, Serializable, Comparable<Status> {
 	}
 	public Status withReleasedNodeNames(List<String> releasedNodeNames) {
 		this.releasedNodeNames = releasedNodeNames;
+		return this;
+	}
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+	public Status withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
 		return this;
 	}
 	public Long getCreatedAt() {
@@ -120,6 +131,12 @@ public class Status implements IModel, Serializable, Comparable<Status> {
                     return item.asText();
                 }
             ).collect(Collectors.toList()))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
             .withRevision(data.get("revision") == null || data.get("revision").isNull() ? null : data.get("revision").longValue());
@@ -134,6 +151,12 @@ public class Status implements IModel, Serializable, Comparable<Status> {
                 put("releasedNodeNames", getReleasedNodeNames() == null ? null :
                     getReleasedNodeNames().stream().map(item -> {
                         return item;
+                    }
+                ).collect(Collectors.toList()));
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
                     }
                 ).collect(Collectors.toList()));
                 put("createdAt", getCreatedAt());
@@ -156,6 +179,7 @@ public class Status implements IModel, Serializable, Comparable<Status> {
         result = prime * result + ((this.userId == null) ? 0 : this.userId.hashCode());
         result = prime * result + ((this.propertyId == null) ? 0 : this.propertyId.hashCode());
         result = prime * result + ((this.releasedNodeNames == null) ? 0 : this.releasedNodeNames.hashCode());
+        result = prime * result + ((this.revertAcquireActions == null) ? 0 : this.revertAcquireActions.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
         result = prime * result + ((this.revision == null) ? 0 : this.revision.hashCode());
@@ -189,6 +213,11 @@ public class Status implements IModel, Serializable, Comparable<Status> {
 		if (releasedNodeNames == null) {
 			return other.releasedNodeNames == null;
 		} else if (!releasedNodeNames.equals(other.releasedNodeNames)) {
+			return false;
+		}
+		if (revertAcquireActions == null) {
+			return other.revertAcquireActions == null;
+		} else if (!revertAcquireActions.equals(other.revertAcquireActions)) {
 			return false;
 		}
 		if (createdAt == null) {

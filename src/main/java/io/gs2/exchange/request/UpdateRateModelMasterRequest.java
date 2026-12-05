@@ -38,6 +38,8 @@ public class UpdateRateModelMasterRequest extends Gs2BasicRequest<UpdateRateMode
     private String timingType;
     private Integer lockTime;
     private List<AcquireAction> acquireActions;
+    private String cancelMode;
+    private List<AcquireAction> cancelAcquireActions;
     private List<VerifyAction> verifyActions;
     private List<ConsumeAction> consumeActions;
 	public String getNamespaceName() {
@@ -110,6 +112,26 @@ public class UpdateRateModelMasterRequest extends Gs2BasicRequest<UpdateRateMode
 		this.acquireActions = acquireActions;
 		return this;
 	}
+	public String getCancelMode() {
+		return cancelMode;
+	}
+	public void setCancelMode(String cancelMode) {
+		this.cancelMode = cancelMode;
+	}
+	public UpdateRateModelMasterRequest withCancelMode(String cancelMode) {
+		this.cancelMode = cancelMode;
+		return this;
+	}
+	public List<AcquireAction> getCancelAcquireActions() {
+		return cancelAcquireActions;
+	}
+	public void setCancelAcquireActions(List<AcquireAction> cancelAcquireActions) {
+		this.cancelAcquireActions = cancelAcquireActions;
+	}
+	public UpdateRateModelMasterRequest withCancelAcquireActions(List<AcquireAction> cancelAcquireActions) {
+		this.cancelAcquireActions = cancelAcquireActions;
+		return this;
+	}
 	public List<VerifyAction> getVerifyActions() {
 		return verifyActions;
 	}
@@ -148,6 +170,13 @@ public class UpdateRateModelMasterRequest extends Gs2BasicRequest<UpdateRateMode
                     return AcquireAction.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withCancelMode(data.get("cancelMode") == null || data.get("cancelMode").isNull() ? null : data.get("cancelMode").asText())
+            .withCancelAcquireActions(data.get("cancelAcquireActions") == null || data.get("cancelAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("cancelAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withVerifyActions(data.get("verifyActions") == null || data.get("verifyActions").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("verifyActions").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
@@ -173,6 +202,13 @@ public class UpdateRateModelMasterRequest extends Gs2BasicRequest<UpdateRateMode
                 put("lockTime", getLockTime());
                 put("acquireActions", getAcquireActions() == null ? null :
                     getAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
+                put("cancelMode", getCancelMode());
+                put("cancelAcquireActions", getCancelAcquireActions() == null ? null :
+                    getCancelAcquireActions().stream().map(item -> {
                         //noinspection Convert2MethodRef
                         return item.toJson();
                     }

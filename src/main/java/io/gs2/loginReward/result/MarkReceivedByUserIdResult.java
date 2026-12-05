@@ -37,6 +37,7 @@ import io.gs2.loginReward.model.BonusModel;
 public class MarkReceivedByUserIdResult implements IResult, Serializable {
     private ReceiveStatus item;
     private BonusModel bonusModel;
+    private List<AcquireAction> revertAcquireActions;
 
 	public ReceiveStatus getItem() {
 		return item;
@@ -64,13 +65,32 @@ public class MarkReceivedByUserIdResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public MarkReceivedByUserIdResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static MarkReceivedByUserIdResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
         }
         return new MarkReceivedByUserIdResult()
             .withItem(data.get("item") == null || data.get("item").isNull() ? null : ReceiveStatus.fromJson(data.get("item")))
-            .withBonusModel(data.get("bonusModel") == null || data.get("bonusModel").isNull() ? null : BonusModel.fromJson(data.get("bonusModel")));
+            .withBonusModel(data.get("bonusModel") == null || data.get("bonusModel").isNull() ? null : BonusModel.fromJson(data.get("bonusModel")))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -78,6 +98,12 @@ public class MarkReceivedByUserIdResult implements IResult, Serializable {
             new HashMap<String, Object>() {{
                 put("item", getItem() != null ? getItem().toJson() : null);
                 put("bonusModel", getBonusModel() != null ? getBonusModel().toJson() : null);
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

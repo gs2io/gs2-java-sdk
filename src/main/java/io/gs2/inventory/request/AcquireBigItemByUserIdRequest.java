@@ -33,6 +33,7 @@ public class AcquireBigItemByUserIdRequest extends Gs2BasicRequest<AcquireBigIte
     private String userId;
     private String itemName;
     private String acquireCount;
+    private Boolean ignoreBuff;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -85,6 +86,16 @@ public class AcquireBigItemByUserIdRequest extends Gs2BasicRequest<AcquireBigIte
 		this.acquireCount = acquireCount;
 		return this;
 	}
+	public Boolean getIgnoreBuff() {
+		return ignoreBuff;
+	}
+	public void setIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+	}
+	public AcquireBigItemByUserIdRequest withIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -119,6 +130,7 @@ public class AcquireBigItemByUserIdRequest extends Gs2BasicRequest<AcquireBigIte
             .withUserId(data.get("userId") == null || data.get("userId").isNull() ? null : data.get("userId").asText())
             .withItemName(data.get("itemName") == null || data.get("itemName").isNull() ? null : data.get("itemName").asText())
             .withAcquireCount(data.get("acquireCount") == null || data.get("acquireCount").isNull() ? null : data.get("acquireCount").asText())
+            .withIgnoreBuff(data.get("ignoreBuff") == null || data.get("ignoreBuff").isNull() ? null : data.get("ignoreBuff").booleanValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -130,6 +142,7 @@ public class AcquireBigItemByUserIdRequest extends Gs2BasicRequest<AcquireBigIte
                 put("userId", getUserId());
                 put("itemName", getItemName());
                 put("acquireCount", getAcquireCount());
+                put("ignoreBuff", getIgnoreBuff());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

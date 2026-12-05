@@ -32,6 +32,7 @@ import io.gs2.inbox.model.Message;
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class OpenMessageResult implements IResult, Serializable {
     private Message item;
+    private List<AcquireAction> revertAcquireActions;
 
 	public Message getItem() {
 		return item;
@@ -46,18 +47,43 @@ public class OpenMessageResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public OpenMessageResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static OpenMessageResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
         }
         return new OpenMessageResult()
-            .withItem(data.get("item") == null || data.get("item").isNull() ? null : Message.fromJson(data.get("item")));
+            .withItem(data.get("item") == null || data.get("item").isNull() ? null : Message.fromJson(data.get("item")))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
         return new ObjectMapper().valueToTree(
             new HashMap<String, Object>() {{
                 put("item", getItem() != null ? getItem().toJson() : null);
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

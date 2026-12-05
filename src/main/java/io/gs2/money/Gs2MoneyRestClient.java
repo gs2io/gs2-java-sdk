@@ -1598,6 +1598,7 @@ public class Gs2MoneyRestClient extends AbstractGs2Client<Gs2MoneyRestClient> {
                 new HashMap<String, Object>() {{
                     put("price", request.getPrice());
                     put("count", request.getCount());
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -1777,6 +1778,7 @@ public class Gs2MoneyRestClient extends AbstractGs2Client<Gs2MoneyRestClient> {
                 new HashMap<String, Object>() {{
                     put("count", request.getCount());
                     put("paidOnly", request.getPaidOnly());
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());

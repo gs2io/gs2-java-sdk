@@ -26,11 +26,13 @@ import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.model.*;
 import io.gs2.dictionary.model.*;
 import io.gs2.dictionary.model.Entry;
+import io.gs2.dictionary.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class DeleteEntriesByUserIdResult implements IResult, Serializable {
     private List<Entry> items;
+    private List<AcquireAction> revertAcquireActions;
 
 	public List<Entry> getItems() {
 		return items;
@@ -45,6 +47,19 @@ public class DeleteEntriesByUserIdResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public DeleteEntriesByUserIdResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static DeleteEntriesByUserIdResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
@@ -55,6 +70,12 @@ public class DeleteEntriesByUserIdResult implements IResult, Serializable {
                     //noinspection Convert2MethodRef
                     return Entry.fromJson(item);
                 }
+            ).collect(Collectors.toList()))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
             ).collect(Collectors.toList()));
     }
 
@@ -63,6 +84,12 @@ public class DeleteEntriesByUserIdResult implements IResult, Serializable {
             new HashMap<String, Object>() {{
                 put("items", getItems() == null ? null :
                     getItems().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
                         //noinspection Convert2MethodRef
                         return item.toJson();
                     }

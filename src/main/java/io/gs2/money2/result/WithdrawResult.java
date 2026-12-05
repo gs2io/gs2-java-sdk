@@ -28,12 +28,14 @@ import io.gs2.money2.model.*;
 import io.gs2.money2.model.WalletSummary;
 import io.gs2.money2.model.DepositTransaction;
 import io.gs2.money2.model.Wallet;
+import io.gs2.money2.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class WithdrawResult implements IResult, Serializable {
     private Wallet item;
     private List<DepositTransaction> withdrawTransactions;
+    private List<AcquireAction> revertAcquireActions;
 
 	public Wallet getItem() {
 		return item;
@@ -61,6 +63,19 @@ public class WithdrawResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public WithdrawResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static WithdrawResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
@@ -72,6 +87,12 @@ public class WithdrawResult implements IResult, Serializable {
                     //noinspection Convert2MethodRef
                     return DepositTransaction.fromJson(item);
                 }
+            ).collect(Collectors.toList()))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
             ).collect(Collectors.toList()));
     }
 
@@ -81,6 +102,12 @@ public class WithdrawResult implements IResult, Serializable {
                 put("item", getItem() != null ? getItem().toJson() : null);
                 put("withdrawTransactions", getWithdrawTransactions() == null ? null :
                     getWithdrawTransactions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
                         //noinspection Convert2MethodRef
                         return item.toJson();
                     }

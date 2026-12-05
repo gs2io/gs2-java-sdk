@@ -27,7 +27,6 @@ import io.gs2.core.model.*;
 import io.gs2.skillTree.model.*;
 import io.gs2.skillTree.model.VerifyAction;
 import io.gs2.skillTree.model.ConsumeAction;
-import io.gs2.skillTree.model.AcquireAction;
 import io.gs2.skillTree.model.NodeModel;
 
 @SuppressWarnings("serial")

@@ -35,7 +35,6 @@ public class NodeModelMaster implements IModel, Serializable, Comparable<NodeMod
 	private String metadata;
 	private List<VerifyAction> releaseVerifyActions;
 	private List<ConsumeAction> releaseConsumeActions;
-	private Float restrainReturnRate;
 	private List<String> premiseNodeNames;
 	private Long createdAt;
 	private Long updatedAt;
@@ -100,16 +99,6 @@ public class NodeModelMaster implements IModel, Serializable, Comparable<NodeMod
 		this.releaseConsumeActions = releaseConsumeActions;
 		return this;
 	}
-	public Float getRestrainReturnRate() {
-		return restrainReturnRate;
-	}
-	public void setRestrainReturnRate(Float restrainReturnRate) {
-		this.restrainReturnRate = restrainReturnRate;
-	}
-	public NodeModelMaster withRestrainReturnRate(Float restrainReturnRate) {
-		this.restrainReturnRate = restrainReturnRate;
-		return this;
-	}
 	public List<String> getPremiseNodeNames() {
 		return premiseNodeNames;
 	}
@@ -172,7 +161,6 @@ public class NodeModelMaster implements IModel, Serializable, Comparable<NodeMod
                     return ConsumeAction.fromJson(item);
                 }
             ).collect(Collectors.toList()))
-            .withRestrainReturnRate(data.get("restrainReturnRate") == null || data.get("restrainReturnRate").isNull() ? null : data.get("restrainReturnRate").floatValue())
             .withPremiseNodeNames(data.get("premiseNodeNames") == null || data.get("premiseNodeNames").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("premiseNodeNames").elements(), Spliterator.NONNULL), false).map(item -> {
                     return item.asText();
@@ -202,7 +190,6 @@ public class NodeModelMaster implements IModel, Serializable, Comparable<NodeMod
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
-                put("restrainReturnRate", getRestrainReturnRate());
                 put("premiseNodeNames", getPremiseNodeNames() == null ? null :
                     getPremiseNodeNames().stream().map(item -> {
                         return item;
@@ -230,7 +217,6 @@ public class NodeModelMaster implements IModel, Serializable, Comparable<NodeMod
         result = prime * result + ((this.metadata == null) ? 0 : this.metadata.hashCode());
         result = prime * result + ((this.releaseVerifyActions == null) ? 0 : this.releaseVerifyActions.hashCode());
         result = prime * result + ((this.releaseConsumeActions == null) ? 0 : this.releaseConsumeActions.hashCode());
-        result = prime * result + ((this.restrainReturnRate == null) ? 0 : this.restrainReturnRate.hashCode());
         result = prime * result + ((this.premiseNodeNames == null) ? 0 : this.premiseNodeNames.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
@@ -275,11 +261,6 @@ public class NodeModelMaster implements IModel, Serializable, Comparable<NodeMod
 		if (releaseConsumeActions == null) {
 			return other.releaseConsumeActions == null;
 		} else if (!releaseConsumeActions.equals(other.releaseConsumeActions)) {
-			return false;
-		}
-		if (restrainReturnRate == null) {
-			return other.restrainReturnRate == null;
-		} else if (!restrainReturnRate.equals(other.restrainReturnRate)) {
 			return false;
 		}
 		if (premiseNodeNames == null) {

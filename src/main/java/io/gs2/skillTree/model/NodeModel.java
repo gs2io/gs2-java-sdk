@@ -34,8 +34,6 @@ public class NodeModel implements IModel, Serializable, Comparable<NodeModel> {
 	private String metadata;
 	private List<VerifyAction> releaseVerifyActions;
 	private List<ConsumeAction> releaseConsumeActions;
-	private List<AcquireAction> returnAcquireActions;
-	private Float restrainReturnRate;
 	private List<String> premiseNodeNames;
 	public String getNodeModelId() {
 		return nodeModelId;
@@ -87,26 +85,6 @@ public class NodeModel implements IModel, Serializable, Comparable<NodeModel> {
 		this.releaseConsumeActions = releaseConsumeActions;
 		return this;
 	}
-	public List<AcquireAction> getReturnAcquireActions() {
-		return returnAcquireActions;
-	}
-	public void setReturnAcquireActions(List<AcquireAction> returnAcquireActions) {
-		this.returnAcquireActions = returnAcquireActions;
-	}
-	public NodeModel withReturnAcquireActions(List<AcquireAction> returnAcquireActions) {
-		this.returnAcquireActions = returnAcquireActions;
-		return this;
-	}
-	public Float getRestrainReturnRate() {
-		return restrainReturnRate;
-	}
-	public void setRestrainReturnRate(Float restrainReturnRate) {
-		this.restrainReturnRate = restrainReturnRate;
-	}
-	public NodeModel withRestrainReturnRate(Float restrainReturnRate) {
-		this.restrainReturnRate = restrainReturnRate;
-		return this;
-	}
 	public List<String> getPremiseNodeNames() {
 		return premiseNodeNames;
 	}
@@ -138,13 +116,6 @@ public class NodeModel implements IModel, Serializable, Comparable<NodeModel> {
                     return ConsumeAction.fromJson(item);
                 }
             ).collect(Collectors.toList()))
-            .withReturnAcquireActions(data.get("returnAcquireActions") == null || data.get("returnAcquireActions").isNull() ? null :
-                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("returnAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
-                    //noinspection Convert2MethodRef
-                    return AcquireAction.fromJson(item);
-                }
-            ).collect(Collectors.toList()))
-            .withRestrainReturnRate(data.get("restrainReturnRate") == null || data.get("restrainReturnRate").isNull() ? null : data.get("restrainReturnRate").floatValue())
             .withPremiseNodeNames(data.get("premiseNodeNames") == null || data.get("premiseNodeNames").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("premiseNodeNames").elements(), Spliterator.NONNULL), false).map(item -> {
                     return item.asText();
@@ -170,13 +141,6 @@ public class NodeModel implements IModel, Serializable, Comparable<NodeModel> {
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
-                put("returnAcquireActions", getReturnAcquireActions() == null ? null :
-                    getReturnAcquireActions().stream().map(item -> {
-                        //noinspection Convert2MethodRef
-                        return item.toJson();
-                    }
-                ).collect(Collectors.toList()));
-                put("restrainReturnRate", getRestrainReturnRate());
                 put("premiseNodeNames", getPremiseNodeNames() == null ? null :
                     getPremiseNodeNames().stream().map(item -> {
                         return item;
@@ -200,8 +164,6 @@ public class NodeModel implements IModel, Serializable, Comparable<NodeModel> {
         result = prime * result + ((this.metadata == null) ? 0 : this.metadata.hashCode());
         result = prime * result + ((this.releaseVerifyActions == null) ? 0 : this.releaseVerifyActions.hashCode());
         result = prime * result + ((this.releaseConsumeActions == null) ? 0 : this.releaseConsumeActions.hashCode());
-        result = prime * result + ((this.returnAcquireActions == null) ? 0 : this.returnAcquireActions.hashCode());
-        result = prime * result + ((this.restrainReturnRate == null) ? 0 : this.restrainReturnRate.hashCode());
         result = prime * result + ((this.premiseNodeNames == null) ? 0 : this.premiseNodeNames.hashCode());
 		return result;
 	}
@@ -238,16 +200,6 @@ public class NodeModel implements IModel, Serializable, Comparable<NodeModel> {
 		if (releaseConsumeActions == null) {
 			return other.releaseConsumeActions == null;
 		} else if (!releaseConsumeActions.equals(other.releaseConsumeActions)) {
-			return false;
-		}
-		if (returnAcquireActions == null) {
-			return other.returnAcquireActions == null;
-		} else if (!returnAcquireActions.equals(other.returnAcquireActions)) {
-			return false;
-		}
-		if (restrainReturnRate == null) {
-			return other.restrainReturnRate == null;
-		} else if (!restrainReturnRate.equals(other.restrainReturnRate)) {
 			return false;
 		}
 		if (premiseNodeNames == null) {

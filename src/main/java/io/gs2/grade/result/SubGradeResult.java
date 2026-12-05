@@ -26,6 +26,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.model.*;
 import io.gs2.grade.model.*;
 import io.gs2.grade.model.Status;
+import io.gs2.grade.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -33,6 +34,7 @@ public class SubGradeResult implements IResult, Serializable {
     private Status item;
     private String experienceNamespaceName;
     private io.gs2.experience.model.Status experienceStatus;
+    private List<AcquireAction> revertAcquireActions;
 
 	public Status getItem() {
 		return item;
@@ -73,6 +75,19 @@ public class SubGradeResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public SubGradeResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static SubGradeResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
@@ -80,7 +95,13 @@ public class SubGradeResult implements IResult, Serializable {
         return new SubGradeResult()
             .withItem(data.get("item") == null || data.get("item").isNull() ? null : Status.fromJson(data.get("item")))
             .withExperienceNamespaceName(data.get("experienceNamespaceName") == null || data.get("experienceNamespaceName").isNull() ? null : data.get("experienceNamespaceName").asText())
-            .withExperienceStatus(data.get("experienceStatus") == null || data.get("experienceStatus").isNull() ? null : io.gs2.experience.model.Status.fromJson(data.get("experienceStatus")));
+            .withExperienceStatus(data.get("experienceStatus") == null || data.get("experienceStatus").isNull() ? null : io.gs2.experience.model.Status.fromJson(data.get("experienceStatus")))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -89,6 +110,12 @@ public class SubGradeResult implements IResult, Serializable {
                 put("item", getItem() != null ? getItem().toJson() : null);
                 put("experienceNamespaceName", getExperienceNamespaceName());
                 put("experienceStatus", getExperienceStatus() != null ? getExperienceStatus().toJson() : null);
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

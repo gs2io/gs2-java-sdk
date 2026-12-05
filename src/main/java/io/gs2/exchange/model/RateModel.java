@@ -37,6 +37,8 @@ public class RateModel implements IModel, Serializable, Comparable<RateModel> {
 	private String timingType;
 	private Integer lockTime;
 	private List<AcquireAction> acquireActions;
+	private String cancelMode;
+	private List<AcquireAction> cancelAcquireActions;
 	public String getRateModelId() {
 		return rateModelId;
 	}
@@ -117,6 +119,26 @@ public class RateModel implements IModel, Serializable, Comparable<RateModel> {
 		this.acquireActions = acquireActions;
 		return this;
 	}
+	public String getCancelMode() {
+		return cancelMode;
+	}
+	public void setCancelMode(String cancelMode) {
+		this.cancelMode = cancelMode;
+	}
+	public RateModel withCancelMode(String cancelMode) {
+		this.cancelMode = cancelMode;
+		return this;
+	}
+	public List<AcquireAction> getCancelAcquireActions() {
+		return cancelAcquireActions;
+	}
+	public void setCancelAcquireActions(List<AcquireAction> cancelAcquireActions) {
+		this.cancelAcquireActions = cancelAcquireActions;
+	}
+	public RateModel withCancelAcquireActions(List<AcquireAction> cancelAcquireActions) {
+		this.cancelAcquireActions = cancelAcquireActions;
+		return this;
+	}
 
     public static RateModel fromJson(JsonNode data) {
         if (data == null) {
@@ -142,6 +164,13 @@ public class RateModel implements IModel, Serializable, Comparable<RateModel> {
             .withLockTime(data.get("lockTime") == null || data.get("lockTime").isNull() ? null : data.get("lockTime").intValue())
             .withAcquireActions(data.get("acquireActions") == null || data.get("acquireActions").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("acquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
+            .withCancelMode(data.get("cancelMode") == null || data.get("cancelMode").isNull() ? null : data.get("cancelMode").asText())
+            .withCancelAcquireActions(data.get("cancelAcquireActions") == null || data.get("cancelAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("cancelAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
                     return AcquireAction.fromJson(item);
                 }
@@ -174,6 +203,13 @@ public class RateModel implements IModel, Serializable, Comparable<RateModel> {
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("cancelMode", getCancelMode());
+                put("cancelAcquireActions", getCancelAcquireActions() == null ? null :
+                    getCancelAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }
@@ -195,6 +231,8 @@ public class RateModel implements IModel, Serializable, Comparable<RateModel> {
         result = prime * result + ((this.timingType == null) ? 0 : this.timingType.hashCode());
         result = prime * result + ((this.lockTime == null) ? 0 : this.lockTime.hashCode());
         result = prime * result + ((this.acquireActions == null) ? 0 : this.acquireActions.hashCode());
+        result = prime * result + ((this.cancelMode == null) ? 0 : this.cancelMode.hashCode());
+        result = prime * result + ((this.cancelAcquireActions == null) ? 0 : this.cancelAcquireActions.hashCode());
 		return result;
 	}
 
@@ -245,6 +283,16 @@ public class RateModel implements IModel, Serializable, Comparable<RateModel> {
 		if (acquireActions == null) {
 			return other.acquireActions == null;
 		} else if (!acquireActions.equals(other.acquireActions)) {
+			return false;
+		}
+		if (cancelMode == null) {
+			return other.cancelMode == null;
+		} else if (!cancelMode.equals(other.cancelMode)) {
+			return false;
+		}
+		if (cancelAcquireActions == null) {
+			return other.cancelAcquireActions == null;
+		} else if (!cancelAcquireActions.equals(other.cancelAcquireActions)) {
 			return false;
 		}
 		return true;

@@ -30,12 +30,14 @@ import io.gs2.stamina.model.MaxStaminaTable;
 import io.gs2.stamina.model.RecoverIntervalTable;
 import io.gs2.stamina.model.RecoverValueTable;
 import io.gs2.stamina.model.StaminaModel;
+import io.gs2.stamina.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class DecreaseMaxValueByUserIdResult implements IResult, Serializable {
     private Stamina item;
     private StaminaModel staminaModel;
+    private List<AcquireAction> revertAcquireActions;
 
 	public Stamina getItem() {
 		return item;
@@ -63,13 +65,32 @@ public class DecreaseMaxValueByUserIdResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public DecreaseMaxValueByUserIdResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static DecreaseMaxValueByUserIdResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
         }
         return new DecreaseMaxValueByUserIdResult()
             .withItem(data.get("item") == null || data.get("item").isNull() ? null : Stamina.fromJson(data.get("item")))
-            .withStaminaModel(data.get("staminaModel") == null || data.get("staminaModel").isNull() ? null : StaminaModel.fromJson(data.get("staminaModel")));
+            .withStaminaModel(data.get("staminaModel") == null || data.get("staminaModel").isNull() ? null : StaminaModel.fromJson(data.get("staminaModel")))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -77,6 +98,12 @@ public class DecreaseMaxValueByUserIdResult implements IResult, Serializable {
             new HashMap<String, Object>() {{
                 put("item", getItem() != null ? getItem().toJson() : null);
                 put("staminaModel", getStaminaModel() != null ? getStaminaModel().toJson() : null);
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

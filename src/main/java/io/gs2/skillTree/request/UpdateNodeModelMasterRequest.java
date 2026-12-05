@@ -36,7 +36,6 @@ public class UpdateNodeModelMasterRequest extends Gs2BasicRequest<UpdateNodeMode
     private String metadata;
     private List<VerifyAction> releaseVerifyActions;
     private List<ConsumeAction> releaseConsumeActions;
-    private Float restrainReturnRate;
     private List<String> premiseNodeNames;
 	public String getNamespaceName() {
 		return namespaceName;
@@ -98,16 +97,6 @@ public class UpdateNodeModelMasterRequest extends Gs2BasicRequest<UpdateNodeMode
 		this.releaseConsumeActions = releaseConsumeActions;
 		return this;
 	}
-	public Float getRestrainReturnRate() {
-		return restrainReturnRate;
-	}
-	public void setRestrainReturnRate(Float restrainReturnRate) {
-		this.restrainReturnRate = restrainReturnRate;
-	}
-	public UpdateNodeModelMasterRequest withRestrainReturnRate(Float restrainReturnRate) {
-		this.restrainReturnRate = restrainReturnRate;
-		return this;
-	}
 	public List<String> getPremiseNodeNames() {
 		return premiseNodeNames;
 	}
@@ -140,7 +129,6 @@ public class UpdateNodeModelMasterRequest extends Gs2BasicRequest<UpdateNodeMode
                     return ConsumeAction.fromJson(item);
                 }
             ).collect(Collectors.toList()))
-            .withRestrainReturnRate(data.get("restrainReturnRate") == null || data.get("restrainReturnRate").isNull() ? null : data.get("restrainReturnRate").floatValue())
             .withPremiseNodeNames(data.get("premiseNodeNames") == null || data.get("premiseNodeNames").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("premiseNodeNames").elements(), Spliterator.NONNULL), false).map(item -> {
                     return item.asText();
@@ -167,7 +155,6 @@ public class UpdateNodeModelMasterRequest extends Gs2BasicRequest<UpdateNodeMode
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
-                put("restrainReturnRate", getRestrainReturnRate());
                 put("premiseNodeNames", getPremiseNodeNames() == null ? null :
                     getPremiseNodeNames().stream().map(item -> {
                         return item;

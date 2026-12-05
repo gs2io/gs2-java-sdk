@@ -34,6 +34,8 @@ public class TriggerByUserIdRequest extends Gs2BasicRequest<TriggerByUserIdReque
     private String triggerStrategy;
     private Integer ttl;
     private String eventId;
+    private Long triggeredAt;
+    private Long expiresAt;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -96,6 +98,26 @@ public class TriggerByUserIdRequest extends Gs2BasicRequest<TriggerByUserIdReque
 		this.eventId = eventId;
 		return this;
 	}
+	public Long getTriggeredAt() {
+		return triggeredAt;
+	}
+	public void setTriggeredAt(Long triggeredAt) {
+		this.triggeredAt = triggeredAt;
+	}
+	public TriggerByUserIdRequest withTriggeredAt(Long triggeredAt) {
+		this.triggeredAt = triggeredAt;
+		return this;
+	}
+	public Long getExpiresAt() {
+		return expiresAt;
+	}
+	public void setExpiresAt(Long expiresAt) {
+		this.expiresAt = expiresAt;
+	}
+	public TriggerByUserIdRequest withExpiresAt(Long expiresAt) {
+		this.expiresAt = expiresAt;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -131,6 +153,8 @@ public class TriggerByUserIdRequest extends Gs2BasicRequest<TriggerByUserIdReque
             .withTriggerStrategy(data.get("triggerStrategy") == null || data.get("triggerStrategy").isNull() ? null : data.get("triggerStrategy").asText())
             .withTtl(data.get("ttl") == null || data.get("ttl").isNull() ? null : data.get("ttl").intValue())
             .withEventId(data.get("eventId") == null || data.get("eventId").isNull() ? null : data.get("eventId").asText())
+            .withTriggeredAt(data.get("triggeredAt") == null || data.get("triggeredAt").isNull() ? null : data.get("triggeredAt").longValue())
+            .withExpiresAt(data.get("expiresAt") == null || data.get("expiresAt").isNull() ? null : data.get("expiresAt").longValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -143,6 +167,8 @@ public class TriggerByUserIdRequest extends Gs2BasicRequest<TriggerByUserIdReque
                 put("triggerStrategy", getTriggerStrategy());
                 put("ttl", getTtl());
                 put("eventId", getEventId());
+                put("triggeredAt", getTriggeredAt());
+                put("expiresAt", getExpiresAt());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

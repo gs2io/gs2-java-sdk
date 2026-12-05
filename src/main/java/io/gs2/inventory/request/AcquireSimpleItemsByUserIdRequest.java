@@ -33,6 +33,7 @@ public class AcquireSimpleItemsByUserIdRequest extends Gs2BasicRequest<AcquireSi
     private String inventoryName;
     private String userId;
     private List<AcquireCount> acquireCounts;
+    private Boolean ignoreBuff;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -75,6 +76,16 @@ public class AcquireSimpleItemsByUserIdRequest extends Gs2BasicRequest<AcquireSi
 		this.acquireCounts = acquireCounts;
 		return this;
 	}
+	public Boolean getIgnoreBuff() {
+		return ignoreBuff;
+	}
+	public void setIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+	}
+	public AcquireSimpleItemsByUserIdRequest withIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -113,6 +124,7 @@ public class AcquireSimpleItemsByUserIdRequest extends Gs2BasicRequest<AcquireSi
                     return AcquireCount.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withIgnoreBuff(data.get("ignoreBuff") == null || data.get("ignoreBuff").isNull() ? null : data.get("ignoreBuff").booleanValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -128,6 +140,7 @@ public class AcquireSimpleItemsByUserIdRequest extends Gs2BasicRequest<AcquireSi
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("ignoreBuff", getIgnoreBuff());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

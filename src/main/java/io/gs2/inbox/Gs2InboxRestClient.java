@@ -2483,6 +2483,94 @@ public class Gs2InboxRestClient extends AbstractGs2Client<Gs2InboxRestClient> {
         return resultAsyncResult[0].getResult();
     }
 
+    class RestoreMessageByUserIdTask extends Gs2RestSessionTask<RestoreMessageByUserIdResult> {
+        private RestoreMessageByUserIdRequest request;
+
+        public RestoreMessageByUserIdTask(
+            RestoreMessageByUserIdRequest request,
+            AsyncAction<AsyncResult<RestoreMessageByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public RestoreMessageByUserIdResult parse(JsonNode data) {
+            return RestoreMessageByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "inbox")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/message/restore";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("message", request.getMessage() != null ? request.getMessage().toJson() : null);
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void restoreMessageByUserIdAsync(
+            RestoreMessageByUserIdRequest request,
+            AsyncAction<AsyncResult<RestoreMessageByUserIdResult>> callback
+    ) {
+        RestoreMessageByUserIdTask task = new RestoreMessageByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public RestoreMessageByUserIdResult restoreMessageByUserId(
+            RestoreMessageByUserIdRequest request
+    ) {
+        final AsyncResult<RestoreMessageByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        restoreMessageByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class DeleteMessageTask extends Gs2RestSessionTask<DeleteMessageResult> {
         private DeleteMessageRequest request;
 
@@ -2722,6 +2810,166 @@ public class Gs2InboxRestClient extends AbstractGs2Client<Gs2InboxRestClient> {
     ) {
         final AsyncResult<SendByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
         sendByStampSheetAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class CloseByStampSheetTask extends Gs2RestSessionTask<CloseByStampSheetResult> {
+        private CloseByStampSheetRequest request;
+
+        public CloseByStampSheetTask(
+            CloseByStampSheetRequest request,
+            AsyncAction<AsyncResult<CloseByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public CloseByStampSheetResult parse(JsonNode data) {
+            return CloseByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "inbox")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/close";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void closeByStampSheetAsync(
+            CloseByStampSheetRequest request,
+            AsyncAction<AsyncResult<CloseByStampSheetResult>> callback
+    ) {
+        CloseByStampSheetTask task = new CloseByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public CloseByStampSheetResult closeByStampSheet(
+            CloseByStampSheetRequest request
+    ) {
+        final AsyncResult<CloseByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        closeByStampSheetAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class RestoreByStampSheetTask extends Gs2RestSessionTask<RestoreByStampSheetResult> {
+        private RestoreByStampSheetRequest request;
+
+        public RestoreByStampSheetTask(
+            RestoreByStampSheetRequest request,
+            AsyncAction<AsyncResult<RestoreByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public RestoreByStampSheetResult parse(JsonNode data) {
+            return RestoreByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "inbox")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/restore";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void restoreByStampSheetAsync(
+            RestoreByStampSheetRequest request,
+            AsyncAction<AsyncResult<RestoreByStampSheetResult>> callback
+    ) {
+        RestoreByStampSheetTask task = new RestoreByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public RestoreByStampSheetResult restoreByStampSheet(
+            RestoreByStampSheetRequest request
+    ) {
+        final AsyncResult<RestoreByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        restoreByStampSheetAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );

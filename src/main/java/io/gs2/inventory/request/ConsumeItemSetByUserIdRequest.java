@@ -34,6 +34,7 @@ public class ConsumeItemSetByUserIdRequest extends Gs2BasicRequest<ConsumeItemSe
     private String itemName;
     private Long consumeCount;
     private String itemSetName;
+    private Boolean ignoreBuff;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -96,6 +97,16 @@ public class ConsumeItemSetByUserIdRequest extends Gs2BasicRequest<ConsumeItemSe
 		this.itemSetName = itemSetName;
 		return this;
 	}
+	public Boolean getIgnoreBuff() {
+		return ignoreBuff;
+	}
+	public void setIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+	}
+	public ConsumeItemSetByUserIdRequest withIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -131,6 +142,7 @@ public class ConsumeItemSetByUserIdRequest extends Gs2BasicRequest<ConsumeItemSe
             .withItemName(data.get("itemName") == null || data.get("itemName").isNull() ? null : data.get("itemName").asText())
             .withConsumeCount(data.get("consumeCount") == null || data.get("consumeCount").isNull() ? null : data.get("consumeCount").longValue())
             .withItemSetName(data.get("itemSetName") == null || data.get("itemSetName").isNull() ? null : data.get("itemSetName").asText())
+            .withIgnoreBuff(data.get("ignoreBuff") == null || data.get("ignoreBuff").isNull() ? null : data.get("ignoreBuff").booleanValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -143,6 +155,7 @@ public class ConsumeItemSetByUserIdRequest extends Gs2BasicRequest<ConsumeItemSe
                 put("itemName", getItemName());
                 put("consumeCount", getConsumeCount());
                 put("itemSetName", getItemSetName());
+                put("ignoreBuff", getIgnoreBuff());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

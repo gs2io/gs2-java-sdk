@@ -1499,7 +1499,6 @@ public class Gs2SkillTreeRestClient extends AbstractGs2Client<Gs2SkillTreeRestCl
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
-                    put("restrainReturnRate", request.getRestrainReturnRate());
                     put("premiseNodeNames", request.getPremiseNodeNames() == null ? null :
                         request.getPremiseNodeNames().stream().map(item -> {
                             return item;
@@ -1681,7 +1680,6 @@ public class Gs2SkillTreeRestClient extends AbstractGs2Client<Gs2SkillTreeRestCl
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
-                    put("restrainReturnRate", request.getRestrainReturnRate());
                     put("premiseNodeNames", request.getPremiseNodeNames() == null ? null :
                         request.getPremiseNodeNames().stream().map(item -> {
                             return item;
@@ -1853,6 +1851,12 @@ public class Gs2SkillTreeRestClient extends AbstractGs2Client<Gs2SkillTreeRestCl
                     put("nodeModelNames", request.getNodeModelNames() == null ? null :
                         request.getNodeModelNames().stream().map(item -> {
                             return item;
+                        }
+                    ).collect(Collectors.toList()));
+                    put("revertAcquireActions", request.getRevertAcquireActions() == null ? null :
+                        request.getRevertAcquireActions().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
                         }
                     ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
@@ -2091,388 +2095,6 @@ public class Gs2SkillTreeRestClient extends AbstractGs2Client<Gs2SkillTreeRestCl
     ) {
         final AsyncResult<ReleaseByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
         releaseByUserIdAsync(
-                request,
-                result -> resultAsyncResult[0] = result
-        );
-        while (resultAsyncResult[0] == null) {
-            try {
-                Thread.sleep(100);
-            } catch (InterruptedException e) {}
-        }
-
-        if(resultAsyncResult[0].getError() != null) {
-            throw resultAsyncResult[0].getError();
-        }
-
-        return resultAsyncResult[0].getResult();
-    }
-
-    class MarkRestrainTask extends Gs2RestSessionTask<MarkRestrainResult> {
-        private MarkRestrainRequest request;
-
-        public MarkRestrainTask(
-            MarkRestrainRequest request,
-            AsyncAction<AsyncResult<MarkRestrainResult>> userCallback
-        ) {
-            super(
-                    (Gs2RestSession) session,
-                    userCallback
-            );
-            this.request = request;
-        }
-
-        @Override
-        public MarkRestrainResult parse(JsonNode data) {
-            return MarkRestrainResult.fromJson(data);
-        }
-
-        @Override
-        protected void executeImpl() {
-
-            String url = Gs2RestSession.EndpointHost
-                .replace("{service}", "skill-tree")
-                .replace("{region}", session.getRegion().getName())
-                + "/{namespaceName}/user/me/status/{propertyId}/node/restrain/mark";
-
-            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
-            url = url.replace("{propertyId}", this.request.getPropertyId() == null || this.request.getPropertyId().length() == 0 ? "null" : String.valueOf(this.request.getPropertyId()));
-
-            builder.setBody(new ObjectMapper().valueToTree(
-                new HashMap<String, Object>() {{
-                    put("nodeModelNames", request.getNodeModelNames() == null ? null :
-                        request.getNodeModelNames().stream().map(item -> {
-                            return item;
-                        }
-                    ).collect(Collectors.toList()));
-                    put("contextStack", request.getContextStack());
-                }}
-            ).toString().getBytes());
-
-            builder
-                .setMethod(HttpTask.Method.POST)
-                .setUrl(url)
-                .setHeader("Content-Type", "application/json")
-                .setHttpResponseHandler(this);
-
-            if (this.request.getRequestId() != null) {
-                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
-            }
-            if (this.request.getAccessToken() != null) {
-                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
-            }
-            if (this.request.getDuplicationAvoider() != null) {
-                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
-            }
-
-            builder
-                .build()
-                .send();
-        }
-    }
-
-    public void markRestrainAsync(
-            MarkRestrainRequest request,
-            AsyncAction<AsyncResult<MarkRestrainResult>> callback
-    ) {
-        MarkRestrainTask task = new MarkRestrainTask(request, callback);
-        session.execute(task);
-    }
-
-    public MarkRestrainResult markRestrain(
-            MarkRestrainRequest request
-    ) {
-        final AsyncResult<MarkRestrainResult>[] resultAsyncResult = new AsyncResult[]{null};
-        markRestrainAsync(
-                request,
-                result -> resultAsyncResult[0] = result
-        );
-        while (resultAsyncResult[0] == null) {
-            try {
-                Thread.sleep(100);
-            } catch (InterruptedException e) {}
-        }
-
-        if(resultAsyncResult[0].getError() != null) {
-            throw resultAsyncResult[0].getError();
-        }
-
-        return resultAsyncResult[0].getResult();
-    }
-
-    class MarkRestrainByUserIdTask extends Gs2RestSessionTask<MarkRestrainByUserIdResult> {
-        private MarkRestrainByUserIdRequest request;
-
-        public MarkRestrainByUserIdTask(
-            MarkRestrainByUserIdRequest request,
-            AsyncAction<AsyncResult<MarkRestrainByUserIdResult>> userCallback
-        ) {
-            super(
-                    (Gs2RestSession) session,
-                    userCallback
-            );
-            this.request = request;
-        }
-
-        @Override
-        public MarkRestrainByUserIdResult parse(JsonNode data) {
-            return MarkRestrainByUserIdResult.fromJson(data);
-        }
-
-        @Override
-        protected void executeImpl() {
-
-            String url = Gs2RestSession.EndpointHost
-                .replace("{service}", "skill-tree")
-                .replace("{region}", session.getRegion().getName())
-                + "/{namespaceName}/user/{userId}/status/{propertyId}/node/restrain/mark";
-
-            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
-            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
-            url = url.replace("{propertyId}", this.request.getPropertyId() == null || this.request.getPropertyId().length() == 0 ? "null" : String.valueOf(this.request.getPropertyId()));
-
-            builder.setBody(new ObjectMapper().valueToTree(
-                new HashMap<String, Object>() {{
-                    put("nodeModelNames", request.getNodeModelNames() == null ? null :
-                        request.getNodeModelNames().stream().map(item -> {
-                            return item;
-                        }
-                    ).collect(Collectors.toList()));
-                    put("contextStack", request.getContextStack());
-                }}
-            ).toString().getBytes());
-
-            builder
-                .setMethod(HttpTask.Method.POST)
-                .setUrl(url)
-                .setHeader("Content-Type", "application/json")
-                .setHttpResponseHandler(this);
-
-            if (this.request.getRequestId() != null) {
-                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
-            }
-            if (this.request.getDuplicationAvoider() != null) {
-                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
-            }
-            if (this.request.getTimeOffsetToken() != null) {
-                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
-            }
-
-            builder
-                .build()
-                .send();
-        }
-    }
-
-    public void markRestrainByUserIdAsync(
-            MarkRestrainByUserIdRequest request,
-            AsyncAction<AsyncResult<MarkRestrainByUserIdResult>> callback
-    ) {
-        MarkRestrainByUserIdTask task = new MarkRestrainByUserIdTask(request, callback);
-        session.execute(task);
-    }
-
-    public MarkRestrainByUserIdResult markRestrainByUserId(
-            MarkRestrainByUserIdRequest request
-    ) {
-        final AsyncResult<MarkRestrainByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
-        markRestrainByUserIdAsync(
-                request,
-                result -> resultAsyncResult[0] = result
-        );
-        while (resultAsyncResult[0] == null) {
-            try {
-                Thread.sleep(100);
-            } catch (InterruptedException e) {}
-        }
-
-        if(resultAsyncResult[0].getError() != null) {
-            throw resultAsyncResult[0].getError();
-        }
-
-        return resultAsyncResult[0].getResult();
-    }
-
-    class RestrainTask extends Gs2RestSessionTask<RestrainResult> {
-        private RestrainRequest request;
-
-        public RestrainTask(
-            RestrainRequest request,
-            AsyncAction<AsyncResult<RestrainResult>> userCallback
-        ) {
-            super(
-                    (Gs2RestSession) session,
-                    userCallback
-            );
-            this.request = request;
-        }
-
-        @Override
-        public RestrainResult parse(JsonNode data) {
-            return RestrainResult.fromJson(data);
-        }
-
-        @Override
-        protected void executeImpl() {
-
-            String url = Gs2RestSession.EndpointHost
-                .replace("{service}", "skill-tree")
-                .replace("{region}", session.getRegion().getName())
-                + "/{namespaceName}/user/me/status/{propertyId}/node/restrain";
-
-            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
-            url = url.replace("{propertyId}", this.request.getPropertyId() == null || this.request.getPropertyId().length() == 0 ? "null" : String.valueOf(this.request.getPropertyId()));
-
-            builder.setBody(new ObjectMapper().valueToTree(
-                new HashMap<String, Object>() {{
-                    put("nodeModelNames", request.getNodeModelNames() == null ? null :
-                        request.getNodeModelNames().stream().map(item -> {
-                            return item;
-                        }
-                    ).collect(Collectors.toList()));
-                    put("config", request.getConfig() == null ? null :
-                        request.getConfig().stream().map(item -> {
-                            //noinspection Convert2MethodRef
-                            return item.toJson();
-                        }
-                    ).collect(Collectors.toList()));
-                    put("contextStack", request.getContextStack());
-                }}
-            ).toString().getBytes());
-
-            builder
-                .setMethod(HttpTask.Method.POST)
-                .setUrl(url)
-                .setHeader("Content-Type", "application/json")
-                .setHttpResponseHandler(this);
-
-            if (this.request.getRequestId() != null) {
-                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
-            }
-            if (this.request.getAccessToken() != null) {
-                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
-            }
-            if (this.request.getDuplicationAvoider() != null) {
-                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
-            }
-
-            builder
-                .build()
-                .send();
-        }
-    }
-
-    public void restrainAsync(
-            RestrainRequest request,
-            AsyncAction<AsyncResult<RestrainResult>> callback
-    ) {
-        RestrainTask task = new RestrainTask(request, callback);
-        session.execute(task);
-    }
-
-    public RestrainResult restrain(
-            RestrainRequest request
-    ) {
-        final AsyncResult<RestrainResult>[] resultAsyncResult = new AsyncResult[]{null};
-        restrainAsync(
-                request,
-                result -> resultAsyncResult[0] = result
-        );
-        while (resultAsyncResult[0] == null) {
-            try {
-                Thread.sleep(100);
-            } catch (InterruptedException e) {}
-        }
-
-        if(resultAsyncResult[0].getError() != null) {
-            throw resultAsyncResult[0].getError();
-        }
-
-        return resultAsyncResult[0].getResult();
-    }
-
-    class RestrainByUserIdTask extends Gs2RestSessionTask<RestrainByUserIdResult> {
-        private RestrainByUserIdRequest request;
-
-        public RestrainByUserIdTask(
-            RestrainByUserIdRequest request,
-            AsyncAction<AsyncResult<RestrainByUserIdResult>> userCallback
-        ) {
-            super(
-                    (Gs2RestSession) session,
-                    userCallback
-            );
-            this.request = request;
-        }
-
-        @Override
-        public RestrainByUserIdResult parse(JsonNode data) {
-            return RestrainByUserIdResult.fromJson(data);
-        }
-
-        @Override
-        protected void executeImpl() {
-
-            String url = Gs2RestSession.EndpointHost
-                .replace("{service}", "skill-tree")
-                .replace("{region}", session.getRegion().getName())
-                + "/{namespaceName}/user/{userId}/status/{propertyId}/node/restrain";
-
-            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
-            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
-            url = url.replace("{propertyId}", this.request.getPropertyId() == null || this.request.getPropertyId().length() == 0 ? "null" : String.valueOf(this.request.getPropertyId()));
-
-            builder.setBody(new ObjectMapper().valueToTree(
-                new HashMap<String, Object>() {{
-                    put("nodeModelNames", request.getNodeModelNames() == null ? null :
-                        request.getNodeModelNames().stream().map(item -> {
-                            return item;
-                        }
-                    ).collect(Collectors.toList()));
-                    put("config", request.getConfig() == null ? null :
-                        request.getConfig().stream().map(item -> {
-                            //noinspection Convert2MethodRef
-                            return item.toJson();
-                        }
-                    ).collect(Collectors.toList()));
-                    put("contextStack", request.getContextStack());
-                }}
-            ).toString().getBytes());
-
-            builder
-                .setMethod(HttpTask.Method.POST)
-                .setUrl(url)
-                .setHeader("Content-Type", "application/json")
-                .setHttpResponseHandler(this);
-
-            if (this.request.getRequestId() != null) {
-                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
-            }
-            if (this.request.getDuplicationAvoider() != null) {
-                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
-            }
-            if (this.request.getTimeOffsetToken() != null) {
-                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
-            }
-
-            builder
-                .build()
-                .send();
-        }
-    }
-
-    public void restrainByUserIdAsync(
-            RestrainByUserIdRequest request,
-            AsyncAction<AsyncResult<RestrainByUserIdResult>> callback
-    ) {
-        RestrainByUserIdTask task = new RestrainByUserIdTask(request, callback);
-        session.execute(task);
-    }
-
-    public RestrainByUserIdResult restrainByUserId(
-            RestrainByUserIdRequest request
-    ) {
-        final AsyncResult<RestrainByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
-        restrainByUserIdAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );
@@ -3197,6 +2819,182 @@ public class Gs2SkillTreeRestClient extends AbstractGs2Client<Gs2SkillTreeRestCl
         return resultAsyncResult[0].getResult();
     }
 
+    class MarkResetByUserIdTask extends Gs2RestSessionTask<MarkResetByUserIdResult> {
+        private MarkResetByUserIdRequest request;
+
+        public MarkResetByUserIdTask(
+            MarkResetByUserIdRequest request,
+            AsyncAction<AsyncResult<MarkResetByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public MarkResetByUserIdResult parse(JsonNode data) {
+            return MarkResetByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "skill-tree")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/status/{propertyId}/reset/mark";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{propertyId}", this.request.getPropertyId() == null || this.request.getPropertyId().length() == 0 ? "null" : String.valueOf(this.request.getPropertyId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void markResetByUserIdAsync(
+            MarkResetByUserIdRequest request,
+            AsyncAction<AsyncResult<MarkResetByUserIdResult>> callback
+    ) {
+        MarkResetByUserIdTask task = new MarkResetByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public MarkResetByUserIdResult markResetByUserId(
+            MarkResetByUserIdRequest request
+    ) {
+        final AsyncResult<MarkResetByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        markResetByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class RestoreStatusByUserIdTask extends Gs2RestSessionTask<RestoreStatusByUserIdResult> {
+        private RestoreStatusByUserIdRequest request;
+
+        public RestoreStatusByUserIdTask(
+            RestoreStatusByUserIdRequest request,
+            AsyncAction<AsyncResult<RestoreStatusByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public RestoreStatusByUserIdResult parse(JsonNode data) {
+            return RestoreStatusByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "skill-tree")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/status/restore";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("status", request.getStatus() != null ? request.getStatus().toJson() : null);
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void restoreStatusByUserIdAsync(
+            RestoreStatusByUserIdRequest request,
+            AsyncAction<AsyncResult<RestoreStatusByUserIdResult>> callback
+    ) {
+        RestoreStatusByUserIdTask task = new RestoreStatusByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public RestoreStatusByUserIdResult restoreStatusByUserId(
+            RestoreStatusByUserIdRequest request
+    ) {
+        final AsyncResult<RestoreStatusByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        restoreStatusByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class MarkReleaseByStampSheetTask extends Gs2RestSessionTask<MarkReleaseByStampSheetResult> {
         private MarkReleaseByStampSheetRequest request;
 
@@ -3277,12 +3075,12 @@ public class Gs2SkillTreeRestClient extends AbstractGs2Client<Gs2SkillTreeRestCl
         return resultAsyncResult[0].getResult();
     }
 
-    class MarkRestrainByStampTaskTask extends Gs2RestSessionTask<MarkRestrainByStampTaskResult> {
-        private MarkRestrainByStampTaskRequest request;
+    class MarkResetByStampTaskTask extends Gs2RestSessionTask<MarkResetByStampTaskResult> {
+        private MarkResetByStampTaskRequest request;
 
-        public MarkRestrainByStampTaskTask(
-            MarkRestrainByStampTaskRequest request,
-            AsyncAction<AsyncResult<MarkRestrainByStampTaskResult>> userCallback
+        public MarkResetByStampTaskTask(
+            MarkResetByStampTaskRequest request,
+            AsyncAction<AsyncResult<MarkResetByStampTaskResult>> userCallback
         ) {
             super(
                     (Gs2RestSession) session,
@@ -3292,8 +3090,8 @@ public class Gs2SkillTreeRestClient extends AbstractGs2Client<Gs2SkillTreeRestCl
         }
 
         @Override
-        public MarkRestrainByStampTaskResult parse(JsonNode data) {
-            return MarkRestrainByStampTaskResult.fromJson(data);
+        public MarkResetByStampTaskResult parse(JsonNode data) {
+            return MarkResetByStampTaskResult.fromJson(data);
         }
 
         @Override
@@ -3302,7 +3100,7 @@ public class Gs2SkillTreeRestClient extends AbstractGs2Client<Gs2SkillTreeRestCl
             String url = Gs2RestSession.EndpointHost
                 .replace("{service}", "skill-tree")
                 .replace("{region}", session.getRegion().getName())
-                + "/stamp/status/restrain";
+                + "/stamp/status/reset/mark";
 
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
@@ -3328,19 +3126,99 @@ public class Gs2SkillTreeRestClient extends AbstractGs2Client<Gs2SkillTreeRestCl
         }
     }
 
-    public void markRestrainByStampTaskAsync(
-            MarkRestrainByStampTaskRequest request,
-            AsyncAction<AsyncResult<MarkRestrainByStampTaskResult>> callback
+    public void markResetByStampTaskAsync(
+            MarkResetByStampTaskRequest request,
+            AsyncAction<AsyncResult<MarkResetByStampTaskResult>> callback
     ) {
-        MarkRestrainByStampTaskTask task = new MarkRestrainByStampTaskTask(request, callback);
+        MarkResetByStampTaskTask task = new MarkResetByStampTaskTask(request, callback);
         session.execute(task);
     }
 
-    public MarkRestrainByStampTaskResult markRestrainByStampTask(
-            MarkRestrainByStampTaskRequest request
+    public MarkResetByStampTaskResult markResetByStampTask(
+            MarkResetByStampTaskRequest request
     ) {
-        final AsyncResult<MarkRestrainByStampTaskResult>[] resultAsyncResult = new AsyncResult[]{null};
-        markRestrainByStampTaskAsync(
+        final AsyncResult<MarkResetByStampTaskResult>[] resultAsyncResult = new AsyncResult[]{null};
+        markResetByStampTaskAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class RestoreStatusByStampSheetTask extends Gs2RestSessionTask<RestoreStatusByStampSheetResult> {
+        private RestoreStatusByStampSheetRequest request;
+
+        public RestoreStatusByStampSheetTask(
+            RestoreStatusByStampSheetRequest request,
+            AsyncAction<AsyncResult<RestoreStatusByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public RestoreStatusByStampSheetResult parse(JsonNode data) {
+            return RestoreStatusByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "skill-tree")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/status/restore";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void restoreStatusByStampSheetAsync(
+            RestoreStatusByStampSheetRequest request,
+            AsyncAction<AsyncResult<RestoreStatusByStampSheetResult>> callback
+    ) {
+        RestoreStatusByStampSheetTask task = new RestoreStatusByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public RestoreStatusByStampSheetResult restoreStatusByStampSheet(
+            RestoreStatusByStampSheetRequest request
+    ) {
+        final AsyncResult<RestoreStatusByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        restoreStatusByStampSheetAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );

@@ -29,12 +29,14 @@ import io.gs2.distributor.model.VerifyActionResult;
 import io.gs2.distributor.model.ConsumeActionResult;
 import io.gs2.distributor.model.AcquireActionResult;
 import io.gs2.distributor.model.TransactionResult;
+import io.gs2.distributor.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class IfExpressionByUserIdResult implements IResult, Serializable {
     private TransactionResult item;
     private Boolean expressionResult;
+    private List<AcquireAction> revertAcquireActions;
 
 	public TransactionResult getItem() {
 		return item;
@@ -62,13 +64,32 @@ public class IfExpressionByUserIdResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public IfExpressionByUserIdResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static IfExpressionByUserIdResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
         }
         return new IfExpressionByUserIdResult()
             .withItem(data.get("item") == null || data.get("item").isNull() ? null : TransactionResult.fromJson(data.get("item")))
-            .withExpressionResult(data.get("expressionResult") == null || data.get("expressionResult").isNull() ? null : data.get("expressionResult").booleanValue());
+            .withExpressionResult(data.get("expressionResult") == null || data.get("expressionResult").isNull() ? null : data.get("expressionResult").booleanValue())
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -76,6 +97,12 @@ public class IfExpressionByUserIdResult implements IResult, Serializable {
             new HashMap<String, Object>() {{
                 put("item", getItem() != null ? getItem().toJson() : null);
                 put("expressionResult", getExpressionResult());
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

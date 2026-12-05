@@ -25,6 +25,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
 import io.gs2.exchange.model.Config;
+import io.gs2.exchange.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -34,6 +35,7 @@ public class CreateAwaitByUserIdRequest extends Gs2BasicRequest<CreateAwaitByUse
     private String rateName;
     private Integer count;
     private List<Config> config;
+    private List<AcquireAction> revertAcquireActions;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -86,6 +88,16 @@ public class CreateAwaitByUserIdRequest extends Gs2BasicRequest<CreateAwaitByUse
 		this.config = config;
 		return this;
 	}
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+	public CreateAwaitByUserIdRequest withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -125,6 +137,12 @@ public class CreateAwaitByUserIdRequest extends Gs2BasicRequest<CreateAwaitByUse
                     return Config.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -137,6 +155,12 @@ public class CreateAwaitByUserIdRequest extends Gs2BasicRequest<CreateAwaitByUse
                 put("count", getCount());
                 put("config", getConfig() == null ? null :
                     getConfig().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
                         //noinspection Convert2MethodRef
                         return item.toJson();
                     }

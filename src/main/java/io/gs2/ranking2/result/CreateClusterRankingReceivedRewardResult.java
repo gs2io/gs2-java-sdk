@@ -26,11 +26,13 @@ import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.model.*;
 import io.gs2.ranking2.model.*;
 import io.gs2.ranking2.model.ClusterRankingReceivedReward;
+import io.gs2.ranking2.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class CreateClusterRankingReceivedRewardResult implements IResult, Serializable {
     private ClusterRankingReceivedReward item;
+    private List<AcquireAction> revertAcquireActions;
 
 	public ClusterRankingReceivedReward getItem() {
 		return item;
@@ -45,18 +47,43 @@ public class CreateClusterRankingReceivedRewardResult implements IResult, Serial
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public CreateClusterRankingReceivedRewardResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static CreateClusterRankingReceivedRewardResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
         }
         return new CreateClusterRankingReceivedRewardResult()
-            .withItem(data.get("item") == null || data.get("item").isNull() ? null : ClusterRankingReceivedReward.fromJson(data.get("item")));
+            .withItem(data.get("item") == null || data.get("item").isNull() ? null : ClusterRankingReceivedReward.fromJson(data.get("item")))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
         return new ObjectMapper().valueToTree(
             new HashMap<String, Object>() {{
                 put("item", getItem() != null ? getItem().toJson() : null);
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

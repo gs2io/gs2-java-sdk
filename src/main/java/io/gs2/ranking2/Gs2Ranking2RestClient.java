@@ -3599,6 +3599,86 @@ public class Gs2Ranking2RestClient extends AbstractGs2Client<Gs2Ranking2RestClie
         return resultAsyncResult[0].getResult();
     }
 
+    class DeleteGlobalRankingReceivedRewardByStampSheetTask extends Gs2RestSessionTask<DeleteGlobalRankingReceivedRewardByStampSheetResult> {
+        private DeleteGlobalRankingReceivedRewardByStampSheetRequest request;
+
+        public DeleteGlobalRankingReceivedRewardByStampSheetTask(
+            DeleteGlobalRankingReceivedRewardByStampSheetRequest request,
+            AsyncAction<AsyncResult<DeleteGlobalRankingReceivedRewardByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DeleteGlobalRankingReceivedRewardByStampSheetResult parse(JsonNode data) {
+            return DeleteGlobalRankingReceivedRewardByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "ranking2")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/ranking/global/reward/received/delete";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void deleteGlobalRankingReceivedRewardByStampSheetAsync(
+            DeleteGlobalRankingReceivedRewardByStampSheetRequest request,
+            AsyncAction<AsyncResult<DeleteGlobalRankingReceivedRewardByStampSheetResult>> callback
+    ) {
+        DeleteGlobalRankingReceivedRewardByStampSheetTask task = new DeleteGlobalRankingReceivedRewardByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public DeleteGlobalRankingReceivedRewardByStampSheetResult deleteGlobalRankingReceivedRewardByStampSheet(
+            DeleteGlobalRankingReceivedRewardByStampSheetRequest request
+    ) {
+        final AsyncResult<DeleteGlobalRankingReceivedRewardByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        deleteGlobalRankingReceivedRewardByStampSheetAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class DescribeGlobalRankingsTask extends Gs2RestSessionTask<DescribeGlobalRankingsResult> {
         private DescribeGlobalRankingsRequest request;
 
@@ -6379,6 +6459,86 @@ public class Gs2Ranking2RestClient extends AbstractGs2Client<Gs2Ranking2RestClie
     ) {
         final AsyncResult<CreateClusterRankingReceivedRewardByStampTaskResult>[] resultAsyncResult = new AsyncResult[]{null};
         createClusterRankingReceivedRewardByStampTaskAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DeleteClusterRankingReceivedRewardByStampSheetTask extends Gs2RestSessionTask<DeleteClusterRankingReceivedRewardByStampSheetResult> {
+        private DeleteClusterRankingReceivedRewardByStampSheetRequest request;
+
+        public DeleteClusterRankingReceivedRewardByStampSheetTask(
+            DeleteClusterRankingReceivedRewardByStampSheetRequest request,
+            AsyncAction<AsyncResult<DeleteClusterRankingReceivedRewardByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DeleteClusterRankingReceivedRewardByStampSheetResult parse(JsonNode data) {
+            return DeleteClusterRankingReceivedRewardByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "ranking2")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/ranking/cluster/reward/received/delete";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void deleteClusterRankingReceivedRewardByStampSheetAsync(
+            DeleteClusterRankingReceivedRewardByStampSheetRequest request,
+            AsyncAction<AsyncResult<DeleteClusterRankingReceivedRewardByStampSheetResult>> callback
+    ) {
+        DeleteClusterRankingReceivedRewardByStampSheetTask task = new DeleteClusterRankingReceivedRewardByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public DeleteClusterRankingReceivedRewardByStampSheetResult deleteClusterRankingReceivedRewardByStampSheet(
+            DeleteClusterRankingReceivedRewardByStampSheetRequest request
+    ) {
+        final AsyncResult<DeleteClusterRankingReceivedRewardByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        deleteClusterRankingReceivedRewardByStampSheetAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );

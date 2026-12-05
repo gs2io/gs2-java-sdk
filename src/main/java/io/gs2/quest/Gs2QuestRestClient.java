@@ -1778,6 +1778,7 @@ public class Gs2QuestRestClient extends AbstractGs2Client<Gs2QuestRestClient> {
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("failedAcquireActionsMode", request.getFailedAcquireActionsMode());
                     put("failedAcquireActions", request.getFailedAcquireActions() == null ? null :
                         request.getFailedAcquireActions().stream().map(item -> {
                             //noinspection Convert2MethodRef
@@ -1980,6 +1981,7 @@ public class Gs2QuestRestClient extends AbstractGs2Client<Gs2QuestRestClient> {
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("failedAcquireActionsMode", request.getFailedAcquireActionsMode());
                     put("failedAcquireActions", request.getFailedAcquireActions() == null ? null :
                         request.getFailedAcquireActions().stream().map(item -> {
                             //noinspection Convert2MethodRef
@@ -2694,6 +2696,12 @@ public class Gs2QuestRestClient extends AbstractGs2Client<Gs2QuestRestClient> {
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("revertAcquireActions", request.getRevertAcquireActions() == null ? null :
+                        request.getRevertAcquireActions().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -3306,6 +3314,94 @@ public class Gs2QuestRestClient extends AbstractGs2Client<Gs2QuestRestClient> {
         return resultAsyncResult[0].getResult();
     }
 
+    class RestoreProgressByUserIdTask extends Gs2RestSessionTask<RestoreProgressByUserIdResult> {
+        private RestoreProgressByUserIdRequest request;
+
+        public RestoreProgressByUserIdTask(
+            RestoreProgressByUserIdRequest request,
+            AsyncAction<AsyncResult<RestoreProgressByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public RestoreProgressByUserIdResult parse(JsonNode data) {
+            return RestoreProgressByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "quest")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/progress/restore";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("progress", request.getProgress() != null ? request.getProgress().toJson() : null);
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void restoreProgressByUserIdAsync(
+            RestoreProgressByUserIdRequest request,
+            AsyncAction<AsyncResult<RestoreProgressByUserIdResult>> callback
+    ) {
+        RestoreProgressByUserIdTask task = new RestoreProgressByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public RestoreProgressByUserIdResult restoreProgressByUserId(
+            RestoreProgressByUserIdRequest request
+    ) {
+        final AsyncResult<RestoreProgressByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        restoreProgressByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class DeleteProgressTask extends Gs2RestSessionTask<DeleteProgressResult> {
         private DeleteProgressRequest request;
 
@@ -3543,6 +3639,86 @@ public class Gs2QuestRestClient extends AbstractGs2Client<Gs2QuestRestClient> {
     ) {
         final AsyncResult<CreateProgressByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
         createProgressByStampSheetAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class RestoreProgressByStampSheetTask extends Gs2RestSessionTask<RestoreProgressByStampSheetResult> {
+        private RestoreProgressByStampSheetRequest request;
+
+        public RestoreProgressByStampSheetTask(
+            RestoreProgressByStampSheetRequest request,
+            AsyncAction<AsyncResult<RestoreProgressByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public RestoreProgressByStampSheetResult parse(JsonNode data) {
+            return RestoreProgressByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "quest")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/progress/restore";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void restoreProgressByStampSheetAsync(
+            RestoreProgressByStampSheetRequest request,
+            AsyncAction<AsyncResult<RestoreProgressByStampSheetResult>> callback
+    ) {
+        RestoreProgressByStampSheetTask task = new RestoreProgressByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public RestoreProgressByStampSheetResult restoreProgressByStampSheet(
+            RestoreProgressByStampSheetRequest request
+    ) {
+        final AsyncResult<RestoreProgressByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        restoreProgressByStampSheetAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );

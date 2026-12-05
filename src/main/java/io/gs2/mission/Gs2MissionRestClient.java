@@ -880,6 +880,99 @@ public class Gs2MissionRestClient extends AbstractGs2Client<Gs2MissionRestClient
         return resultAsyncResult[0].getResult();
     }
 
+    class BatchRevertReceiveByUserIdTask extends Gs2RestSessionTask<BatchRevertReceiveByUserIdResult> {
+        private BatchRevertReceiveByUserIdRequest request;
+
+        public BatchRevertReceiveByUserIdTask(
+            BatchRevertReceiveByUserIdRequest request,
+            AsyncAction<AsyncResult<BatchRevertReceiveByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public BatchRevertReceiveByUserIdResult parse(JsonNode data) {
+            return BatchRevertReceiveByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "mission")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/complete/group/{missionGroupName}/task/any/revert/batch";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{missionGroupName}", this.request.getMissionGroupName() == null || this.request.getMissionGroupName().length() == 0 ? "null" : String.valueOf(this.request.getMissionGroupName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("missionTaskNames", request.getMissionTaskNames() == null ? null :
+                        request.getMissionTaskNames().stream().map(item -> {
+                            return item;
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void batchRevertReceiveByUserIdAsync(
+            BatchRevertReceiveByUserIdRequest request,
+            AsyncAction<AsyncResult<BatchRevertReceiveByUserIdResult>> callback
+    ) {
+        BatchRevertReceiveByUserIdTask task = new BatchRevertReceiveByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public BatchRevertReceiveByUserIdResult batchRevertReceiveByUserId(
+            BatchRevertReceiveByUserIdRequest request
+    ) {
+        final AsyncResult<BatchRevertReceiveByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        batchRevertReceiveByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class GetCompleteTask extends Gs2RestSessionTask<GetCompleteResult> {
         private GetCompleteRequest request;
 
@@ -1717,6 +1810,86 @@ public class Gs2MissionRestClient extends AbstractGs2Client<Gs2MissionRestClient
     ) {
         final AsyncResult<RevertReceiveByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
         revertReceiveByStampSheetAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class BatchRevertReceiveByStampSheetTask extends Gs2RestSessionTask<BatchRevertReceiveByStampSheetResult> {
+        private BatchRevertReceiveByStampSheetRequest request;
+
+        public BatchRevertReceiveByStampSheetTask(
+            BatchRevertReceiveByStampSheetRequest request,
+            AsyncAction<AsyncResult<BatchRevertReceiveByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public BatchRevertReceiveByStampSheetResult parse(JsonNode data) {
+            return BatchRevertReceiveByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "mission")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/revert/batch";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void batchRevertReceiveByStampSheetAsync(
+            BatchRevertReceiveByStampSheetRequest request,
+            AsyncAction<AsyncResult<BatchRevertReceiveByStampSheetResult>> callback
+    ) {
+        BatchRevertReceiveByStampSheetTask task = new BatchRevertReceiveByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public BatchRevertReceiveByStampSheetResult batchRevertReceiveByStampSheet(
+            BatchRevertReceiveByStampSheetRequest request
+    ) {
+        final AsyncResult<BatchRevertReceiveByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        batchRevertReceiveByStampSheetAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );

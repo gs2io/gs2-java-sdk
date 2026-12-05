@@ -2024,6 +2024,8 @@ public class Gs2ScheduleRestClient extends AbstractGs2Client<Gs2ScheduleRestClie
                     put("triggerStrategy", request.getTriggerStrategy());
                     put("ttl", request.getTtl());
                     put("eventId", request.getEventId());
+                    put("triggeredAt", request.getTriggeredAt());
+                    put("expiresAt", request.getExpiresAt());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());

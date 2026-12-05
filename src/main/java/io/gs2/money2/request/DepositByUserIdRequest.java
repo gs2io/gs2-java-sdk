@@ -33,6 +33,7 @@ public class DepositByUserIdRequest extends Gs2BasicRequest<DepositByUserIdReque
     private String userId;
     private Integer slot;
     private List<DepositTransaction> depositTransactions;
+    private Boolean ignoreBuff;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -75,6 +76,16 @@ public class DepositByUserIdRequest extends Gs2BasicRequest<DepositByUserIdReque
 		this.depositTransactions = depositTransactions;
 		return this;
 	}
+	public Boolean getIgnoreBuff() {
+		return ignoreBuff;
+	}
+	public void setIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+	}
+	public DepositByUserIdRequest withIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -113,6 +124,7 @@ public class DepositByUserIdRequest extends Gs2BasicRequest<DepositByUserIdReque
                     return DepositTransaction.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withIgnoreBuff(data.get("ignoreBuff") == null || data.get("ignoreBuff").isNull() ? null : data.get("ignoreBuff").booleanValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -128,6 +140,7 @@ public class DepositByUserIdRequest extends Gs2BasicRequest<DepositByUserIdReque
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("ignoreBuff", getIgnoreBuff());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

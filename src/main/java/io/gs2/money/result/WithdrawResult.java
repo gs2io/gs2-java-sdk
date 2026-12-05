@@ -27,12 +27,14 @@ import io.gs2.core.model.*;
 import io.gs2.money.model.*;
 import io.gs2.money.model.WalletDetail;
 import io.gs2.money.model.Wallet;
+import io.gs2.money.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class WithdrawResult implements IResult, Serializable {
     private Wallet item;
     private Float price;
+    private List<AcquireAction> revertAcquireActions;
 
 	public Wallet getItem() {
 		return item;
@@ -60,13 +62,32 @@ public class WithdrawResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public WithdrawResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static WithdrawResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
         }
         return new WithdrawResult()
             .withItem(data.get("item") == null || data.get("item").isNull() ? null : Wallet.fromJson(data.get("item")))
-            .withPrice(data.get("price") == null || data.get("price").isNull() ? null : data.get("price").floatValue());
+            .withPrice(data.get("price") == null || data.get("price").isNull() ? null : data.get("price").floatValue())
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -74,6 +95,12 @@ public class WithdrawResult implements IResult, Serializable {
             new HashMap<String, Object>() {{
                 put("item", getItem() != null ? getItem().toJson() : null);
                 put("price", getPrice());
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

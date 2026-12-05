@@ -34,6 +34,7 @@ public class AddExperienceByUserIdRequest extends Gs2BasicRequest<AddExperienceB
     private String propertyId;
     private Long experienceValue;
     private Boolean truncateExperienceWhenRankUp;
+    private Boolean ignoreBuff;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -96,6 +97,16 @@ public class AddExperienceByUserIdRequest extends Gs2BasicRequest<AddExperienceB
 		this.truncateExperienceWhenRankUp = truncateExperienceWhenRankUp;
 		return this;
 	}
+	public Boolean getIgnoreBuff() {
+		return ignoreBuff;
+	}
+	public void setIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+	}
+	public AddExperienceByUserIdRequest withIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -131,6 +142,7 @@ public class AddExperienceByUserIdRequest extends Gs2BasicRequest<AddExperienceB
             .withPropertyId(data.get("propertyId") == null || data.get("propertyId").isNull() ? null : data.get("propertyId").asText())
             .withExperienceValue(data.get("experienceValue") == null || data.get("experienceValue").isNull() ? null : data.get("experienceValue").longValue())
             .withTruncateExperienceWhenRankUp(data.get("truncateExperienceWhenRankUp") == null || data.get("truncateExperienceWhenRankUp").isNull() ? null : data.get("truncateExperienceWhenRankUp").booleanValue())
+            .withIgnoreBuff(data.get("ignoreBuff") == null || data.get("ignoreBuff").isNull() ? null : data.get("ignoreBuff").booleanValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -143,6 +155,7 @@ public class AddExperienceByUserIdRequest extends Gs2BasicRequest<AddExperienceB
                 put("propertyId", getPropertyId());
                 put("experienceValue", getExperienceValue());
                 put("truncateExperienceWhenRankUp", getTruncateExperienceWhenRankUp());
+                put("ignoreBuff", getIgnoreBuff());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

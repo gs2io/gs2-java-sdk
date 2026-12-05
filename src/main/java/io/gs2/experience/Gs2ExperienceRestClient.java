@@ -3245,6 +3245,7 @@ public class Gs2ExperienceRestClient extends AbstractGs2Client<Gs2ExperienceRest
                 new HashMap<String, Object>() {{
                     put("experienceValue", request.getExperienceValue());
                     put("truncateExperienceWhenRankUp", request.getTruncateExperienceWhenRankUp());
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -3424,6 +3425,7 @@ public class Gs2ExperienceRestClient extends AbstractGs2Client<Gs2ExperienceRest
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
                     put("experienceValue", request.getExperienceValue());
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());

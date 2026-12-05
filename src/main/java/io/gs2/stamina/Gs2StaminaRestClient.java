@@ -4081,6 +4081,7 @@ public class Gs2StaminaRestClient extends AbstractGs2Client<Gs2StaminaRestClient
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
                     put("consumeValue", request.getConsumeValue());
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -4345,6 +4346,7 @@ public class Gs2StaminaRestClient extends AbstractGs2Client<Gs2StaminaRestClient
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
                     put("recoverValue", request.getRecoverValue());
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());

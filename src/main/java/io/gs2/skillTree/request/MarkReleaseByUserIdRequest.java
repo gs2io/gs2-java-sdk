@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
+import io.gs2.skillTree.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -32,6 +33,7 @@ public class MarkReleaseByUserIdRequest extends Gs2BasicRequest<MarkReleaseByUse
     private String userId;
     private String propertyId;
     private List<String> nodeModelNames;
+    private List<AcquireAction> revertAcquireActions;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -74,6 +76,16 @@ public class MarkReleaseByUserIdRequest extends Gs2BasicRequest<MarkReleaseByUse
 		this.nodeModelNames = nodeModelNames;
 		return this;
 	}
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+	public MarkReleaseByUserIdRequest withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -111,6 +123,12 @@ public class MarkReleaseByUserIdRequest extends Gs2BasicRequest<MarkReleaseByUse
                     return item.asText();
                 }
             ).collect(Collectors.toList()))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -123,6 +141,12 @@ public class MarkReleaseByUserIdRequest extends Gs2BasicRequest<MarkReleaseByUse
                 put("nodeModelNames", getNodeModelNames() == null ? null :
                     getNodeModelNames().stream().map(item -> {
                         return item;
+                    }
+                ).collect(Collectors.toList()));
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
                     }
                 ).collect(Collectors.toList()));
                 put("timeOffsetToken", getTimeOffsetToken());

@@ -33,6 +33,7 @@ public class WithdrawByUserIdRequest extends Gs2BasicRequest<WithdrawByUserIdReq
     private Integer slot;
     private Integer withdrawCount;
     private Boolean paidOnly;
+    private Boolean ignoreBuff;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -85,6 +86,16 @@ public class WithdrawByUserIdRequest extends Gs2BasicRequest<WithdrawByUserIdReq
 		this.paidOnly = paidOnly;
 		return this;
 	}
+	public Boolean getIgnoreBuff() {
+		return ignoreBuff;
+	}
+	public void setIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+	}
+	public WithdrawByUserIdRequest withIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -119,6 +130,7 @@ public class WithdrawByUserIdRequest extends Gs2BasicRequest<WithdrawByUserIdReq
             .withSlot(data.get("slot") == null || data.get("slot").isNull() ? null : data.get("slot").intValue())
             .withWithdrawCount(data.get("withdrawCount") == null || data.get("withdrawCount").isNull() ? null : data.get("withdrawCount").intValue())
             .withPaidOnly(data.get("paidOnly") == null || data.get("paidOnly").isNull() ? null : data.get("paidOnly").booleanValue())
+            .withIgnoreBuff(data.get("ignoreBuff") == null || data.get("ignoreBuff").isNull() ? null : data.get("ignoreBuff").booleanValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -130,6 +142,7 @@ public class WithdrawByUserIdRequest extends Gs2BasicRequest<WithdrawByUserIdReq
                 put("slot", getSlot());
                 put("withdrawCount", getWithdrawCount());
                 put("paidOnly", getPaidOnly());
+                put("ignoreBuff", getIgnoreBuff());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

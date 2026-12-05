@@ -6765,6 +6765,7 @@ public class Gs2InventoryRestClient extends AbstractGs2Client<Gs2InventoryRestCl
                     put("expiresAt", request.getExpiresAt());
                     put("createNewItemSet", request.getCreateNewItemSet());
                     put("itemSetName", request.getItemSetName());
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -7037,6 +7038,7 @@ public class Gs2InventoryRestClient extends AbstractGs2Client<Gs2InventoryRestCl
                 new HashMap<String, Object>() {{
                     put("consumeCount", request.getConsumeCount());
                     put("itemSetName", request.getItemSetName());
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -9390,6 +9392,7 @@ public class Gs2InventoryRestClient extends AbstractGs2Client<Gs2InventoryRestCl
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -9577,6 +9580,7 @@ public class Gs2InventoryRestClient extends AbstractGs2Client<Gs2InventoryRestCl
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -10704,6 +10708,7 @@ public class Gs2InventoryRestClient extends AbstractGs2Client<Gs2InventoryRestCl
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
                     put("acquireCount", request.getAcquireCount());
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -10883,6 +10888,7 @@ public class Gs2InventoryRestClient extends AbstractGs2Client<Gs2InventoryRestCl
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
                     put("consumeCount", request.getConsumeCount());
+                    put("ignoreBuff", request.getIgnoreBuff());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());

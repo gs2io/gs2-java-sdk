@@ -28,12 +28,14 @@ import io.gs2.mission.model.*;
 import io.gs2.mission.model.ScopedValue;
 import io.gs2.mission.model.Counter;
 import io.gs2.mission.model.Complete;
+import io.gs2.mission.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class DecreaseCounterResult implements IResult, Serializable {
     private Counter item;
     private List<Complete> changedCompletes;
+    private List<AcquireAction> revertAcquireActions;
 
 	public Counter getItem() {
 		return item;
@@ -61,6 +63,19 @@ public class DecreaseCounterResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public DecreaseCounterResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static DecreaseCounterResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
@@ -72,6 +87,12 @@ public class DecreaseCounterResult implements IResult, Serializable {
                     //noinspection Convert2MethodRef
                     return Complete.fromJson(item);
                 }
+            ).collect(Collectors.toList()))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
             ).collect(Collectors.toList()));
     }
 
@@ -81,6 +102,12 @@ public class DecreaseCounterResult implements IResult, Serializable {
                 put("item", getItem() != null ? getItem().toJson() : null);
                 put("changedCompletes", getChangedCompletes() == null ? null :
                     getChangedCompletes().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
                         //noinspection Convert2MethodRef
                         return item.toJson();
                     }

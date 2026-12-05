@@ -42,6 +42,7 @@ public class CreateQuestModelMasterRequest extends Gs2BasicRequest<CreateQuestMo
     private List<AcquireAction> firstCompleteAcquireActions;
     private List<VerifyAction> verifyActions;
     private List<ConsumeAction> consumeActions;
+    private String failedAcquireActionsMode;
     private List<AcquireAction> failedAcquireActions;
     private List<String> premiseQuestNames;
 	public String getNamespaceName() {
@@ -144,6 +145,16 @@ public class CreateQuestModelMasterRequest extends Gs2BasicRequest<CreateQuestMo
 		this.consumeActions = consumeActions;
 		return this;
 	}
+	public String getFailedAcquireActionsMode() {
+		return failedAcquireActionsMode;
+	}
+	public void setFailedAcquireActionsMode(String failedAcquireActionsMode) {
+		this.failedAcquireActionsMode = failedAcquireActionsMode;
+	}
+	public CreateQuestModelMasterRequest withFailedAcquireActionsMode(String failedAcquireActionsMode) {
+		this.failedAcquireActionsMode = failedAcquireActionsMode;
+		return this;
+	}
 	public List<AcquireAction> getFailedAcquireActions() {
 		return failedAcquireActions;
 	}
@@ -200,6 +211,7 @@ public class CreateQuestModelMasterRequest extends Gs2BasicRequest<CreateQuestMo
                     return ConsumeAction.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withFailedAcquireActionsMode(data.get("failedAcquireActionsMode") == null || data.get("failedAcquireActionsMode").isNull() ? null : data.get("failedAcquireActionsMode").asText())
             .withFailedAcquireActions(data.get("failedAcquireActions") == null || data.get("failedAcquireActions").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("failedAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
@@ -246,6 +258,7 @@ public class CreateQuestModelMasterRequest extends Gs2BasicRequest<CreateQuestMo
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("failedAcquireActionsMode", getFailedAcquireActionsMode());
                 put("failedAcquireActions", getFailedAcquireActions() == null ? null :
                     getFailedAcquireActions().stream().map(item -> {
                         //noinspection Convert2MethodRef

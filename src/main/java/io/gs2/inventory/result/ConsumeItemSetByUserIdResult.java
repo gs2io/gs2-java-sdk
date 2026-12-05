@@ -28,6 +28,7 @@ import io.gs2.inventory.model.*;
 import io.gs2.inventory.model.ItemSet;
 import io.gs2.inventory.model.ItemModel;
 import io.gs2.inventory.model.Inventory;
+import io.gs2.inventory.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -35,6 +36,7 @@ public class ConsumeItemSetByUserIdResult implements IResult, Serializable {
     private List<ItemSet> items;
     private ItemModel itemModel;
     private Inventory inventory;
+    private List<AcquireAction> revertAcquireActions;
 
 	public List<ItemSet> getItems() {
 		return items;
@@ -75,6 +77,19 @@ public class ConsumeItemSetByUserIdResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public ConsumeItemSetByUserIdResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static ConsumeItemSetByUserIdResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
@@ -87,7 +102,13 @@ public class ConsumeItemSetByUserIdResult implements IResult, Serializable {
                 }
             ).collect(Collectors.toList()))
             .withItemModel(data.get("itemModel") == null || data.get("itemModel").isNull() ? null : ItemModel.fromJson(data.get("itemModel")))
-            .withInventory(data.get("inventory") == null || data.get("inventory").isNull() ? null : Inventory.fromJson(data.get("inventory")));
+            .withInventory(data.get("inventory") == null || data.get("inventory").isNull() ? null : Inventory.fromJson(data.get("inventory")))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -101,6 +122,12 @@ public class ConsumeItemSetByUserIdResult implements IResult, Serializable {
                 ).collect(Collectors.toList()));
                 put("itemModel", getItemModel() != null ? getItemModel().toJson() : null);
                 put("inventory", getInventory() != null ? getInventory().toJson() : null);
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

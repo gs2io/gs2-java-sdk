@@ -38,6 +38,8 @@ public class RateModelMaster implements IModel, Serializable, Comparable<RateMod
 	private String timingType;
 	private Integer lockTime;
 	private List<AcquireAction> acquireActions;
+	private String cancelMode;
+	private List<AcquireAction> cancelAcquireActions;
 	private Long createdAt;
 	private Long updatedAt;
 	private Long revision;
@@ -131,6 +133,26 @@ public class RateModelMaster implements IModel, Serializable, Comparable<RateMod
 		this.acquireActions = acquireActions;
 		return this;
 	}
+	public String getCancelMode() {
+		return cancelMode;
+	}
+	public void setCancelMode(String cancelMode) {
+		this.cancelMode = cancelMode;
+	}
+	public RateModelMaster withCancelMode(String cancelMode) {
+		this.cancelMode = cancelMode;
+		return this;
+	}
+	public List<AcquireAction> getCancelAcquireActions() {
+		return cancelAcquireActions;
+	}
+	public void setCancelAcquireActions(List<AcquireAction> cancelAcquireActions) {
+		this.cancelAcquireActions = cancelAcquireActions;
+	}
+	public RateModelMaster withCancelAcquireActions(List<AcquireAction> cancelAcquireActions) {
+		this.cancelAcquireActions = cancelAcquireActions;
+		return this;
+	}
 	public Long getCreatedAt() {
 		return createdAt;
 	}
@@ -191,6 +213,13 @@ public class RateModelMaster implements IModel, Serializable, Comparable<RateMod
                     return AcquireAction.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withCancelMode(data.get("cancelMode") == null || data.get("cancelMode").isNull() ? null : data.get("cancelMode").asText())
+            .withCancelAcquireActions(data.get("cancelAcquireActions") == null || data.get("cancelAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("cancelAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
             .withRevision(data.get("revision") == null || data.get("revision").isNull() ? null : data.get("revision").longValue());
@@ -223,6 +252,13 @@ public class RateModelMaster implements IModel, Serializable, Comparable<RateMod
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("cancelMode", getCancelMode());
+                put("cancelAcquireActions", getCancelAcquireActions() == null ? null :
+                    getCancelAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
                 put("revision", getRevision());
@@ -248,6 +284,8 @@ public class RateModelMaster implements IModel, Serializable, Comparable<RateMod
         result = prime * result + ((this.timingType == null) ? 0 : this.timingType.hashCode());
         result = prime * result + ((this.lockTime == null) ? 0 : this.lockTime.hashCode());
         result = prime * result + ((this.acquireActions == null) ? 0 : this.acquireActions.hashCode());
+        result = prime * result + ((this.cancelMode == null) ? 0 : this.cancelMode.hashCode());
+        result = prime * result + ((this.cancelAcquireActions == null) ? 0 : this.cancelAcquireActions.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
         result = prime * result + ((this.revision == null) ? 0 : this.revision.hashCode());
@@ -306,6 +344,16 @@ public class RateModelMaster implements IModel, Serializable, Comparable<RateMod
 		if (acquireActions == null) {
 			return other.acquireActions == null;
 		} else if (!acquireActions.equals(other.acquireActions)) {
+			return false;
+		}
+		if (cancelMode == null) {
+			return other.cancelMode == null;
+		} else if (!cancelMode.equals(other.cancelMode)) {
+			return false;
+		}
+		if (cancelAcquireActions == null) {
+			return other.cancelAcquireActions == null;
+		} else if (!cancelAcquireActions.equals(other.cancelAcquireActions)) {
 			return false;
 		}
 		if (createdAt == null) {

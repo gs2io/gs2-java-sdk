@@ -37,6 +37,7 @@ public class QuestModel implements IModel, Serializable, Comparable<QuestModel> 
 	private List<AcquireAction> firstCompleteAcquireActions;
 	private List<VerifyAction> verifyActions;
 	private List<ConsumeAction> consumeActions;
+	private String failedAcquireActionsMode;
 	private List<AcquireAction> failedAcquireActions;
 	private List<String> premiseQuestNames;
 	public String getQuestModelId() {
@@ -119,6 +120,16 @@ public class QuestModel implements IModel, Serializable, Comparable<QuestModel> 
 		this.consumeActions = consumeActions;
 		return this;
 	}
+	public String getFailedAcquireActionsMode() {
+		return failedAcquireActionsMode;
+	}
+	public void setFailedAcquireActionsMode(String failedAcquireActionsMode) {
+		this.failedAcquireActionsMode = failedAcquireActionsMode;
+	}
+	public QuestModel withFailedAcquireActionsMode(String failedAcquireActionsMode) {
+		this.failedAcquireActionsMode = failedAcquireActionsMode;
+		return this;
+	}
 	public List<AcquireAction> getFailedAcquireActions() {
 		return failedAcquireActions;
 	}
@@ -173,6 +184,7 @@ public class QuestModel implements IModel, Serializable, Comparable<QuestModel> 
                     return ConsumeAction.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withFailedAcquireActionsMode(data.get("failedAcquireActionsMode") == null || data.get("failedAcquireActionsMode").isNull() ? null : data.get("failedAcquireActionsMode").asText())
             .withFailedAcquireActions(data.get("failedAcquireActions") == null || data.get("failedAcquireActions").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("failedAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
@@ -217,6 +229,7 @@ public class QuestModel implements IModel, Serializable, Comparable<QuestModel> 
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("failedAcquireActionsMode", getFailedAcquireActionsMode());
                 put("failedAcquireActions", getFailedAcquireActions() == null ? null :
                     getFailedAcquireActions().stream().map(item -> {
                         //noinspection Convert2MethodRef
@@ -249,6 +262,7 @@ public class QuestModel implements IModel, Serializable, Comparable<QuestModel> 
         result = prime * result + ((this.firstCompleteAcquireActions == null) ? 0 : this.firstCompleteAcquireActions.hashCode());
         result = prime * result + ((this.verifyActions == null) ? 0 : this.verifyActions.hashCode());
         result = prime * result + ((this.consumeActions == null) ? 0 : this.consumeActions.hashCode());
+        result = prime * result + ((this.failedAcquireActionsMode == null) ? 0 : this.failedAcquireActionsMode.hashCode());
         result = prime * result + ((this.failedAcquireActions == null) ? 0 : this.failedAcquireActions.hashCode());
         result = prime * result + ((this.premiseQuestNames == null) ? 0 : this.premiseQuestNames.hashCode());
 		return result;
@@ -301,6 +315,11 @@ public class QuestModel implements IModel, Serializable, Comparable<QuestModel> 
 		if (consumeActions == null) {
 			return other.consumeActions == null;
 		} else if (!consumeActions.equals(other.consumeActions)) {
+			return false;
+		}
+		if (failedAcquireActionsMode == null) {
+			return other.failedAcquireActionsMode == null;
+		} else if (!failedAcquireActionsMode.equals(other.failedAcquireActionsMode)) {
 			return false;
 		}
 		if (failedAcquireActions == null) {

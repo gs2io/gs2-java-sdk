@@ -28,11 +28,13 @@ import io.gs2.guild.model.*;
 import io.gs2.guild.model.RoleModel;
 import io.gs2.guild.model.Member;
 import io.gs2.guild.model.Guild;
+import io.gs2.guild.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class DecreaseMaximumCurrentMaximumMemberCountResult implements IResult, Serializable {
     private Guild item;
+    private List<AcquireAction> revertAcquireActions;
 
 	public Guild getItem() {
 		return item;
@@ -47,18 +49,43 @@ public class DecreaseMaximumCurrentMaximumMemberCountResult implements IResult, 
 		return this;
 	}
 
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+
+	public DecreaseMaximumCurrentMaximumMemberCountResult withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
+
     public static DecreaseMaximumCurrentMaximumMemberCountResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
         }
         return new DecreaseMaximumCurrentMaximumMemberCountResult()
-            .withItem(data.get("item") == null || data.get("item").isNull() ? null : Guild.fromJson(data.get("item")));
+            .withItem(data.get("item") == null || data.get("item").isNull() ? null : Guild.fromJson(data.get("item")))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
         return new ObjectMapper().valueToTree(
             new HashMap<String, Object>() {{
                 put("item", getItem() != null ? getItem().toJson() : null);
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

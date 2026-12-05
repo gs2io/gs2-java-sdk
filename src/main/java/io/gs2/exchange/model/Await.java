@@ -36,6 +36,7 @@ public class Await implements IModel, Serializable, Comparable<Await> {
 	private Integer count;
 	private Integer skipSeconds;
 	private List<Config> config;
+	private List<AcquireAction> revertAcquireActions;
 	private Long acquirableAt;
 	private Long exchangedAt;
 	private Long createdAt;
@@ -110,6 +111,16 @@ public class Await implements IModel, Serializable, Comparable<Await> {
 		this.config = config;
 		return this;
 	}
+	public List<AcquireAction> getRevertAcquireActions() {
+		return revertAcquireActions;
+	}
+	public void setRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+	}
+	public Await withRevertAcquireActions(List<AcquireAction> revertAcquireActions) {
+		this.revertAcquireActions = revertAcquireActions;
+		return this;
+	}
 	public Long getAcquirableAt() {
 		return acquirableAt;
 	}
@@ -168,6 +179,12 @@ public class Await implements IModel, Serializable, Comparable<Await> {
                     return Config.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withAcquirableAt(data.get("acquirableAt") == null || data.get("acquirableAt").isNull() ? null : data.get("acquirableAt").longValue())
             .withExchangedAt(data.get("exchangedAt") == null || data.get("exchangedAt").isNull() ? null : data.get("exchangedAt").longValue())
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
@@ -185,6 +202,12 @@ public class Await implements IModel, Serializable, Comparable<Await> {
                 put("skipSeconds", getSkipSeconds());
                 put("config", getConfig() == null ? null :
                     getConfig().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
+                put("revertAcquireActions", getRevertAcquireActions() == null ? null :
+                    getRevertAcquireActions().stream().map(item -> {
                         //noinspection Convert2MethodRef
                         return item.toJson();
                     }
@@ -213,6 +236,7 @@ public class Await implements IModel, Serializable, Comparable<Await> {
         result = prime * result + ((this.count == null) ? 0 : this.count.hashCode());
         result = prime * result + ((this.skipSeconds == null) ? 0 : this.skipSeconds.hashCode());
         result = prime * result + ((this.config == null) ? 0 : this.config.hashCode());
+        result = prime * result + ((this.revertAcquireActions == null) ? 0 : this.revertAcquireActions.hashCode());
         result = prime * result + ((this.acquirableAt == null) ? 0 : this.acquirableAt.hashCode());
         result = prime * result + ((this.exchangedAt == null) ? 0 : this.exchangedAt.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
@@ -262,6 +286,11 @@ public class Await implements IModel, Serializable, Comparable<Await> {
 		if (config == null) {
 			return other.config == null;
 		} else if (!config.equals(other.config)) {
+			return false;
+		}
+		if (revertAcquireActions == null) {
+			return other.revertAcquireActions == null;
+		} else if (!revertAcquireActions.equals(other.revertAcquireActions)) {
 			return false;
 		}
 		if (acquirableAt == null) {

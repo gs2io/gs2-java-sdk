@@ -33,6 +33,7 @@ public class DepositByUserIdRequest extends Gs2BasicRequest<DepositByUserIdReque
     private Integer slot;
     private Float price;
     private Integer count;
+    private Boolean ignoreBuff;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -85,6 +86,16 @@ public class DepositByUserIdRequest extends Gs2BasicRequest<DepositByUserIdReque
 		this.count = count;
 		return this;
 	}
+	public Boolean getIgnoreBuff() {
+		return ignoreBuff;
+	}
+	public void setIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+	}
+	public DepositByUserIdRequest withIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -119,6 +130,7 @@ public class DepositByUserIdRequest extends Gs2BasicRequest<DepositByUserIdReque
             .withSlot(data.get("slot") == null || data.get("slot").isNull() ? null : data.get("slot").intValue())
             .withPrice(data.get("price") == null || data.get("price").isNull() ? null : data.get("price").floatValue())
             .withCount(data.get("count") == null || data.get("count").isNull() ? null : data.get("count").intValue())
+            .withIgnoreBuff(data.get("ignoreBuff") == null || data.get("ignoreBuff").isNull() ? null : data.get("ignoreBuff").booleanValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -130,6 +142,7 @@ public class DepositByUserIdRequest extends Gs2BasicRequest<DepositByUserIdReque
                 put("slot", getSlot());
                 put("price", getPrice());
                 put("count", getCount());
+                put("ignoreBuff", getIgnoreBuff());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

@@ -36,6 +36,7 @@ public class AcquireItemSetByUserIdRequest extends Gs2BasicRequest<AcquireItemSe
     private Long expiresAt;
     private Boolean createNewItemSet;
     private String itemSetName;
+    private Boolean ignoreBuff;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -118,6 +119,16 @@ public class AcquireItemSetByUserIdRequest extends Gs2BasicRequest<AcquireItemSe
 		this.itemSetName = itemSetName;
 		return this;
 	}
+	public Boolean getIgnoreBuff() {
+		return ignoreBuff;
+	}
+	public void setIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+	}
+	public AcquireItemSetByUserIdRequest withIgnoreBuff(Boolean ignoreBuff) {
+		this.ignoreBuff = ignoreBuff;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -155,6 +166,7 @@ public class AcquireItemSetByUserIdRequest extends Gs2BasicRequest<AcquireItemSe
             .withExpiresAt(data.get("expiresAt") == null || data.get("expiresAt").isNull() ? null : data.get("expiresAt").longValue())
             .withCreateNewItemSet(data.get("createNewItemSet") == null || data.get("createNewItemSet").isNull() ? null : data.get("createNewItemSet").booleanValue())
             .withItemSetName(data.get("itemSetName") == null || data.get("itemSetName").isNull() ? null : data.get("itemSetName").asText())
+            .withIgnoreBuff(data.get("ignoreBuff") == null || data.get("ignoreBuff").isNull() ? null : data.get("ignoreBuff").booleanValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -169,6 +181,7 @@ public class AcquireItemSetByUserIdRequest extends Gs2BasicRequest<AcquireItemSe
                 put("expiresAt", getExpiresAt());
                 put("createNewItemSet", getCreateNewItemSet());
                 put("itemSetName", getItemSetName());
+                put("ignoreBuff", getIgnoreBuff());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );
