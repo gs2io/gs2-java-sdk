@@ -2875,6 +2875,173 @@ public class Gs2FriendRestClient extends AbstractGs2Client<Gs2FriendRestClient> 
         return resultAsyncResult[0].getResult();
     }
 
+    class ApplyBlackListTask extends Gs2RestSessionTask<ApplyBlackListResult> {
+        private ApplyBlackListRequest request;
+
+        public ApplyBlackListTask(
+            ApplyBlackListRequest request,
+            AsyncAction<AsyncResult<ApplyBlackListResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public ApplyBlackListResult parse(JsonNode data) {
+            return ApplyBlackListResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "friend")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/blackList/apply";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void applyBlackListAsync(
+            ApplyBlackListRequest request,
+            AsyncAction<AsyncResult<ApplyBlackListResult>> callback
+    ) {
+        ApplyBlackListTask task = new ApplyBlackListTask(request, callback);
+        session.execute(task);
+    }
+
+    public ApplyBlackListResult applyBlackList(
+            ApplyBlackListRequest request
+    ) {
+        final AsyncResult<ApplyBlackListResult>[] resultAsyncResult = new AsyncResult[]{null};
+        applyBlackListAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class ApplyBlackListByUserIdTask extends Gs2RestSessionTask<ApplyBlackListByUserIdResult> {
+        private ApplyBlackListByUserIdRequest request;
+
+        public ApplyBlackListByUserIdTask(
+            ApplyBlackListByUserIdRequest request,
+            AsyncAction<AsyncResult<ApplyBlackListByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public ApplyBlackListByUserIdResult parse(JsonNode data) {
+            return ApplyBlackListByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "friend")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/blackList/apply";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void applyBlackListByUserIdAsync(
+            ApplyBlackListByUserIdRequest request,
+            AsyncAction<AsyncResult<ApplyBlackListByUserIdResult>> callback
+    ) {
+        ApplyBlackListByUserIdTask task = new ApplyBlackListByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public ApplyBlackListByUserIdResult applyBlackListByUserId(
+            ApplyBlackListByUserIdRequest request
+    ) {
+        final AsyncResult<ApplyBlackListByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        applyBlackListByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class RegisterBlackListTask extends Gs2RestSessionTask<RegisterBlackListResult> {
         private RegisterBlackListRequest request;
 

@@ -31,6 +31,7 @@ import io.gs2.friend.model.BlackList;
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class RegisterBlackListResult implements IResult, Serializable {
     private BlackList item;
+    private String newContextStack;
 
 	public BlackList getItem() {
 		return item;
@@ -45,18 +46,33 @@ public class RegisterBlackListResult implements IResult, Serializable {
 		return this;
 	}
 
+	public String getNewContextStack() {
+		return newContextStack;
+	}
+
+	public void setNewContextStack(String newContextStack) {
+		this.newContextStack = newContextStack;
+	}
+
+	public RegisterBlackListResult withNewContextStack(String newContextStack) {
+		this.newContextStack = newContextStack;
+		return this;
+	}
+
     public static RegisterBlackListResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
         }
         return new RegisterBlackListResult()
-            .withItem(data.get("item") == null || data.get("item").isNull() ? null : BlackList.fromJson(data.get("item")));
+            .withItem(data.get("item") == null || data.get("item").isNull() ? null : BlackList.fromJson(data.get("item")))
+            .withNewContextStack(data.get("newContextStack") == null || data.get("newContextStack").isNull() ? null : data.get("newContextStack").asText());
     }
 
     public JsonNode toJson() {
         return new ObjectMapper().valueToTree(
             new HashMap<String, Object>() {{
                 put("item", getItem() != null ? getItem().toJson() : null);
+                put("newContextStack", getNewContextStack());
             }}
         );
     }
