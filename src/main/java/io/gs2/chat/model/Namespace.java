@@ -36,6 +36,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	private TransactionSettingV2 transactionSettingV2;
 	private Boolean allowCreateRoom;
 	private Integer messageLifeTimeDays;
+	private Boolean enableBackendPostBan;
 	private ScriptSetting postMessageScript;
 	private ScriptSetting createRoomScript;
 	private ScriptSetting deleteRoomScript;
@@ -117,6 +118,16 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	}
 	public Namespace withMessageLifeTimeDays(Integer messageLifeTimeDays) {
 		this.messageLifeTimeDays = messageLifeTimeDays;
+		return this;
+	}
+	public Boolean getEnableBackendPostBan() {
+		return enableBackendPostBan;
+	}
+	public void setEnableBackendPostBan(Boolean enableBackendPostBan) {
+		this.enableBackendPostBan = enableBackendPostBan;
+	}
+	public Namespace withEnableBackendPostBan(Boolean enableBackendPostBan) {
+		this.enableBackendPostBan = enableBackendPostBan;
 		return this;
 	}
 	public ScriptSetting getPostMessageScript() {
@@ -232,6 +243,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
             .withTransactionSettingV2(data.get("transactionSettingV2") == null || data.get("transactionSettingV2").isNull() ? null : TransactionSettingV2.fromJson(data.get("transactionSettingV2")))
             .withAllowCreateRoom(data.get("allowCreateRoom") == null || data.get("allowCreateRoom").isNull() ? null : data.get("allowCreateRoom").booleanValue())
             .withMessageLifeTimeDays(data.get("messageLifeTimeDays") == null || data.get("messageLifeTimeDays").isNull() ? null : data.get("messageLifeTimeDays").intValue())
+            .withEnableBackendPostBan(data.get("enableBackendPostBan") == null || data.get("enableBackendPostBan").isNull() ? null : data.get("enableBackendPostBan").booleanValue())
             .withPostMessageScript(data.get("postMessageScript") == null || data.get("postMessageScript").isNull() ? null : ScriptSetting.fromJson(data.get("postMessageScript")))
             .withCreateRoomScript(data.get("createRoomScript") == null || data.get("createRoomScript").isNull() ? null : ScriptSetting.fromJson(data.get("createRoomScript")))
             .withDeleteRoomScript(data.get("deleteRoomScript") == null || data.get("deleteRoomScript").isNull() ? null : ScriptSetting.fromJson(data.get("deleteRoomScript")))
@@ -254,6 +266,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
                 put("transactionSettingV2", getTransactionSettingV2() != null ? getTransactionSettingV2().toJson() : null);
                 put("allowCreateRoom", getAllowCreateRoom());
                 put("messageLifeTimeDays", getMessageLifeTimeDays());
+                put("enableBackendPostBan", getEnableBackendPostBan());
                 put("postMessageScript", getPostMessageScript() != null ? getPostMessageScript().toJson() : null);
                 put("createRoomScript", getCreateRoomScript() != null ? getCreateRoomScript().toJson() : null);
                 put("deleteRoomScript", getDeleteRoomScript() != null ? getDeleteRoomScript().toJson() : null);
@@ -284,6 +297,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
         result = prime * result + ((this.transactionSettingV2 == null) ? 0 : this.transactionSettingV2.hashCode());
         result = prime * result + ((this.allowCreateRoom == null) ? 0 : this.allowCreateRoom.hashCode());
         result = prime * result + ((this.messageLifeTimeDays == null) ? 0 : this.messageLifeTimeDays.hashCode());
+        result = prime * result + ((this.enableBackendPostBan == null) ? 0 : this.enableBackendPostBan.hashCode());
         result = prime * result + ((this.postMessageScript == null) ? 0 : this.postMessageScript.hashCode());
         result = prime * result + ((this.createRoomScript == null) ? 0 : this.createRoomScript.hashCode());
         result = prime * result + ((this.deleteRoomScript == null) ? 0 : this.deleteRoomScript.hashCode());
@@ -339,6 +353,11 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		if (messageLifeTimeDays == null) {
 			return other.messageLifeTimeDays == null;
 		} else if (!messageLifeTimeDays.equals(other.messageLifeTimeDays)) {
+			return false;
+		}
+		if (enableBackendPostBan == null) {
+			return other.enableBackendPostBan == null;
+		} else if (!enableBackendPostBan.equals(other.enableBackendPostBan)) {
 			return false;
 		}
 		if (postMessageScript == null) {

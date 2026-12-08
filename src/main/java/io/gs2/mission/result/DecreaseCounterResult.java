@@ -28,6 +28,7 @@ import io.gs2.mission.model.*;
 import io.gs2.mission.model.ScopedValue;
 import io.gs2.mission.model.Counter;
 import io.gs2.mission.model.Complete;
+import io.gs2.mission.model.CompletedMissionTask;
 import io.gs2.mission.model.AcquireAction;
 
 @SuppressWarnings("serial")
@@ -35,6 +36,7 @@ import io.gs2.mission.model.AcquireAction;
 public class DecreaseCounterResult implements IResult, Serializable {
     private Counter item;
     private List<Complete> changedCompletes;
+    private List<CompletedMissionTask> newlyCompletedMissionTasks;
     private List<AcquireAction> revertAcquireActions;
 
 	public Counter getItem() {
@@ -63,6 +65,19 @@ public class DecreaseCounterResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<CompletedMissionTask> getNewlyCompletedMissionTasks() {
+		return newlyCompletedMissionTasks;
+	}
+
+	public void setNewlyCompletedMissionTasks(List<CompletedMissionTask> newlyCompletedMissionTasks) {
+		this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+	}
+
+	public DecreaseCounterResult withNewlyCompletedMissionTasks(List<CompletedMissionTask> newlyCompletedMissionTasks) {
+		this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+		return this;
+	}
+
 	public List<AcquireAction> getRevertAcquireActions() {
 		return revertAcquireActions;
 	}
@@ -88,6 +103,12 @@ public class DecreaseCounterResult implements IResult, Serializable {
                     return Complete.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withNewlyCompletedMissionTasks(data.get("newlyCompletedMissionTasks") == null || data.get("newlyCompletedMissionTasks").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("newlyCompletedMissionTasks").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return CompletedMissionTask.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withRevertAcquireActions(data.get("revertAcquireActions") == null || data.get("revertAcquireActions").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("revertAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
@@ -102,6 +123,12 @@ public class DecreaseCounterResult implements IResult, Serializable {
                 put("item", getItem() != null ? getItem().toJson() : null);
                 put("changedCompletes", getChangedCompletes() == null ? null :
                     getChangedCompletes().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
+                put("newlyCompletedMissionTasks", getNewlyCompletedMissionTasks() == null ? null :
+                    getNewlyCompletedMissionTasks().stream().map(item -> {
                         //noinspection Convert2MethodRef
                         return item.toJson();
                     }

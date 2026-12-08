@@ -40,6 +40,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
     private TransactionSettingV2 transactionSettingV2;
     private Boolean allowCreateRoom;
     private Integer messageLifeTimeDays;
+    private Boolean enableBackendPostBan;
     private ScriptSetting postMessageScript;
     private ScriptSetting createRoomScript;
     private ScriptSetting deleteRoomScript;
@@ -108,6 +109,16 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
 	}
 	public CreateNamespaceRequest withMessageLifeTimeDays(Integer messageLifeTimeDays) {
 		this.messageLifeTimeDays = messageLifeTimeDays;
+		return this;
+	}
+	public Boolean getEnableBackendPostBan() {
+		return enableBackendPostBan;
+	}
+	public void setEnableBackendPostBan(Boolean enableBackendPostBan) {
+		this.enableBackendPostBan = enableBackendPostBan;
+	}
+	public CreateNamespaceRequest withEnableBackendPostBan(Boolean enableBackendPostBan) {
+		this.enableBackendPostBan = enableBackendPostBan;
 		return this;
 	}
 	public ScriptSetting getPostMessageScript() {
@@ -192,6 +203,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
             .withTransactionSettingV2(data.get("transactionSettingV2") == null || data.get("transactionSettingV2").isNull() ? null : TransactionSettingV2.fromJson(data.get("transactionSettingV2")))
             .withAllowCreateRoom(data.get("allowCreateRoom") == null || data.get("allowCreateRoom").isNull() ? null : data.get("allowCreateRoom").booleanValue())
             .withMessageLifeTimeDays(data.get("messageLifeTimeDays") == null || data.get("messageLifeTimeDays").isNull() ? null : data.get("messageLifeTimeDays").intValue())
+            .withEnableBackendPostBan(data.get("enableBackendPostBan") == null || data.get("enableBackendPostBan").isNull() ? null : data.get("enableBackendPostBan").booleanValue())
             .withPostMessageScript(data.get("postMessageScript") == null || data.get("postMessageScript").isNull() ? null : ScriptSetting.fromJson(data.get("postMessageScript")))
             .withCreateRoomScript(data.get("createRoomScript") == null || data.get("createRoomScript").isNull() ? null : ScriptSetting.fromJson(data.get("createRoomScript")))
             .withDeleteRoomScript(data.get("deleteRoomScript") == null || data.get("deleteRoomScript").isNull() ? null : ScriptSetting.fromJson(data.get("deleteRoomScript")))
@@ -210,6 +222,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
                 put("transactionSettingV2", getTransactionSettingV2() != null ? getTransactionSettingV2().toJson() : null);
                 put("allowCreateRoom", getAllowCreateRoom());
                 put("messageLifeTimeDays", getMessageLifeTimeDays());
+                put("enableBackendPostBan", getEnableBackendPostBan());
                 put("postMessageScript", getPostMessageScript() != null ? getPostMessageScript().toJson() : null);
                 put("createRoomScript", getCreateRoomScript() != null ? getCreateRoomScript().toJson() : null);
                 put("deleteRoomScript", getDeleteRoomScript() != null ? getDeleteRoomScript().toJson() : null);

@@ -26,11 +26,13 @@ import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.model.*;
 import io.gs2.mission.model.*;
 import io.gs2.mission.model.Complete;
+import io.gs2.mission.model.CompletedMissionTask;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class EvaluateCompleteResult implements IResult, Serializable {
     private Complete item;
+    private List<CompletedMissionTask> newlyCompletedMissionTasks;
 
 	public Complete getItem() {
 		return item;
@@ -45,18 +47,43 @@ public class EvaluateCompleteResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<CompletedMissionTask> getNewlyCompletedMissionTasks() {
+		return newlyCompletedMissionTasks;
+	}
+
+	public void setNewlyCompletedMissionTasks(List<CompletedMissionTask> newlyCompletedMissionTasks) {
+		this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+	}
+
+	public EvaluateCompleteResult withNewlyCompletedMissionTasks(List<CompletedMissionTask> newlyCompletedMissionTasks) {
+		this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+		return this;
+	}
+
     public static EvaluateCompleteResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
         }
         return new EvaluateCompleteResult()
-            .withItem(data.get("item") == null || data.get("item").isNull() ? null : Complete.fromJson(data.get("item")));
+            .withItem(data.get("item") == null || data.get("item").isNull() ? null : Complete.fromJson(data.get("item")))
+            .withNewlyCompletedMissionTasks(data.get("newlyCompletedMissionTasks") == null || data.get("newlyCompletedMissionTasks").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("newlyCompletedMissionTasks").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return CompletedMissionTask.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
         return new ObjectMapper().valueToTree(
             new HashMap<String, Object>() {{
                 put("item", getItem() != null ? getItem().toJson() : null);
+                put("newlyCompletedMissionTasks", getNewlyCompletedMissionTasks() == null ? null :
+                    getNewlyCompletedMissionTasks().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

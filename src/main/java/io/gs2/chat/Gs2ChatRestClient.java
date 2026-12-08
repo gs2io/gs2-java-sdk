@@ -166,6 +166,7 @@ public class Gs2ChatRestClient extends AbstractGs2Client<Gs2ChatRestClient> {
                     put("transactionSettingV2", request.getTransactionSettingV2() != null ? request.getTransactionSettingV2().toJson() : null);
                     put("allowCreateRoom", request.getAllowCreateRoom());
                     put("messageLifeTimeDays", request.getMessageLifeTimeDays());
+                    put("enableBackendPostBan", request.getEnableBackendPostBan());
                     put("postMessageScript", request.getPostMessageScript() != null ? request.getPostMessageScript().toJson() : null);
                     put("createRoomScript", request.getCreateRoomScript() != null ? request.getCreateRoomScript().toJson() : null);
                     put("deleteRoomScript", request.getDeleteRoomScript() != null ? request.getDeleteRoomScript().toJson() : null);
@@ -418,6 +419,7 @@ public class Gs2ChatRestClient extends AbstractGs2Client<Gs2ChatRestClient> {
                     put("transactionSettingV2", request.getTransactionSettingV2() != null ? request.getTransactionSettingV2().toJson() : null);
                     put("allowCreateRoom", request.getAllowCreateRoom());
                     put("messageLifeTimeDays", request.getMessageLifeTimeDays());
+                    put("enableBackendPostBan", request.getEnableBackendPostBan());
                     put("postMessageScript", request.getPostMessageScript() != null ? request.getPostMessageScript().toJson() : null);
                     put("createRoomScript", request.getCreateRoomScript() != null ? request.getCreateRoomScript().toJson() : null);
                     put("deleteRoomScript", request.getDeleteRoomScript() != null ? request.getDeleteRoomScript().toJson() : null);
@@ -3767,6 +3769,363 @@ public class Gs2ChatRestClient extends AbstractGs2Client<Gs2ChatRestClient> {
     ) {
         final AsyncResult<UnsubscribeByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
         unsubscribeByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DescribePostBansTask extends Gs2RestSessionTask<DescribePostBansResult> {
+        private DescribePostBansRequest request;
+
+        public DescribePostBansTask(
+            DescribePostBansRequest request,
+            AsyncAction<AsyncResult<DescribePostBansResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribePostBansResult parse(JsonNode data) {
+            return DescribePostBansResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "chat")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/postBan";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describePostBansAsync(
+            DescribePostBansRequest request,
+            AsyncAction<AsyncResult<DescribePostBansResult>> callback
+    ) {
+        DescribePostBansTask task = new DescribePostBansTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribePostBansResult describePostBans(
+            DescribePostBansRequest request
+    ) {
+        final AsyncResult<DescribePostBansResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describePostBansAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DescribePostBansByUserIdTask extends Gs2RestSessionTask<DescribePostBansByUserIdResult> {
+        private DescribePostBansByUserIdRequest request;
+
+        public DescribePostBansByUserIdTask(
+            DescribePostBansByUserIdRequest request,
+            AsyncAction<AsyncResult<DescribePostBansByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribePostBansByUserIdResult parse(JsonNode data) {
+            return DescribePostBansByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "chat")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/postBan";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describePostBansByUserIdAsync(
+            DescribePostBansByUserIdRequest request,
+            AsyncAction<AsyncResult<DescribePostBansByUserIdResult>> callback
+    ) {
+        DescribePostBansByUserIdTask task = new DescribePostBansByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribePostBansByUserIdResult describePostBansByUserId(
+            DescribePostBansByUserIdRequest request
+    ) {
+        final AsyncResult<DescribePostBansByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describePostBansByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class AddPostBanByUserIdTask extends Gs2RestSessionTask<AddPostBanByUserIdResult> {
+        private AddPostBanByUserIdRequest request;
+
+        public AddPostBanByUserIdTask(
+            AddPostBanByUserIdRequest request,
+            AsyncAction<AsyncResult<AddPostBanByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public AddPostBanByUserIdResult parse(JsonNode data) {
+            return AddPostBanByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "chat")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/postBan";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("roomName", request.getRoomName());
+                    put("reason", request.getReason());
+                    put("releaseAt", request.getReleaseAt());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void addPostBanByUserIdAsync(
+            AddPostBanByUserIdRequest request,
+            AsyncAction<AsyncResult<AddPostBanByUserIdResult>> callback
+    ) {
+        AddPostBanByUserIdTask task = new AddPostBanByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public AddPostBanByUserIdResult addPostBanByUserId(
+            AddPostBanByUserIdRequest request
+    ) {
+        final AsyncResult<AddPostBanByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        addPostBanByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DeletePostBanByUserIdTask extends Gs2RestSessionTask<DeletePostBanByUserIdResult> {
+        private DeletePostBanByUserIdRequest request;
+
+        public DeletePostBanByUserIdTask(
+            DeletePostBanByUserIdRequest request,
+            AsyncAction<AsyncResult<DeletePostBanByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DeletePostBanByUserIdResult parse(JsonNode data) {
+            return DeletePostBanByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "chat")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/postBan/{postBanName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{postBanName}", this.request.getPostBanName() == null || this.request.getPostBanName().length() == 0 ? "null" : String.valueOf(this.request.getPostBanName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.DELETE)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void deletePostBanByUserIdAsync(
+            DeletePostBanByUserIdRequest request,
+            AsyncAction<AsyncResult<DeletePostBanByUserIdResult>> callback
+    ) {
+        DeletePostBanByUserIdTask task = new DeletePostBanByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public DeletePostBanByUserIdResult deletePostBanByUserId(
+            DeletePostBanByUserIdRequest request
+    ) {
+        final AsyncResult<DeletePostBanByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        deletePostBanByUserIdAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );
