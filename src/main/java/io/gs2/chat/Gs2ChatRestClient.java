@@ -3099,6 +3099,7 @@ public class Gs2ChatRestClient extends AbstractGs2Client<Gs2ChatRestClient> {
 
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
+                    put("password", request.getPassword());
                     put("notificationTypes", request.getNotificationTypes() == null ? null :
                         request.getNotificationTypes().stream().map(item -> {
                             //noinspection Convert2MethodRef
@@ -3193,6 +3194,7 @@ public class Gs2ChatRestClient extends AbstractGs2Client<Gs2ChatRestClient> {
 
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
+                    put("password", request.getPassword());
                     put("notificationTypes", request.getNotificationTypes() == null ? null :
                         request.getNotificationTypes().stream().map(item -> {
                             //noinspection Convert2MethodRef

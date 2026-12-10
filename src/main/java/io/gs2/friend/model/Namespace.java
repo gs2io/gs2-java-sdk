@@ -34,6 +34,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	private String description;
 	private TransactionSetting transactionSetting;
 	private TransactionSettingV2 transactionSettingV2;
+	private Boolean enableBlackListRestriction;
 	private ScriptSetting followScript;
 	private ScriptSetting unfollowScript;
 	private ScriptSetting sendRequestScript;
@@ -103,6 +104,16 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	}
 	public Namespace withTransactionSettingV2(TransactionSettingV2 transactionSettingV2) {
 		this.transactionSettingV2 = transactionSettingV2;
+		return this;
+	}
+	public Boolean getEnableBlackListRestriction() {
+		return enableBlackListRestriction;
+	}
+	public void setEnableBlackListRestriction(Boolean enableBlackListRestriction) {
+		this.enableBlackListRestriction = enableBlackListRestriction;
+	}
+	public Namespace withEnableBlackListRestriction(Boolean enableBlackListRestriction) {
+		this.enableBlackListRestriction = enableBlackListRestriction;
 		return this;
 	}
 	public ScriptSetting getFollowScript() {
@@ -296,6 +307,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
             .withTransactionSetting(data.get("transactionSetting") == null || data.get("transactionSetting").isNull() ? null : TransactionSetting.fromJson(data.get("transactionSetting")))
             .withTransactionSettingV2(data.get("transactionSettingV2") == null || data.get("transactionSettingV2").isNull() ? null : TransactionSettingV2.fromJson(data.get("transactionSettingV2")))
+            .withEnableBlackListRestriction(data.get("enableBlackListRestriction") == null || data.get("enableBlackListRestriction").isNull() ? null : data.get("enableBlackListRestriction").booleanValue())
             .withFollowScript(data.get("followScript") == null || data.get("followScript").isNull() ? null : ScriptSetting.fromJson(data.get("followScript")))
             .withUnfollowScript(data.get("unfollowScript") == null || data.get("unfollowScript").isNull() ? null : ScriptSetting.fromJson(data.get("unfollowScript")))
             .withSendRequestScript(data.get("sendRequestScript") == null || data.get("sendRequestScript").isNull() ? null : ScriptSetting.fromJson(data.get("sendRequestScript")))
@@ -324,6 +336,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
                 put("description", getDescription());
                 put("transactionSetting", getTransactionSetting() != null ? getTransactionSetting().toJson() : null);
                 put("transactionSettingV2", getTransactionSettingV2() != null ? getTransactionSettingV2().toJson() : null);
+                put("enableBlackListRestriction", getEnableBlackListRestriction());
                 put("followScript", getFollowScript() != null ? getFollowScript().toJson() : null);
                 put("unfollowScript", getUnfollowScript() != null ? getUnfollowScript().toJson() : null);
                 put("sendRequestScript", getSendRequestScript() != null ? getSendRequestScript().toJson() : null);
@@ -360,6 +373,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
         result = prime * result + ((this.description == null) ? 0 : this.description.hashCode());
         result = prime * result + ((this.transactionSetting == null) ? 0 : this.transactionSetting.hashCode());
         result = prime * result + ((this.transactionSettingV2 == null) ? 0 : this.transactionSettingV2.hashCode());
+        result = prime * result + ((this.enableBlackListRestriction == null) ? 0 : this.enableBlackListRestriction.hashCode());
         result = prime * result + ((this.followScript == null) ? 0 : this.followScript.hashCode());
         result = prime * result + ((this.unfollowScript == null) ? 0 : this.unfollowScript.hashCode());
         result = prime * result + ((this.sendRequestScript == null) ? 0 : this.sendRequestScript.hashCode());
@@ -413,6 +427,11 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		if (transactionSettingV2 == null) {
 			return other.transactionSettingV2 == null;
 		} else if (!transactionSettingV2.equals(other.transactionSettingV2)) {
+			return false;
+		}
+		if (enableBlackListRestriction == null) {
+			return other.enableBlackListRestriction == null;
+		} else if (!enableBlackListRestriction.equals(other.enableBlackListRestriction)) {
 			return false;
 		}
 		if (followScript == null) {

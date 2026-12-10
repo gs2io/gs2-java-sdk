@@ -31,6 +31,7 @@ import io.gs2.chat.model.NotificationType;
 public class SubscribeByUserIdRequest extends Gs2BasicRequest<SubscribeByUserIdRequest> {
     private String namespaceName;
     private String roomName;
+    private String password;
     private String userId;
     private List<NotificationType> notificationTypes;
     private String timeOffsetToken;
@@ -53,6 +54,16 @@ public class SubscribeByUserIdRequest extends Gs2BasicRequest<SubscribeByUserIdR
 	}
 	public SubscribeByUserIdRequest withRoomName(String roomName) {
 		this.roomName = roomName;
+		return this;
+	}
+	public String getPassword() {
+		return password;
+	}
+	public void setPassword(String password) {
+		this.password = password;
+	}
+	public SubscribeByUserIdRequest withPassword(String password) {
+		this.password = password;
 		return this;
 	}
 	public String getUserId() {
@@ -106,6 +117,7 @@ public class SubscribeByUserIdRequest extends Gs2BasicRequest<SubscribeByUserIdR
         return new SubscribeByUserIdRequest()
             .withNamespaceName(data.get("namespaceName") == null || data.get("namespaceName").isNull() ? null : data.get("namespaceName").asText())
             .withRoomName(data.get("roomName") == null || data.get("roomName").isNull() ? null : data.get("roomName").asText())
+            .withPassword(data.get("password") == null || data.get("password").isNull() ? null : data.get("password").asText())
             .withUserId(data.get("userId") == null || data.get("userId").isNull() ? null : data.get("userId").asText())
             .withNotificationTypes(data.get("notificationTypes") == null || data.get("notificationTypes").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("notificationTypes").elements(), Spliterator.NONNULL), false).map(item -> {
@@ -121,6 +133,7 @@ public class SubscribeByUserIdRequest extends Gs2BasicRequest<SubscribeByUserIdR
             new HashMap<String, Object>() {{
                 put("namespaceName", getNamespaceName());
                 put("roomName", getRoomName());
+                put("password", getPassword());
                 put("userId", getUserId());
                 put("notificationTypes", getNotificationTypes() == null ? null :
                     getNotificationTypes().stream().map(item -> {
