@@ -34,6 +34,7 @@ public class Subscribe implements IModel, Serializable, Comparable<Subscribe> {
 	private String roomName;
 	private List<NotificationType> notificationTypes;
 	private Long createdAt;
+	private Long expiresAt;
 	private Long revision;
 	public String getSubscribeId() {
 		return subscribeId;
@@ -85,6 +86,16 @@ public class Subscribe implements IModel, Serializable, Comparable<Subscribe> {
 		this.createdAt = createdAt;
 		return this;
 	}
+	public Long getExpiresAt() {
+		return expiresAt;
+	}
+	public void setExpiresAt(Long expiresAt) {
+		this.expiresAt = expiresAt;
+	}
+	public Subscribe withExpiresAt(Long expiresAt) {
+		this.expiresAt = expiresAt;
+		return this;
+	}
 	public Long getRevision() {
 		return revision;
 	}
@@ -111,6 +122,7 @@ public class Subscribe implements IModel, Serializable, Comparable<Subscribe> {
                 }
             ).collect(Collectors.toList()))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
+            .withExpiresAt(data.get("expiresAt") == null || data.get("expiresAt").isNull() ? null : data.get("expiresAt").longValue())
             .withRevision(data.get("revision") == null || data.get("revision").isNull() ? null : data.get("revision").longValue());
     }
 
@@ -127,6 +139,7 @@ public class Subscribe implements IModel, Serializable, Comparable<Subscribe> {
                     }
                 ).collect(Collectors.toList()));
                 put("createdAt", getCreatedAt());
+                put("expiresAt", getExpiresAt());
                 put("revision", getRevision());
             }}
         );
@@ -146,6 +159,7 @@ public class Subscribe implements IModel, Serializable, Comparable<Subscribe> {
         result = prime * result + ((this.roomName == null) ? 0 : this.roomName.hashCode());
         result = prime * result + ((this.notificationTypes == null) ? 0 : this.notificationTypes.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
+        result = prime * result + ((this.expiresAt == null) ? 0 : this.expiresAt.hashCode());
         result = prime * result + ((this.revision == null) ? 0 : this.revision.hashCode());
 		return result;
 	}
@@ -182,6 +196,11 @@ public class Subscribe implements IModel, Serializable, Comparable<Subscribe> {
 		if (createdAt == null) {
 			return other.createdAt == null;
 		} else if (!createdAt.equals(other.createdAt)) {
+			return false;
+		}
+		if (expiresAt == null) {
+			return other.expiresAt == null;
+		} else if (!expiresAt.equals(other.expiresAt)) {
 			return false;
 		}
 		if (revision == null) {

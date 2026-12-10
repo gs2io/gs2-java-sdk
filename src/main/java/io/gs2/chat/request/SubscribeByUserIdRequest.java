@@ -25,6 +25,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
 import io.gs2.chat.model.NotificationType;
+import io.gs2.chat.model.TimeSpan;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -34,6 +35,7 @@ public class SubscribeByUserIdRequest extends Gs2BasicRequest<SubscribeByUserIdR
     private String password;
     private String userId;
     private List<NotificationType> notificationTypes;
+    private TimeSpan ttl;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -86,6 +88,16 @@ public class SubscribeByUserIdRequest extends Gs2BasicRequest<SubscribeByUserIdR
 		this.notificationTypes = notificationTypes;
 		return this;
 	}
+	public TimeSpan getTtl() {
+		return ttl;
+	}
+	public void setTtl(TimeSpan ttl) {
+		this.ttl = ttl;
+	}
+	public SubscribeByUserIdRequest withTtl(TimeSpan ttl) {
+		this.ttl = ttl;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -125,6 +137,7 @@ public class SubscribeByUserIdRequest extends Gs2BasicRequest<SubscribeByUserIdR
                     return NotificationType.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withTtl(data.get("ttl") == null || data.get("ttl").isNull() ? null : TimeSpan.fromJson(data.get("ttl")))
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -141,6 +154,7 @@ public class SubscribeByUserIdRequest extends Gs2BasicRequest<SubscribeByUserIdR
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("ttl", getTtl() != null ? getTtl().toJson() : null);
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

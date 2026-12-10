@@ -3106,6 +3106,7 @@ public class Gs2ChatRestClient extends AbstractGs2Client<Gs2ChatRestClient> {
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("ttl", request.getTtl() != null ? request.getTtl().toJson() : null);
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -3201,6 +3202,7 @@ public class Gs2ChatRestClient extends AbstractGs2Client<Gs2ChatRestClient> {
                             return item.toJson();
                         }
                     ).collect(Collectors.toList()));
+                    put("ttl", request.getTtl() != null ? request.getTtl().toJson() : null);
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());

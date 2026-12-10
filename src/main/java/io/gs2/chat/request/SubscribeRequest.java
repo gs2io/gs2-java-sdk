@@ -25,6 +25,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
 import io.gs2.chat.model.NotificationType;
+import io.gs2.chat.model.TimeSpan;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -34,6 +35,7 @@ public class SubscribeRequest extends Gs2BasicRequest<SubscribeRequest> {
     private String password;
     private String accessToken;
     private List<NotificationType> notificationTypes;
+    private TimeSpan ttl;
     private String duplicationAvoider;
 	public String getNamespaceName() {
 		return namespaceName;
@@ -85,6 +87,16 @@ public class SubscribeRequest extends Gs2BasicRequest<SubscribeRequest> {
 		this.notificationTypes = notificationTypes;
 		return this;
 	}
+	public TimeSpan getTtl() {
+		return ttl;
+	}
+	public void setTtl(TimeSpan ttl) {
+		this.ttl = ttl;
+	}
+	public SubscribeRequest withTtl(TimeSpan ttl) {
+		this.ttl = ttl;
+		return this;
+	}
 
 	public String getDuplicationAvoider() {
 		return duplicationAvoider;
@@ -113,7 +125,8 @@ public class SubscribeRequest extends Gs2BasicRequest<SubscribeRequest> {
                     //noinspection Convert2MethodRef
                     return NotificationType.fromJson(item);
                 }
-            ).collect(Collectors.toList()));
+            ).collect(Collectors.toList()))
+            .withTtl(data.get("ttl") == null || data.get("ttl").isNull() ? null : TimeSpan.fromJson(data.get("ttl")));
     }
 
     public JsonNode toJson() {
@@ -129,6 +142,7 @@ public class SubscribeRequest extends Gs2BasicRequest<SubscribeRequest> {
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("ttl", getTtl() != null ? getTtl().toJson() : null);
             }}
         );
     }
