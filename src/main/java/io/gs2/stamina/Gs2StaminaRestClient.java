@@ -4402,6 +4402,95 @@ public class Gs2StaminaRestClient extends AbstractGs2Client<Gs2StaminaRestClient
         return resultAsyncResult[0].getResult();
     }
 
+    class RecoverStaminaByRateByUserIdTask extends Gs2RestSessionTask<RecoverStaminaByRateByUserIdResult> {
+        private RecoverStaminaByRateByUserIdRequest request;
+
+        public RecoverStaminaByRateByUserIdTask(
+            RecoverStaminaByRateByUserIdRequest request,
+            AsyncAction<AsyncResult<RecoverStaminaByRateByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public RecoverStaminaByRateByUserIdResult parse(JsonNode data) {
+            return RecoverStaminaByRateByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "stamina")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/stamina/{staminaName}/recover/rate";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{staminaName}", this.request.getStaminaName() == null || this.request.getStaminaName().length() == 0 ? "null" : String.valueOf(this.request.getStaminaName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("recoverRate", request.getRecoverRate());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void recoverStaminaByRateByUserIdAsync(
+            RecoverStaminaByRateByUserIdRequest request,
+            AsyncAction<AsyncResult<RecoverStaminaByRateByUserIdResult>> callback
+    ) {
+        RecoverStaminaByRateByUserIdTask task = new RecoverStaminaByRateByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public RecoverStaminaByRateByUserIdResult recoverStaminaByRateByUserId(
+            RecoverStaminaByRateByUserIdRequest request
+    ) {
+        final AsyncResult<RecoverStaminaByRateByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        recoverStaminaByRateByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class RaiseMaxValueByUserIdTask extends Gs2RestSessionTask<RaiseMaxValueByUserIdResult> {
         private RaiseMaxValueByUserIdRequest request;
 
@@ -6262,6 +6351,86 @@ public class Gs2StaminaRestClient extends AbstractGs2Client<Gs2StaminaRestClient
     ) {
         final AsyncResult<RecoverStaminaByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
         recoverStaminaByStampSheetAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class RecoverStaminaByRateByStampSheetTask extends Gs2RestSessionTask<RecoverStaminaByRateByStampSheetResult> {
+        private RecoverStaminaByRateByStampSheetRequest request;
+
+        public RecoverStaminaByRateByStampSheetTask(
+            RecoverStaminaByRateByStampSheetRequest request,
+            AsyncAction<AsyncResult<RecoverStaminaByRateByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public RecoverStaminaByRateByStampSheetResult parse(JsonNode data) {
+            return RecoverStaminaByRateByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "stamina")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamina/recover/rate";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void recoverStaminaByRateByStampSheetAsync(
+            RecoverStaminaByRateByStampSheetRequest request,
+            AsyncAction<AsyncResult<RecoverStaminaByRateByStampSheetResult>> callback
+    ) {
+        RecoverStaminaByRateByStampSheetTask task = new RecoverStaminaByRateByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public RecoverStaminaByRateByStampSheetResult recoverStaminaByRateByStampSheet(
+            RecoverStaminaByRateByStampSheetRequest request
+    ) {
+        final AsyncResult<RecoverStaminaByRateByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        recoverStaminaByRateByStampSheetAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );
