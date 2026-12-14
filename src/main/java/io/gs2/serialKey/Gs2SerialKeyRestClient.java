@@ -1451,6 +1451,88 @@ public class Gs2SerialKeyRestClient extends AbstractGs2Client<Gs2SerialKeyRestCl
         return resultAsyncResult[0].getResult();
     }
 
+    class InvalidateIssueJobTask extends Gs2RestSessionTask<InvalidateIssueJobResult> {
+        private InvalidateIssueJobRequest request;
+
+        public InvalidateIssueJobTask(
+            InvalidateIssueJobRequest request,
+            AsyncAction<AsyncResult<InvalidateIssueJobResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public InvalidateIssueJobResult parse(JsonNode data) {
+            return InvalidateIssueJobResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "serial-key")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/campaign/{campaignModelName}/issue/{issueJobName}/invalidate";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{campaignModelName}", this.request.getCampaignModelName() == null || this.request.getCampaignModelName().length() == 0 ? "null" : String.valueOf(this.request.getCampaignModelName()));
+            url = url.replace("{issueJobName}", this.request.getIssueJobName() == null || this.request.getIssueJobName().length() == 0 ? "null" : String.valueOf(this.request.getIssueJobName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void invalidateIssueJobAsync(
+            InvalidateIssueJobRequest request,
+            AsyncAction<AsyncResult<InvalidateIssueJobResult>> callback
+    ) {
+        InvalidateIssueJobTask task = new InvalidateIssueJobTask(request, callback);
+        session.execute(task);
+    }
+
+    public InvalidateIssueJobResult invalidateIssueJob(
+            InvalidateIssueJobRequest request
+    ) {
+        final AsyncResult<InvalidateIssueJobResult>[] resultAsyncResult = new AsyncResult[]{null};
+        invalidateIssueJobAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class DescribeSerialKeysTask extends Gs2RestSessionTask<DescribeSerialKeysResult> {
         private DescribeSerialKeysRequest request;
 
@@ -2210,6 +2292,168 @@ public class Gs2SerialKeyRestClient extends AbstractGs2Client<Gs2SerialKeyRestCl
     ) {
         final AsyncResult<RevertUseByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
         revertUseByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class InvalidateSerialKeyTask extends Gs2RestSessionTask<InvalidateSerialKeyResult> {
+        private InvalidateSerialKeyRequest request;
+
+        public InvalidateSerialKeyTask(
+            InvalidateSerialKeyRequest request,
+            AsyncAction<AsyncResult<InvalidateSerialKeyResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public InvalidateSerialKeyResult parse(JsonNode data) {
+            return InvalidateSerialKeyResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "serial-key")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/serialKey/{code}/invalidate";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{code}", this.request.getCode() == null || this.request.getCode().length() == 0 ? "null" : String.valueOf(this.request.getCode()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void invalidateSerialKeyAsync(
+            InvalidateSerialKeyRequest request,
+            AsyncAction<AsyncResult<InvalidateSerialKeyResult>> callback
+    ) {
+        InvalidateSerialKeyTask task = new InvalidateSerialKeyTask(request, callback);
+        session.execute(task);
+    }
+
+    public InvalidateSerialKeyResult invalidateSerialKey(
+            InvalidateSerialKeyRequest request
+    ) {
+        final AsyncResult<InvalidateSerialKeyResult>[] resultAsyncResult = new AsyncResult[]{null};
+        invalidateSerialKeyAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class ActivateSerialKeyTask extends Gs2RestSessionTask<ActivateSerialKeyResult> {
+        private ActivateSerialKeyRequest request;
+
+        public ActivateSerialKeyTask(
+            ActivateSerialKeyRequest request,
+            AsyncAction<AsyncResult<ActivateSerialKeyResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public ActivateSerialKeyResult parse(JsonNode data) {
+            return ActivateSerialKeyResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "serial-key")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/serialKey/{code}/activate";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{code}", this.request.getCode() == null || this.request.getCode().length() == 0 ? "null" : String.valueOf(this.request.getCode()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void activateSerialKeyAsync(
+            ActivateSerialKeyRequest request,
+            AsyncAction<AsyncResult<ActivateSerialKeyResult>> callback
+    ) {
+        ActivateSerialKeyTask task = new ActivateSerialKeyTask(request, callback);
+        session.execute(task);
+    }
+
+    public ActivateSerialKeyResult activateSerialKey(
+            ActivateSerialKeyRequest request
+    ) {
+        final AsyncResult<ActivateSerialKeyResult>[] resultAsyncResult = new AsyncResult[]{null};
+        activateSerialKeyAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );
