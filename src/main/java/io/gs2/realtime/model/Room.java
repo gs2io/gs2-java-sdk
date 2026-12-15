@@ -32,6 +32,7 @@ public class Room implements IModel, Serializable, Comparable<Room> {
 	private String roomId;
 	private String name;
 	private String ipAddress;
+	private String hostName;
 	private Integer port;
 	private String encryptionKey;
 	private List<String> notificationUserIds;
@@ -66,6 +67,16 @@ public class Room implements IModel, Serializable, Comparable<Room> {
 	}
 	public Room withIpAddress(String ipAddress) {
 		this.ipAddress = ipAddress;
+		return this;
+	}
+	public String getHostName() {
+		return hostName;
+	}
+	public void setHostName(String hostName) {
+		this.hostName = hostName;
+	}
+	public Room withHostName(String hostName) {
+		this.hostName = hostName;
 		return this;
 	}
 	public Integer getPort() {
@@ -137,6 +148,7 @@ public class Room implements IModel, Serializable, Comparable<Room> {
             .withRoomId(data.get("roomId") == null || data.get("roomId").isNull() ? null : data.get("roomId").asText())
             .withName(data.get("name") == null || data.get("name").isNull() ? null : data.get("name").asText())
             .withIpAddress(data.get("ipAddress") == null || data.get("ipAddress").isNull() ? null : data.get("ipAddress").asText())
+            .withHostName(data.get("hostName") == null || data.get("hostName").isNull() ? null : data.get("hostName").asText())
             .withPort(data.get("port") == null || data.get("port").isNull() ? null : data.get("port").intValue())
             .withEncryptionKey(data.get("encryptionKey") == null || data.get("encryptionKey").isNull() ? null : data.get("encryptionKey").asText())
             .withNotificationUserIds(data.get("notificationUserIds") == null || data.get("notificationUserIds").isNull() ? null :
@@ -155,6 +167,7 @@ public class Room implements IModel, Serializable, Comparable<Room> {
                 put("roomId", getRoomId());
                 put("name", getName());
                 put("ipAddress", getIpAddress());
+                put("hostName", getHostName());
                 put("port", getPort());
                 put("encryptionKey", getEncryptionKey());
                 put("notificationUserIds", getNotificationUserIds() == null ? null :
@@ -181,6 +194,7 @@ public class Room implements IModel, Serializable, Comparable<Room> {
         result = prime * result + ((this.roomId == null) ? 0 : this.roomId.hashCode());
         result = prime * result + ((this.name == null) ? 0 : this.name.hashCode());
         result = prime * result + ((this.ipAddress == null) ? 0 : this.ipAddress.hashCode());
+        result = prime * result + ((this.hostName == null) ? 0 : this.hostName.hashCode());
         result = prime * result + ((this.port == null) ? 0 : this.port.hashCode());
         result = prime * result + ((this.encryptionKey == null) ? 0 : this.encryptionKey.hashCode());
         result = prime * result + ((this.notificationUserIds == null) ? 0 : this.notificationUserIds.hashCode());
@@ -212,6 +226,11 @@ public class Room implements IModel, Serializable, Comparable<Room> {
 		if (ipAddress == null) {
 			return other.ipAddress == null;
 		} else if (!ipAddress.equals(other.ipAddress)) {
+			return false;
+		}
+		if (hostName == null) {
+			return other.hostName == null;
+		} else if (!hostName.equals(other.hostName)) {
 			return false;
 		}
 		if (port == null) {
