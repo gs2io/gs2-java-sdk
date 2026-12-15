@@ -4867,6 +4867,86 @@ public class Gs2ExperienceRestClient extends AbstractGs2Client<Gs2ExperienceRest
         return resultAsyncResult[0].getResult();
     }
 
+    class DeleteStatusByStampTaskTask extends Gs2RestSessionTask<DeleteStatusByStampTaskResult> {
+        private DeleteStatusByStampTaskRequest request;
+
+        public DeleteStatusByStampTaskTask(
+            DeleteStatusByStampTaskRequest request,
+            AsyncAction<AsyncResult<DeleteStatusByStampTaskResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DeleteStatusByStampTaskResult parse(JsonNode data) {
+            return DeleteStatusByStampTaskResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "experience")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/status/delete";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampTask", request.getStampTask());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void deleteStatusByStampTaskAsync(
+            DeleteStatusByStampTaskRequest request,
+            AsyncAction<AsyncResult<DeleteStatusByStampTaskResult>> callback
+    ) {
+        DeleteStatusByStampTaskTask task = new DeleteStatusByStampTaskTask(request, callback);
+        session.execute(task);
+    }
+
+    public DeleteStatusByStampTaskResult deleteStatusByStampTask(
+            DeleteStatusByStampTaskRequest request
+    ) {
+        final AsyncResult<DeleteStatusByStampTaskResult>[] resultAsyncResult = new AsyncResult[]{null};
+        deleteStatusByStampTaskAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class MultiplyAcquireActionsByUserIdTask extends Gs2RestSessionTask<MultiplyAcquireActionsByUserIdResult> {
         private MultiplyAcquireActionsByUserIdRequest request;
 
