@@ -162,6 +162,7 @@ public class Gs2SerialKeyRestClient extends AbstractGs2Client<Gs2SerialKeyRestCl
                 new HashMap<String, Object>() {{
                     put("name", request.getName());
                     put("description", request.getDescription());
+                    put("lockoutSetting", request.getLockoutSetting() != null ? request.getLockoutSetting().toJson() : null);
                     put("transactionSetting", request.getTransactionSetting() != null ? request.getTransactionSetting().toJson() : null);
                     put("transactionSettingV2", request.getTransactionSettingV2() != null ? request.getTransactionSettingV2().toJson() : null);
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);
@@ -406,6 +407,7 @@ public class Gs2SerialKeyRestClient extends AbstractGs2Client<Gs2SerialKeyRestCl
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
                     put("description", request.getDescription());
+                    put("lockoutSetting", request.getLockoutSetting() != null ? request.getLockoutSetting().toJson() : null);
                     put("transactionSetting", request.getTransactionSetting() != null ? request.getTransactionSetting().toJson() : null);
                     put("transactionSettingV2", request.getTransactionSettingV2() != null ? request.getTransactionSettingV2().toJson() : null);
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);

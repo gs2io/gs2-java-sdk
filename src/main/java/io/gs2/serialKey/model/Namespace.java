@@ -32,6 +32,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	private String namespaceId;
 	private String name;
 	private String description;
+	private LockoutSetting lockoutSetting;
 	private TransactionSetting transactionSetting;
 	private TransactionSettingV2 transactionSettingV2;
 	private LogSetting logSetting;
@@ -66,6 +67,16 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	}
 	public Namespace withDescription(String description) {
 		this.description = description;
+		return this;
+	}
+	public LockoutSetting getLockoutSetting() {
+		return lockoutSetting;
+	}
+	public void setLockoutSetting(LockoutSetting lockoutSetting) {
+		this.lockoutSetting = lockoutSetting;
+	}
+	public Namespace withLockoutSetting(LockoutSetting lockoutSetting) {
+		this.lockoutSetting = lockoutSetting;
 		return this;
 	}
     @Deprecated
@@ -140,6 +151,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
             .withNamespaceId(data.get("namespaceId") == null || data.get("namespaceId").isNull() ? null : data.get("namespaceId").asText())
             .withName(data.get("name") == null || data.get("name").isNull() ? null : data.get("name").asText())
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
+            .withLockoutSetting(data.get("lockoutSetting") == null || data.get("lockoutSetting").isNull() ? null : LockoutSetting.fromJson(data.get("lockoutSetting")))
             .withTransactionSetting(data.get("transactionSetting") == null || data.get("transactionSetting").isNull() ? null : TransactionSetting.fromJson(data.get("transactionSetting")))
             .withTransactionSettingV2(data.get("transactionSettingV2") == null || data.get("transactionSettingV2").isNull() ? null : TransactionSettingV2.fromJson(data.get("transactionSettingV2")))
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")))
@@ -154,6 +166,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
                 put("namespaceId", getNamespaceId());
                 put("name", getName());
                 put("description", getDescription());
+                put("lockoutSetting", getLockoutSetting() != null ? getLockoutSetting().toJson() : null);
                 put("transactionSetting", getTransactionSetting() != null ? getTransactionSetting().toJson() : null);
                 put("transactionSettingV2", getTransactionSettingV2() != null ? getTransactionSettingV2().toJson() : null);
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
@@ -176,6 +189,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
         result = prime * result + ((this.namespaceId == null) ? 0 : this.namespaceId.hashCode());
         result = prime * result + ((this.name == null) ? 0 : this.name.hashCode());
         result = prime * result + ((this.description == null) ? 0 : this.description.hashCode());
+        result = prime * result + ((this.lockoutSetting == null) ? 0 : this.lockoutSetting.hashCode());
         result = prime * result + ((this.transactionSetting == null) ? 0 : this.transactionSetting.hashCode());
         result = prime * result + ((this.transactionSettingV2 == null) ? 0 : this.transactionSettingV2.hashCode());
         result = prime * result + ((this.logSetting == null) ? 0 : this.logSetting.hashCode());
@@ -207,6 +221,11 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		if (description == null) {
 			return other.description == null;
 		} else if (!description.equals(other.description)) {
+			return false;
+		}
+		if (lockoutSetting == null) {
+			return other.lockoutSetting == null;
+		} else if (!lockoutSetting.equals(other.lockoutSetting)) {
 			return false;
 		}
 		if (transactionSetting == null) {

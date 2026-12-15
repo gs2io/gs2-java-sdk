@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
+import io.gs2.serialKey.model.LockoutSetting;
 import io.gs2.serialKey.model.TransactionSetting;
 import io.gs2.serialKey.model.TransactionSettingV2;
 import io.gs2.serialKey.model.LogSetting;
@@ -33,6 +34,7 @@ import io.gs2.serialKey.model.LogSetting;
 public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceRequest> {
     private String namespaceName;
     private String description;
+    private LockoutSetting lockoutSetting;
     private TransactionSetting transactionSetting;
     private TransactionSettingV2 transactionSettingV2;
     private LogSetting logSetting;
@@ -54,6 +56,16 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
 	}
 	public UpdateNamespaceRequest withDescription(String description) {
 		this.description = description;
+		return this;
+	}
+	public LockoutSetting getLockoutSetting() {
+		return lockoutSetting;
+	}
+	public void setLockoutSetting(LockoutSetting lockoutSetting) {
+		this.lockoutSetting = lockoutSetting;
+	}
+	public UpdateNamespaceRequest withLockoutSetting(LockoutSetting lockoutSetting) {
+		this.lockoutSetting = lockoutSetting;
 		return this;
 	}
     @Deprecated
@@ -97,6 +109,7 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
         return new UpdateNamespaceRequest()
             .withNamespaceName(data.get("namespaceName") == null || data.get("namespaceName").isNull() ? null : data.get("namespaceName").asText())
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
+            .withLockoutSetting(data.get("lockoutSetting") == null || data.get("lockoutSetting").isNull() ? null : LockoutSetting.fromJson(data.get("lockoutSetting")))
             .withTransactionSetting(data.get("transactionSetting") == null || data.get("transactionSetting").isNull() ? null : TransactionSetting.fromJson(data.get("transactionSetting")))
             .withTransactionSettingV2(data.get("transactionSettingV2") == null || data.get("transactionSettingV2").isNull() ? null : TransactionSettingV2.fromJson(data.get("transactionSettingV2")))
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")));
@@ -107,6 +120,7 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
             new HashMap<String, Object>() {{
                 put("namespaceName", getNamespaceName());
                 put("description", getDescription());
+                put("lockoutSetting", getLockoutSetting() != null ? getLockoutSetting().toJson() : null);
                 put("transactionSetting", getTransactionSetting() != null ? getTransactionSetting().toJson() : null);
                 put("transactionSettingV2", getTransactionSettingV2() != null ? getTransactionSettingV2().toJson() : null);
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
