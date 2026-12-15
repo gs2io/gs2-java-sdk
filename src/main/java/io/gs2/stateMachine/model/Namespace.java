@@ -39,6 +39,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	private ScriptSetting passScript;
 	private ScriptSetting errorScript;
 	private Long lowestStateMachineVersion;
+	private Boolean allowDeleteStatus;
 	private LogSetting logSetting;
 	private Long createdAt;
 	private Long updatedAt;
@@ -146,6 +147,16 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		this.lowestStateMachineVersion = lowestStateMachineVersion;
 		return this;
 	}
+	public Boolean getAllowDeleteStatus() {
+		return allowDeleteStatus;
+	}
+	public void setAllowDeleteStatus(Boolean allowDeleteStatus) {
+		this.allowDeleteStatus = allowDeleteStatus;
+	}
+	public Namespace withAllowDeleteStatus(Boolean allowDeleteStatus) {
+		this.allowDeleteStatus = allowDeleteStatus;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -202,6 +213,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
             .withPassScript(data.get("passScript") == null || data.get("passScript").isNull() ? null : ScriptSetting.fromJson(data.get("passScript")))
             .withErrorScript(data.get("errorScript") == null || data.get("errorScript").isNull() ? null : ScriptSetting.fromJson(data.get("errorScript")))
             .withLowestStateMachineVersion(data.get("lowestStateMachineVersion") == null || data.get("lowestStateMachineVersion").isNull() ? null : data.get("lowestStateMachineVersion").longValue())
+            .withAllowDeleteStatus(data.get("allowDeleteStatus") == null || data.get("allowDeleteStatus").isNull() ? null : data.get("allowDeleteStatus").booleanValue())
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
@@ -221,6 +233,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
                 put("passScript", getPassScript() != null ? getPassScript().toJson() : null);
                 put("errorScript", getErrorScript() != null ? getErrorScript().toJson() : null);
                 put("lowestStateMachineVersion", getLowestStateMachineVersion());
+                put("allowDeleteStatus", getAllowDeleteStatus());
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
@@ -248,6 +261,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
         result = prime * result + ((this.passScript == null) ? 0 : this.passScript.hashCode());
         result = prime * result + ((this.errorScript == null) ? 0 : this.errorScript.hashCode());
         result = prime * result + ((this.lowestStateMachineVersion == null) ? 0 : this.lowestStateMachineVersion.hashCode());
+        result = prime * result + ((this.allowDeleteStatus == null) ? 0 : this.allowDeleteStatus.hashCode());
         result = prime * result + ((this.logSetting == null) ? 0 : this.logSetting.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
@@ -312,6 +326,11 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		if (lowestStateMachineVersion == null) {
 			return other.lowestStateMachineVersion == null;
 		} else if (!lowestStateMachineVersion.equals(other.lowestStateMachineVersion)) {
+			return false;
+		}
+		if (allowDeleteStatus == null) {
+			return other.allowDeleteStatus == null;
+		} else if (!allowDeleteStatus.equals(other.allowDeleteStatus)) {
 			return false;
 		}
 		if (logSetting == null) {

@@ -41,6 +41,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
     private ScriptSetting passScript;
     private ScriptSetting errorScript;
     private Long lowestStateMachineVersion;
+    private Boolean allowDeleteStatus;
     private LogSetting logSetting;
 	public String getName() {
 		return name;
@@ -135,6 +136,16 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
 		this.lowestStateMachineVersion = lowestStateMachineVersion;
 		return this;
 	}
+	public Boolean getAllowDeleteStatus() {
+		return allowDeleteStatus;
+	}
+	public void setAllowDeleteStatus(Boolean allowDeleteStatus) {
+		this.allowDeleteStatus = allowDeleteStatus;
+	}
+	public CreateNamespaceRequest withAllowDeleteStatus(Boolean allowDeleteStatus) {
+		this.allowDeleteStatus = allowDeleteStatus;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -160,6 +171,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
             .withPassScript(data.get("passScript") == null || data.get("passScript").isNull() ? null : ScriptSetting.fromJson(data.get("passScript")))
             .withErrorScript(data.get("errorScript") == null || data.get("errorScript").isNull() ? null : ScriptSetting.fromJson(data.get("errorScript")))
             .withLowestStateMachineVersion(data.get("lowestStateMachineVersion") == null || data.get("lowestStateMachineVersion").isNull() ? null : data.get("lowestStateMachineVersion").longValue())
+            .withAllowDeleteStatus(data.get("allowDeleteStatus") == null || data.get("allowDeleteStatus").isNull() ? null : data.get("allowDeleteStatus").booleanValue())
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")));
     }
 
@@ -175,6 +187,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
                 put("passScript", getPassScript() != null ? getPassScript().toJson() : null);
                 put("errorScript", getErrorScript() != null ? getErrorScript().toJson() : null);
                 put("lowestStateMachineVersion", getLowestStateMachineVersion());
+                put("allowDeleteStatus", getAllowDeleteStatus());
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
             }}
         );
