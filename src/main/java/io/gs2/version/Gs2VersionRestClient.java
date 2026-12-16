@@ -165,6 +165,8 @@ public class Gs2VersionRestClient extends AbstractGs2Client<Gs2VersionRestClient
                     put("transactionSetting", request.getTransactionSetting() != null ? request.getTransactionSetting().toJson() : null);
                     put("transactionSettingV2", request.getTransactionSettingV2() != null ? request.getTransactionSettingV2().toJson() : null);
                     put("assumeUserId", request.getAssumeUserId());
+                    put("enforceOnAllRequests", request.getEnforceOnAllRequests());
+                    put("enforcementExemptSecurityPolicyId", request.getEnforcementExemptSecurityPolicyId());
                     put("acceptVersionScript", request.getAcceptVersionScript() != null ? request.getAcceptVersionScript().toJson() : null);
                     put("checkVersionTriggerScriptId", request.getCheckVersionTriggerScriptId());
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);
@@ -412,6 +414,8 @@ public class Gs2VersionRestClient extends AbstractGs2Client<Gs2VersionRestClient
                     put("transactionSetting", request.getTransactionSetting() != null ? request.getTransactionSetting().toJson() : null);
                     put("transactionSettingV2", request.getTransactionSettingV2() != null ? request.getTransactionSettingV2().toJson() : null);
                     put("assumeUserId", request.getAssumeUserId());
+                    put("enforceOnAllRequests", request.getEnforceOnAllRequests());
+                    put("enforcementExemptSecurityPolicyId", request.getEnforcementExemptSecurityPolicyId());
                     put("acceptVersionScript", request.getAcceptVersionScript() != null ? request.getAcceptVersionScript().toJson() : null);
                     put("checkVersionTriggerScriptId", request.getCheckVersionTriggerScriptId());
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);

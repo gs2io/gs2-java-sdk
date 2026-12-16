@@ -4032,6 +4032,91 @@ public class Gs2DistributorRestClient extends AbstractGs2Client<Gs2DistributorRe
         return resultAsyncResult[0].getResult();
     }
 
+    class DescribeMasterDataTask extends Gs2RestSessionTask<DescribeMasterDataResult> {
+        private DescribeMasterDataRequest request;
+
+        public DescribeMasterDataTask(
+            DescribeMasterDataRequest request,
+            AsyncAction<AsyncResult<DescribeMasterDataResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeMasterDataResult parse(JsonNode data) {
+            return DescribeMasterDataResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "distributor")
+                .replace("{region}", session.getRegion().getName())
+                + "/masterdata/describe";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("targets", request.getTargets() == null ? null :
+                        request.getTargets().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
+                    put("pageToken", request.getPageToken());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeMasterDataAsync(
+            DescribeMasterDataRequest request,
+            AsyncAction<AsyncResult<DescribeMasterDataResult>> callback
+    ) {
+        DescribeMasterDataTask task = new DescribeMasterDataTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeMasterDataResult describeMasterData(
+            DescribeMasterDataRequest request
+    ) {
+        final AsyncResult<DescribeMasterDataResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeMasterDataAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class RunTransactionTask extends Gs2RestSessionTask<RunTransactionResult> {
         private RunTransactionRequest request;
 

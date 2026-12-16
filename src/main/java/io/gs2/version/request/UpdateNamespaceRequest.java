@@ -37,6 +37,8 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
     private TransactionSetting transactionSetting;
     private TransactionSettingV2 transactionSettingV2;
     private String assumeUserId;
+    private Boolean enforceOnAllRequests;
+    private String enforcementExemptSecurityPolicyId;
     private ScriptSetting acceptVersionScript;
     private String checkVersionTriggerScriptId;
     private LogSetting logSetting;
@@ -93,6 +95,26 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
 		this.assumeUserId = assumeUserId;
 		return this;
 	}
+	public Boolean getEnforceOnAllRequests() {
+		return enforceOnAllRequests;
+	}
+	public void setEnforceOnAllRequests(Boolean enforceOnAllRequests) {
+		this.enforceOnAllRequests = enforceOnAllRequests;
+	}
+	public UpdateNamespaceRequest withEnforceOnAllRequests(Boolean enforceOnAllRequests) {
+		this.enforceOnAllRequests = enforceOnAllRequests;
+		return this;
+	}
+	public String getEnforcementExemptSecurityPolicyId() {
+		return enforcementExemptSecurityPolicyId;
+	}
+	public void setEnforcementExemptSecurityPolicyId(String enforcementExemptSecurityPolicyId) {
+		this.enforcementExemptSecurityPolicyId = enforcementExemptSecurityPolicyId;
+	}
+	public UpdateNamespaceRequest withEnforcementExemptSecurityPolicyId(String enforcementExemptSecurityPolicyId) {
+		this.enforcementExemptSecurityPolicyId = enforcementExemptSecurityPolicyId;
+		return this;
+	}
 	public ScriptSetting getAcceptVersionScript() {
 		return acceptVersionScript;
 	}
@@ -134,6 +156,8 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
             .withTransactionSetting(data.get("transactionSetting") == null || data.get("transactionSetting").isNull() ? null : TransactionSetting.fromJson(data.get("transactionSetting")))
             .withTransactionSettingV2(data.get("transactionSettingV2") == null || data.get("transactionSettingV2").isNull() ? null : TransactionSettingV2.fromJson(data.get("transactionSettingV2")))
             .withAssumeUserId(data.get("assumeUserId") == null || data.get("assumeUserId").isNull() ? null : data.get("assumeUserId").asText())
+            .withEnforceOnAllRequests(data.get("enforceOnAllRequests") == null || data.get("enforceOnAllRequests").isNull() ? null : data.get("enforceOnAllRequests").booleanValue())
+            .withEnforcementExemptSecurityPolicyId(data.get("enforcementExemptSecurityPolicyId") == null || data.get("enforcementExemptSecurityPolicyId").isNull() ? null : data.get("enforcementExemptSecurityPolicyId").asText())
             .withAcceptVersionScript(data.get("acceptVersionScript") == null || data.get("acceptVersionScript").isNull() ? null : ScriptSetting.fromJson(data.get("acceptVersionScript")))
             .withCheckVersionTriggerScriptId(data.get("checkVersionTriggerScriptId") == null || data.get("checkVersionTriggerScriptId").isNull() ? null : data.get("checkVersionTriggerScriptId").asText())
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")));
@@ -147,6 +171,8 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
                 put("transactionSetting", getTransactionSetting() != null ? getTransactionSetting().toJson() : null);
                 put("transactionSettingV2", getTransactionSettingV2() != null ? getTransactionSettingV2().toJson() : null);
                 put("assumeUserId", getAssumeUserId());
+                put("enforceOnAllRequests", getEnforceOnAllRequests());
+                put("enforcementExemptSecurityPolicyId", getEnforcementExemptSecurityPolicyId());
                 put("acceptVersionScript", getAcceptVersionScript() != null ? getAcceptVersionScript().toJson() : null);
                 put("checkVersionTriggerScriptId", getCheckVersionTriggerScriptId());
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);

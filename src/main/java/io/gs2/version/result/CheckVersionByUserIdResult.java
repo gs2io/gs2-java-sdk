@@ -36,6 +36,7 @@ public class CheckVersionByUserIdResult implements IResult, Serializable {
     private String projectToken;
     private List<Status> warnings;
     private List<Status> errors;
+    private String newContextStack;
 
 	public String getProjectToken() {
 		return projectToken;
@@ -76,6 +77,19 @@ public class CheckVersionByUserIdResult implements IResult, Serializable {
 		return this;
 	}
 
+	public String getNewContextStack() {
+		return newContextStack;
+	}
+
+	public void setNewContextStack(String newContextStack) {
+		this.newContextStack = newContextStack;
+	}
+
+	public CheckVersionByUserIdResult withNewContextStack(String newContextStack) {
+		this.newContextStack = newContextStack;
+		return this;
+	}
+
     public static CheckVersionByUserIdResult fromJson(JsonNode data) {
         if (data == null) {
             return null;
@@ -93,7 +107,8 @@ public class CheckVersionByUserIdResult implements IResult, Serializable {
                     //noinspection Convert2MethodRef
                     return Status.fromJson(item);
                 }
-            ).collect(Collectors.toList()));
+            ).collect(Collectors.toList()))
+            .withNewContextStack(data.get("newContextStack") == null || data.get("newContextStack").isNull() ? null : data.get("newContextStack").asText());
     }
 
     public JsonNode toJson() {
@@ -112,6 +127,7 @@ public class CheckVersionByUserIdResult implements IResult, Serializable {
                         return item.toJson();
                     }
                 ).collect(Collectors.toList()));
+                put("newContextStack", getNewContextStack());
             }}
         );
     }
