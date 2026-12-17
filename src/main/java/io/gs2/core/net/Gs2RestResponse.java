@@ -38,7 +38,7 @@ public class Gs2RestResponse extends Gs2Response {
                 exception = new ConflictException(errorMessage);
                 break;
             case 426:
-                exception = new UpgradeRequiredException(errorMessage);
+                exception = UpgradeRequiredException.of(errorMessage);
                 break;
             case 500:
                 exception = new InternalServerErrorException(errorMessage);

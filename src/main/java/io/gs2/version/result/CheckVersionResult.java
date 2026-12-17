@@ -29,6 +29,7 @@ import io.gs2.version.model.Version;
 import io.gs2.version.model.ScheduleVersion;
 import io.gs2.version.model.VersionModel;
 import io.gs2.version.model.Status;
+import io.gs2.version.model.Maintenance;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -36,6 +37,7 @@ public class CheckVersionResult implements IResult, Serializable {
     private String projectToken;
     private List<Status> warnings;
     private List<Status> errors;
+    private List<Maintenance> maintenances;
     private String newContextStack;
 
 	public String getProjectToken() {
@@ -77,6 +79,19 @@ public class CheckVersionResult implements IResult, Serializable {
 		return this;
 	}
 
+	public List<Maintenance> getMaintenances() {
+		return maintenances;
+	}
+
+	public void setMaintenances(List<Maintenance> maintenances) {
+		this.maintenances = maintenances;
+	}
+
+	public CheckVersionResult withMaintenances(List<Maintenance> maintenances) {
+		this.maintenances = maintenances;
+		return this;
+	}
+
 	public String getNewContextStack() {
 		return newContextStack;
 	}
@@ -108,6 +123,12 @@ public class CheckVersionResult implements IResult, Serializable {
                     return Status.fromJson(item);
                 }
             ).collect(Collectors.toList()))
+            .withMaintenances(data.get("maintenances") == null || data.get("maintenances").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("maintenances").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return Maintenance.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withNewContextStack(data.get("newContextStack") == null || data.get("newContextStack").isNull() ? null : data.get("newContextStack").asText());
     }
 
@@ -123,6 +144,12 @@ public class CheckVersionResult implements IResult, Serializable {
                 ).collect(Collectors.toList()));
                 put("errors", getErrors() == null ? null :
                     getErrors().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
+                put("maintenances", getMaintenances() == null ? null :
+                    getMaintenances().stream().map(item -> {
                         //noinspection Convert2MethodRef
                         return item.toJson();
                     }

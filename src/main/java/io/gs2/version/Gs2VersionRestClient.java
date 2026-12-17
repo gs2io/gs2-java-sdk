@@ -1815,6 +1815,598 @@ public class Gs2VersionRestClient extends AbstractGs2Client<Gs2VersionRestClient
         return resultAsyncResult[0].getResult();
     }
 
+    class DescribeMaintenanceModelMastersTask extends Gs2RestSessionTask<DescribeMaintenanceModelMastersResult> {
+        private DescribeMaintenanceModelMastersRequest request;
+
+        public DescribeMaintenanceModelMastersTask(
+            DescribeMaintenanceModelMastersRequest request,
+            AsyncAction<AsyncResult<DescribeMaintenanceModelMastersResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeMaintenanceModelMastersResult parse(JsonNode data) {
+            return DescribeMaintenanceModelMastersResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "version")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/master/maintenance";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getNamePrefix() != null) {
+                queryStrings.add("namePrefix=" + EncodingUtil.urlEncode((String.valueOf(this.request.getNamePrefix()))));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeMaintenanceModelMastersAsync(
+            DescribeMaintenanceModelMastersRequest request,
+            AsyncAction<AsyncResult<DescribeMaintenanceModelMastersResult>> callback
+    ) {
+        DescribeMaintenanceModelMastersTask task = new DescribeMaintenanceModelMastersTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeMaintenanceModelMastersResult describeMaintenanceModelMasters(
+            DescribeMaintenanceModelMastersRequest request
+    ) {
+        final AsyncResult<DescribeMaintenanceModelMastersResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeMaintenanceModelMastersAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class CreateMaintenanceModelMasterTask extends Gs2RestSessionTask<CreateMaintenanceModelMasterResult> {
+        private CreateMaintenanceModelMasterRequest request;
+
+        public CreateMaintenanceModelMasterTask(
+            CreateMaintenanceModelMasterRequest request,
+            AsyncAction<AsyncResult<CreateMaintenanceModelMasterResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public CreateMaintenanceModelMasterResult parse(JsonNode data) {
+            return CreateMaintenanceModelMasterResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "version")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/master/maintenance";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("name", request.getName());
+                    put("description", request.getDescription());
+                    put("metadata", request.getMetadata());
+                    put("scheduleEventId", request.getScheduleEventId());
+                    put("denySecurityPolicyId", request.getDenySecurityPolicyId());
+                    put("allowUserIds", request.getAllowUserIds() == null ? null :
+                        request.getAllowUserIds().stream().map(item -> {
+                            return item;
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void createMaintenanceModelMasterAsync(
+            CreateMaintenanceModelMasterRequest request,
+            AsyncAction<AsyncResult<CreateMaintenanceModelMasterResult>> callback
+    ) {
+        CreateMaintenanceModelMasterTask task = new CreateMaintenanceModelMasterTask(request, callback);
+        session.execute(task);
+    }
+
+    public CreateMaintenanceModelMasterResult createMaintenanceModelMaster(
+            CreateMaintenanceModelMasterRequest request
+    ) {
+        final AsyncResult<CreateMaintenanceModelMasterResult>[] resultAsyncResult = new AsyncResult[]{null};
+        createMaintenanceModelMasterAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class GetMaintenanceModelMasterTask extends Gs2RestSessionTask<GetMaintenanceModelMasterResult> {
+        private GetMaintenanceModelMasterRequest request;
+
+        public GetMaintenanceModelMasterTask(
+            GetMaintenanceModelMasterRequest request,
+            AsyncAction<AsyncResult<GetMaintenanceModelMasterResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public GetMaintenanceModelMasterResult parse(JsonNode data) {
+            return GetMaintenanceModelMasterResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "version")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/master/maintenance/{maintenanceName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{maintenanceName}", this.request.getMaintenanceName() == null || this.request.getMaintenanceName().length() == 0 ? "null" : String.valueOf(this.request.getMaintenanceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void getMaintenanceModelMasterAsync(
+            GetMaintenanceModelMasterRequest request,
+            AsyncAction<AsyncResult<GetMaintenanceModelMasterResult>> callback
+    ) {
+        GetMaintenanceModelMasterTask task = new GetMaintenanceModelMasterTask(request, callback);
+        session.execute(task);
+    }
+
+    public GetMaintenanceModelMasterResult getMaintenanceModelMaster(
+            GetMaintenanceModelMasterRequest request
+    ) {
+        final AsyncResult<GetMaintenanceModelMasterResult>[] resultAsyncResult = new AsyncResult[]{null};
+        getMaintenanceModelMasterAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class UpdateMaintenanceModelMasterTask extends Gs2RestSessionTask<UpdateMaintenanceModelMasterResult> {
+        private UpdateMaintenanceModelMasterRequest request;
+
+        public UpdateMaintenanceModelMasterTask(
+            UpdateMaintenanceModelMasterRequest request,
+            AsyncAction<AsyncResult<UpdateMaintenanceModelMasterResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public UpdateMaintenanceModelMasterResult parse(JsonNode data) {
+            return UpdateMaintenanceModelMasterResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "version")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/master/maintenance/{maintenanceName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{maintenanceName}", this.request.getMaintenanceName() == null || this.request.getMaintenanceName().length() == 0 ? "null" : String.valueOf(this.request.getMaintenanceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("description", request.getDescription());
+                    put("metadata", request.getMetadata());
+                    put("scheduleEventId", request.getScheduleEventId());
+                    put("denySecurityPolicyId", request.getDenySecurityPolicyId());
+                    put("allowUserIds", request.getAllowUserIds() == null ? null :
+                        request.getAllowUserIds().stream().map(item -> {
+                            return item;
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.PUT)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void updateMaintenanceModelMasterAsync(
+            UpdateMaintenanceModelMasterRequest request,
+            AsyncAction<AsyncResult<UpdateMaintenanceModelMasterResult>> callback
+    ) {
+        UpdateMaintenanceModelMasterTask task = new UpdateMaintenanceModelMasterTask(request, callback);
+        session.execute(task);
+    }
+
+    public UpdateMaintenanceModelMasterResult updateMaintenanceModelMaster(
+            UpdateMaintenanceModelMasterRequest request
+    ) {
+        final AsyncResult<UpdateMaintenanceModelMasterResult>[] resultAsyncResult = new AsyncResult[]{null};
+        updateMaintenanceModelMasterAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DeleteMaintenanceModelMasterTask extends Gs2RestSessionTask<DeleteMaintenanceModelMasterResult> {
+        private DeleteMaintenanceModelMasterRequest request;
+
+        public DeleteMaintenanceModelMasterTask(
+            DeleteMaintenanceModelMasterRequest request,
+            AsyncAction<AsyncResult<DeleteMaintenanceModelMasterResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DeleteMaintenanceModelMasterResult parse(JsonNode data) {
+            return DeleteMaintenanceModelMasterResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "version")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/master/maintenance/{maintenanceName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{maintenanceName}", this.request.getMaintenanceName() == null || this.request.getMaintenanceName().length() == 0 ? "null" : String.valueOf(this.request.getMaintenanceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.DELETE)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void deleteMaintenanceModelMasterAsync(
+            DeleteMaintenanceModelMasterRequest request,
+            AsyncAction<AsyncResult<DeleteMaintenanceModelMasterResult>> callback
+    ) {
+        DeleteMaintenanceModelMasterTask task = new DeleteMaintenanceModelMasterTask(request, callback);
+        session.execute(task);
+    }
+
+    public DeleteMaintenanceModelMasterResult deleteMaintenanceModelMaster(
+            DeleteMaintenanceModelMasterRequest request
+    ) {
+        final AsyncResult<DeleteMaintenanceModelMasterResult>[] resultAsyncResult = new AsyncResult[]{null};
+        deleteMaintenanceModelMasterAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DescribeMaintenanceModelsTask extends Gs2RestSessionTask<DescribeMaintenanceModelsResult> {
+        private DescribeMaintenanceModelsRequest request;
+
+        public DescribeMaintenanceModelsTask(
+            DescribeMaintenanceModelsRequest request,
+            AsyncAction<AsyncResult<DescribeMaintenanceModelsResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeMaintenanceModelsResult parse(JsonNode data) {
+            return DescribeMaintenanceModelsResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "version")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/maintenance";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeMaintenanceModelsAsync(
+            DescribeMaintenanceModelsRequest request,
+            AsyncAction<AsyncResult<DescribeMaintenanceModelsResult>> callback
+    ) {
+        DescribeMaintenanceModelsTask task = new DescribeMaintenanceModelsTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeMaintenanceModelsResult describeMaintenanceModels(
+            DescribeMaintenanceModelsRequest request
+    ) {
+        final AsyncResult<DescribeMaintenanceModelsResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeMaintenanceModelsAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class GetMaintenanceModelTask extends Gs2RestSessionTask<GetMaintenanceModelResult> {
+        private GetMaintenanceModelRequest request;
+
+        public GetMaintenanceModelTask(
+            GetMaintenanceModelRequest request,
+            AsyncAction<AsyncResult<GetMaintenanceModelResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public GetMaintenanceModelResult parse(JsonNode data) {
+            return GetMaintenanceModelResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "version")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/maintenance/{maintenanceName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{maintenanceName}", this.request.getMaintenanceName() == null || this.request.getMaintenanceName().length() == 0 ? "null" : String.valueOf(this.request.getMaintenanceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void getMaintenanceModelAsync(
+            GetMaintenanceModelRequest request,
+            AsyncAction<AsyncResult<GetMaintenanceModelResult>> callback
+    ) {
+        GetMaintenanceModelTask task = new GetMaintenanceModelTask(request, callback);
+        session.execute(task);
+    }
+
+    public GetMaintenanceModelResult getMaintenanceModel(
+            GetMaintenanceModelRequest request
+    ) {
+        final AsyncResult<GetMaintenanceModelResult>[] resultAsyncResult = new AsyncResult[]{null};
+        getMaintenanceModelAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class DescribeAcceptVersionsTask extends Gs2RestSessionTask<DescribeAcceptVersionsResult> {
         private DescribeAcceptVersionsRequest request;
 

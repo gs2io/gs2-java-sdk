@@ -34,4 +34,17 @@ public class UpgradeRequiredException extends Gs2Exception {
 	public UpgradeRequiredException(List<RequestError> errors) {
 		super(errors);
 	}
+
+	/**
+	 * The exception of a 426: MaintenanceException for a GS2-Version maintenance, UpgradeRequiredException otherwise.
+	 */
+	public static UpgradeRequiredException of(String message) {
+		UpgradeRequiredException upgradeRequired = new UpgradeRequiredException(message);
+		for (RequestError error : upgradeRequired.getErrors()) {
+			if (error.getMessage() != null && error.getMessage().startsWith("version.maintenance.")) {
+				return new MaintenanceException(message);
+			}
+		}
+		return upgradeRequired;
+	}
 }
