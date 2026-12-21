@@ -34,6 +34,7 @@ public class TierModel implements IModel, Serializable {
 	private Integer entryFee;
 	private Integer minimumChangePoint;
 	private Integer maximumChangePoint;
+	private List<AcquireAction> rewardAcquireActions;
 	public String getMetadata() {
 		return metadata;
 	}
@@ -84,6 +85,16 @@ public class TierModel implements IModel, Serializable {
 		this.maximumChangePoint = maximumChangePoint;
 		return this;
 	}
+	public List<AcquireAction> getRewardAcquireActions() {
+		return rewardAcquireActions;
+	}
+	public void setRewardAcquireActions(List<AcquireAction> rewardAcquireActions) {
+		this.rewardAcquireActions = rewardAcquireActions;
+	}
+	public TierModel withRewardAcquireActions(List<AcquireAction> rewardAcquireActions) {
+		this.rewardAcquireActions = rewardAcquireActions;
+		return this;
+	}
 
     public static TierModel fromJson(JsonNode data) {
         if (data == null) {
@@ -94,7 +105,13 @@ public class TierModel implements IModel, Serializable {
             .withRaiseRankBonus(data.get("raiseRankBonus") == null || data.get("raiseRankBonus").isNull() ? null : data.get("raiseRankBonus").intValue())
             .withEntryFee(data.get("entryFee") == null || data.get("entryFee").isNull() ? null : data.get("entryFee").intValue())
             .withMinimumChangePoint(data.get("minimumChangePoint") == null || data.get("minimumChangePoint").isNull() ? null : data.get("minimumChangePoint").intValue())
-            .withMaximumChangePoint(data.get("maximumChangePoint") == null || data.get("maximumChangePoint").isNull() ? null : data.get("maximumChangePoint").intValue());
+            .withMaximumChangePoint(data.get("maximumChangePoint") == null || data.get("maximumChangePoint").isNull() ? null : data.get("maximumChangePoint").intValue())
+            .withRewardAcquireActions(data.get("rewardAcquireActions") == null || data.get("rewardAcquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("rewardAcquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -105,6 +122,12 @@ public class TierModel implements IModel, Serializable {
                 put("entryFee", getEntryFee());
                 put("minimumChangePoint", getMinimumChangePoint());
                 put("maximumChangePoint", getMaximumChangePoint());
+                put("rewardAcquireActions", getRewardAcquireActions() == null ? null :
+                    getRewardAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }
@@ -118,6 +141,7 @@ public class TierModel implements IModel, Serializable {
         result = prime * result + ((this.entryFee == null) ? 0 : this.entryFee.hashCode());
         result = prime * result + ((this.minimumChangePoint == null) ? 0 : this.minimumChangePoint.hashCode());
         result = prime * result + ((this.maximumChangePoint == null) ? 0 : this.maximumChangePoint.hashCode());
+        result = prime * result + ((this.rewardAcquireActions == null) ? 0 : this.rewardAcquireActions.hashCode());
 		return result;
 	}
 
@@ -153,6 +177,11 @@ public class TierModel implements IModel, Serializable {
 		if (maximumChangePoint == null) {
 			return other.maximumChangePoint == null;
 		} else if (!maximumChangePoint.equals(other.maximumChangePoint)) {
+			return false;
+		}
+		if (rewardAcquireActions == null) {
+			return other.rewardAcquireActions == null;
+		} else if (!rewardAcquireActions.equals(other.rewardAcquireActions)) {
 			return false;
 		}
 		return true;

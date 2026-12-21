@@ -3001,4 +3001,1055 @@ public class Gs2SeasonRatingRestClient extends AbstractGs2Client<Gs2SeasonRating
 
         return resultAsyncResult[0].getResult();
     }
+
+    class DescribeParticipationsTask extends Gs2RestSessionTask<DescribeParticipationsResult> {
+        private DescribeParticipationsRequest request;
+
+        public DescribeParticipationsTask(
+            DescribeParticipationsRequest request,
+            AsyncAction<AsyncResult<DescribeParticipationsResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeParticipationsResult parse(JsonNode data) {
+            return DescribeParticipationsResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/participation";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeParticipationsAsync(
+            DescribeParticipationsRequest request,
+            AsyncAction<AsyncResult<DescribeParticipationsResult>> callback
+    ) {
+        DescribeParticipationsTask task = new DescribeParticipationsTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeParticipationsResult describeParticipations(
+            DescribeParticipationsRequest request
+    ) {
+        final AsyncResult<DescribeParticipationsResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeParticipationsAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DescribeParticipationsByUserIdTask extends Gs2RestSessionTask<DescribeParticipationsByUserIdResult> {
+        private DescribeParticipationsByUserIdRequest request;
+
+        public DescribeParticipationsByUserIdTask(
+            DescribeParticipationsByUserIdRequest request,
+            AsyncAction<AsyncResult<DescribeParticipationsByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeParticipationsByUserIdResult parse(JsonNode data) {
+            return DescribeParticipationsByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/participation";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeParticipationsByUserIdAsync(
+            DescribeParticipationsByUserIdRequest request,
+            AsyncAction<AsyncResult<DescribeParticipationsByUserIdResult>> callback
+    ) {
+        DescribeParticipationsByUserIdTask task = new DescribeParticipationsByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeParticipationsByUserIdResult describeParticipationsByUserId(
+            DescribeParticipationsByUserIdRequest request
+    ) {
+        final AsyncResult<DescribeParticipationsByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeParticipationsByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class GetParticipationTask extends Gs2RestSessionTask<GetParticipationResult> {
+        private GetParticipationRequest request;
+
+        public GetParticipationTask(
+            GetParticipationRequest request,
+            AsyncAction<AsyncResult<GetParticipationResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public GetParticipationResult parse(JsonNode data) {
+            return GetParticipationResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/participation/{seasonName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{seasonName}", this.request.getSeasonName() == null || this.request.getSeasonName().length() == 0 ? "null" : String.valueOf(this.request.getSeasonName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void getParticipationAsync(
+            GetParticipationRequest request,
+            AsyncAction<AsyncResult<GetParticipationResult>> callback
+    ) {
+        GetParticipationTask task = new GetParticipationTask(request, callback);
+        session.execute(task);
+    }
+
+    public GetParticipationResult getParticipation(
+            GetParticipationRequest request
+    ) {
+        final AsyncResult<GetParticipationResult>[] resultAsyncResult = new AsyncResult[]{null};
+        getParticipationAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class GetParticipationByUserIdTask extends Gs2RestSessionTask<GetParticipationByUserIdResult> {
+        private GetParticipationByUserIdRequest request;
+
+        public GetParticipationByUserIdTask(
+            GetParticipationByUserIdRequest request,
+            AsyncAction<AsyncResult<GetParticipationByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public GetParticipationByUserIdResult parse(JsonNode data) {
+            return GetParticipationByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/participation/{seasonName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{seasonName}", this.request.getSeasonName() == null || this.request.getSeasonName().length() == 0 ? "null" : String.valueOf(this.request.getSeasonName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void getParticipationByUserIdAsync(
+            GetParticipationByUserIdRequest request,
+            AsyncAction<AsyncResult<GetParticipationByUserIdResult>> callback
+    ) {
+        GetParticipationByUserIdTask task = new GetParticipationByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public GetParticipationByUserIdResult getParticipationByUserId(
+            GetParticipationByUserIdRequest request
+    ) {
+        final AsyncResult<GetParticipationByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        getParticipationByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DescribeReceivedSeasonRewardsTask extends Gs2RestSessionTask<DescribeReceivedSeasonRewardsResult> {
+        private DescribeReceivedSeasonRewardsRequest request;
+
+        public DescribeReceivedSeasonRewardsTask(
+            DescribeReceivedSeasonRewardsRequest request,
+            AsyncAction<AsyncResult<DescribeReceivedSeasonRewardsResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeReceivedSeasonRewardsResult parse(JsonNode data) {
+            return DescribeReceivedSeasonRewardsResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/reward/received";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeReceivedSeasonRewardsAsync(
+            DescribeReceivedSeasonRewardsRequest request,
+            AsyncAction<AsyncResult<DescribeReceivedSeasonRewardsResult>> callback
+    ) {
+        DescribeReceivedSeasonRewardsTask task = new DescribeReceivedSeasonRewardsTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeReceivedSeasonRewardsResult describeReceivedSeasonRewards(
+            DescribeReceivedSeasonRewardsRequest request
+    ) {
+        final AsyncResult<DescribeReceivedSeasonRewardsResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeReceivedSeasonRewardsAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DescribeReceivedSeasonRewardsByUserIdTask extends Gs2RestSessionTask<DescribeReceivedSeasonRewardsByUserIdResult> {
+        private DescribeReceivedSeasonRewardsByUserIdRequest request;
+
+        public DescribeReceivedSeasonRewardsByUserIdTask(
+            DescribeReceivedSeasonRewardsByUserIdRequest request,
+            AsyncAction<AsyncResult<DescribeReceivedSeasonRewardsByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeReceivedSeasonRewardsByUserIdResult parse(JsonNode data) {
+            return DescribeReceivedSeasonRewardsByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/reward/received";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeReceivedSeasonRewardsByUserIdAsync(
+            DescribeReceivedSeasonRewardsByUserIdRequest request,
+            AsyncAction<AsyncResult<DescribeReceivedSeasonRewardsByUserIdResult>> callback
+    ) {
+        DescribeReceivedSeasonRewardsByUserIdTask task = new DescribeReceivedSeasonRewardsByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeReceivedSeasonRewardsByUserIdResult describeReceivedSeasonRewardsByUserId(
+            DescribeReceivedSeasonRewardsByUserIdRequest request
+    ) {
+        final AsyncResult<DescribeReceivedSeasonRewardsByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeReceivedSeasonRewardsByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class GetReceivedSeasonRewardTask extends Gs2RestSessionTask<GetReceivedSeasonRewardResult> {
+        private GetReceivedSeasonRewardRequest request;
+
+        public GetReceivedSeasonRewardTask(
+            GetReceivedSeasonRewardRequest request,
+            AsyncAction<AsyncResult<GetReceivedSeasonRewardResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public GetReceivedSeasonRewardResult parse(JsonNode data) {
+            return GetReceivedSeasonRewardResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/reward/received/{seasonName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{seasonName}", this.request.getSeasonName() == null || this.request.getSeasonName().length() == 0 ? "null" : String.valueOf(this.request.getSeasonName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void getReceivedSeasonRewardAsync(
+            GetReceivedSeasonRewardRequest request,
+            AsyncAction<AsyncResult<GetReceivedSeasonRewardResult>> callback
+    ) {
+        GetReceivedSeasonRewardTask task = new GetReceivedSeasonRewardTask(request, callback);
+        session.execute(task);
+    }
+
+    public GetReceivedSeasonRewardResult getReceivedSeasonReward(
+            GetReceivedSeasonRewardRequest request
+    ) {
+        final AsyncResult<GetReceivedSeasonRewardResult>[] resultAsyncResult = new AsyncResult[]{null};
+        getReceivedSeasonRewardAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class GetReceivedSeasonRewardByUserIdTask extends Gs2RestSessionTask<GetReceivedSeasonRewardByUserIdResult> {
+        private GetReceivedSeasonRewardByUserIdRequest request;
+
+        public GetReceivedSeasonRewardByUserIdTask(
+            GetReceivedSeasonRewardByUserIdRequest request,
+            AsyncAction<AsyncResult<GetReceivedSeasonRewardByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public GetReceivedSeasonRewardByUserIdResult parse(JsonNode data) {
+            return GetReceivedSeasonRewardByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/reward/received/{seasonName}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{seasonName}", this.request.getSeasonName() == null || this.request.getSeasonName().length() == 0 ? "null" : String.valueOf(this.request.getSeasonName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void getReceivedSeasonRewardByUserIdAsync(
+            GetReceivedSeasonRewardByUserIdRequest request,
+            AsyncAction<AsyncResult<GetReceivedSeasonRewardByUserIdResult>> callback
+    ) {
+        GetReceivedSeasonRewardByUserIdTask task = new GetReceivedSeasonRewardByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public GetReceivedSeasonRewardByUserIdResult getReceivedSeasonRewardByUserId(
+            GetReceivedSeasonRewardByUserIdRequest request
+    ) {
+        final AsyncResult<GetReceivedSeasonRewardByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        getReceivedSeasonRewardByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class ReceiveSeasonRewardTask extends Gs2RestSessionTask<ReceiveSeasonRewardResult> {
+        private ReceiveSeasonRewardRequest request;
+
+        public ReceiveSeasonRewardTask(
+            ReceiveSeasonRewardRequest request,
+            AsyncAction<AsyncResult<ReceiveSeasonRewardResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public ReceiveSeasonRewardResult parse(JsonNode data) {
+            return ReceiveSeasonRewardResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/me/reward/{seasonName}/receive";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{seasonName}", this.request.getSeasonName() == null || this.request.getSeasonName().length() == 0 ? "null" : String.valueOf(this.request.getSeasonName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("config", request.getConfig() == null ? null :
+                        request.getConfig().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void receiveSeasonRewardAsync(
+            ReceiveSeasonRewardRequest request,
+            AsyncAction<AsyncResult<ReceiveSeasonRewardResult>> callback
+    ) {
+        ReceiveSeasonRewardTask task = new ReceiveSeasonRewardTask(request, callback);
+        session.execute(task);
+    }
+
+    public ReceiveSeasonRewardResult receiveSeasonReward(
+            ReceiveSeasonRewardRequest request
+    ) {
+        final AsyncResult<ReceiveSeasonRewardResult>[] resultAsyncResult = new AsyncResult[]{null};
+        receiveSeasonRewardAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class ReceiveSeasonRewardByUserIdTask extends Gs2RestSessionTask<ReceiveSeasonRewardByUserIdResult> {
+        private ReceiveSeasonRewardByUserIdRequest request;
+
+        public ReceiveSeasonRewardByUserIdTask(
+            ReceiveSeasonRewardByUserIdRequest request,
+            AsyncAction<AsyncResult<ReceiveSeasonRewardByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public ReceiveSeasonRewardByUserIdResult parse(JsonNode data) {
+            return ReceiveSeasonRewardByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/reward/{seasonName}/receive";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{seasonName}", this.request.getSeasonName() == null || this.request.getSeasonName().length() == 0 ? "null" : String.valueOf(this.request.getSeasonName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("config", request.getConfig() == null ? null :
+                        request.getConfig().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void receiveSeasonRewardByUserIdAsync(
+            ReceiveSeasonRewardByUserIdRequest request,
+            AsyncAction<AsyncResult<ReceiveSeasonRewardByUserIdResult>> callback
+    ) {
+        ReceiveSeasonRewardByUserIdTask task = new ReceiveSeasonRewardByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public ReceiveSeasonRewardByUserIdResult receiveSeasonRewardByUserId(
+            ReceiveSeasonRewardByUserIdRequest request
+    ) {
+        final AsyncResult<ReceiveSeasonRewardByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        receiveSeasonRewardByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class MarkSeasonRewardReceivedByUserIdTask extends Gs2RestSessionTask<MarkSeasonRewardReceivedByUserIdResult> {
+        private MarkSeasonRewardReceivedByUserIdRequest request;
+
+        public MarkSeasonRewardReceivedByUserIdTask(
+            MarkSeasonRewardReceivedByUserIdRequest request,
+            AsyncAction<AsyncResult<MarkSeasonRewardReceivedByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public MarkSeasonRewardReceivedByUserIdResult parse(JsonNode data) {
+            return MarkSeasonRewardReceivedByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/reward/{seasonName}/received/mark";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{seasonName}", this.request.getSeasonName() == null || this.request.getSeasonName().length() == 0 ? "null" : String.valueOf(this.request.getSeasonName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void markSeasonRewardReceivedByUserIdAsync(
+            MarkSeasonRewardReceivedByUserIdRequest request,
+            AsyncAction<AsyncResult<MarkSeasonRewardReceivedByUserIdResult>> callback
+    ) {
+        MarkSeasonRewardReceivedByUserIdTask task = new MarkSeasonRewardReceivedByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public MarkSeasonRewardReceivedByUserIdResult markSeasonRewardReceivedByUserId(
+            MarkSeasonRewardReceivedByUserIdRequest request
+    ) {
+        final AsyncResult<MarkSeasonRewardReceivedByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        markSeasonRewardReceivedByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class MarkSeasonRewardReceivedByStampTaskTask extends Gs2RestSessionTask<MarkSeasonRewardReceivedByStampTaskResult> {
+        private MarkSeasonRewardReceivedByStampTaskRequest request;
+
+        public MarkSeasonRewardReceivedByStampTaskTask(
+            MarkSeasonRewardReceivedByStampTaskRequest request,
+            AsyncAction<AsyncResult<MarkSeasonRewardReceivedByStampTaskResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public MarkSeasonRewardReceivedByStampTaskResult parse(JsonNode data) {
+            return MarkSeasonRewardReceivedByStampTaskResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "season-rating")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/reward/received/mark";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampTask", request.getStampTask());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void markSeasonRewardReceivedByStampTaskAsync(
+            MarkSeasonRewardReceivedByStampTaskRequest request,
+            AsyncAction<AsyncResult<MarkSeasonRewardReceivedByStampTaskResult>> callback
+    ) {
+        MarkSeasonRewardReceivedByStampTaskTask task = new MarkSeasonRewardReceivedByStampTaskTask(request, callback);
+        session.execute(task);
+    }
+
+    public MarkSeasonRewardReceivedByStampTaskResult markSeasonRewardReceivedByStampTask(
+            MarkSeasonRewardReceivedByStampTaskRequest request
+    ) {
+        final AsyncResult<MarkSeasonRewardReceivedByStampTaskResult>[] resultAsyncResult = new AsyncResult[]{null};
+        markSeasonRewardReceivedByStampTaskAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
 }
