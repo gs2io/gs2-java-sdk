@@ -2310,6 +2310,94 @@ public class Gs2SerialKeyRestClient extends AbstractGs2Client<Gs2SerialKeyRestCl
         return resultAsyncResult[0].getResult();
     }
 
+    class AcquireCampaignRewardByUserIdTask extends Gs2RestSessionTask<AcquireCampaignRewardByUserIdResult> {
+        private AcquireCampaignRewardByUserIdRequest request;
+
+        public AcquireCampaignRewardByUserIdTask(
+            AcquireCampaignRewardByUserIdRequest request,
+            AsyncAction<AsyncResult<AcquireCampaignRewardByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public AcquireCampaignRewardByUserIdResult parse(JsonNode data) {
+            return AcquireCampaignRewardByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "serial-key")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/user/{userId}/serialKey/campaign/reward/acquire";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("code", request.getCode());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void acquireCampaignRewardByUserIdAsync(
+            AcquireCampaignRewardByUserIdRequest request,
+            AsyncAction<AsyncResult<AcquireCampaignRewardByUserIdResult>> callback
+    ) {
+        AcquireCampaignRewardByUserIdTask task = new AcquireCampaignRewardByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public AcquireCampaignRewardByUserIdResult acquireCampaignRewardByUserId(
+            AcquireCampaignRewardByUserIdRequest request
+    ) {
+        final AsyncResult<AcquireCampaignRewardByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        acquireCampaignRewardByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class InvalidateSerialKeyTask extends Gs2RestSessionTask<InvalidateSerialKeyResult> {
         private InvalidateSerialKeyRequest request;
 
@@ -2792,6 +2880,86 @@ public class Gs2SerialKeyRestClient extends AbstractGs2Client<Gs2SerialKeyRestCl
         return resultAsyncResult[0].getResult();
     }
 
+    class AcquireCampaignRewardByStampSheetTask extends Gs2RestSessionTask<AcquireCampaignRewardByStampSheetResult> {
+        private AcquireCampaignRewardByStampSheetRequest request;
+
+        public AcquireCampaignRewardByStampSheetTask(
+            AcquireCampaignRewardByStampSheetRequest request,
+            AsyncAction<AsyncResult<AcquireCampaignRewardByStampSheetResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public AcquireCampaignRewardByStampSheetResult parse(JsonNode data) {
+            return AcquireCampaignRewardByStampSheetResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "serial-key")
+                .replace("{region}", session.getRegion().getName())
+                + "/stamp/serialKey/campaign/reward/acquire";
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("stampSheet", request.getStampSheet());
+                    put("keyId", request.getKeyId());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void acquireCampaignRewardByStampSheetAsync(
+            AcquireCampaignRewardByStampSheetRequest request,
+            AsyncAction<AsyncResult<AcquireCampaignRewardByStampSheetResult>> callback
+    ) {
+        AcquireCampaignRewardByStampSheetTask task = new AcquireCampaignRewardByStampSheetTask(request, callback);
+        session.execute(task);
+    }
+
+    public AcquireCampaignRewardByStampSheetResult acquireCampaignRewardByStampSheet(
+            AcquireCampaignRewardByStampSheetRequest request
+    ) {
+        final AsyncResult<AcquireCampaignRewardByStampSheetResult>[] resultAsyncResult = new AsyncResult[]{null};
+        acquireCampaignRewardByStampSheetAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class DescribeCampaignModelsTask extends Gs2RestSessionTask<DescribeCampaignModelsResult> {
         private DescribeCampaignModelsRequest request;
 
@@ -3077,6 +3245,12 @@ public class Gs2SerialKeyRestClient extends AbstractGs2Client<Gs2SerialKeyRestCl
                     put("description", request.getDescription());
                     put("metadata", request.getMetadata());
                     put("enableCampaignCode", request.getEnableCampaignCode());
+                    put("acquireActions", request.getAcquireActions() == null ? null :
+                        request.getAcquireActions().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -3242,6 +3416,12 @@ public class Gs2SerialKeyRestClient extends AbstractGs2Client<Gs2SerialKeyRestCl
                     put("description", request.getDescription());
                     put("metadata", request.getMetadata());
                     put("enableCampaignCode", request.getEnableCampaignCode());
+                    put("acquireActions", request.getAcquireActions() == null ? null :
+                        request.getAcquireActions().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());

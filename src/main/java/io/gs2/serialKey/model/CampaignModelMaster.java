@@ -34,6 +34,7 @@ public class CampaignModelMaster implements IModel, Serializable, Comparable<Cam
 	private String description;
 	private String metadata;
 	private Boolean enableCampaignCode;
+	private List<AcquireAction> acquireActions;
 	private Long createdAt;
 	private Long updatedAt;
 	private Long revision;
@@ -87,6 +88,16 @@ public class CampaignModelMaster implements IModel, Serializable, Comparable<Cam
 		this.enableCampaignCode = enableCampaignCode;
 		return this;
 	}
+	public List<AcquireAction> getAcquireActions() {
+		return acquireActions;
+	}
+	public void setAcquireActions(List<AcquireAction> acquireActions) {
+		this.acquireActions = acquireActions;
+	}
+	public CampaignModelMaster withAcquireActions(List<AcquireAction> acquireActions) {
+		this.acquireActions = acquireActions;
+		return this;
+	}
 	public Long getCreatedAt() {
 		return createdAt;
 	}
@@ -128,6 +139,12 @@ public class CampaignModelMaster implements IModel, Serializable, Comparable<Cam
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
             .withMetadata(data.get("metadata") == null || data.get("metadata").isNull() ? null : data.get("metadata").asText())
             .withEnableCampaignCode(data.get("enableCampaignCode") == null || data.get("enableCampaignCode").isNull() ? null : data.get("enableCampaignCode").booleanValue())
+            .withAcquireActions(data.get("acquireActions") == null || data.get("acquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("acquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
             .withRevision(data.get("revision") == null || data.get("revision").isNull() ? null : data.get("revision").longValue());
@@ -141,6 +158,12 @@ public class CampaignModelMaster implements IModel, Serializable, Comparable<Cam
                 put("description", getDescription());
                 put("metadata", getMetadata());
                 put("enableCampaignCode", getEnableCampaignCode());
+                put("acquireActions", getAcquireActions() == null ? null :
+                    getAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
                 put("revision", getRevision());
@@ -162,6 +185,7 @@ public class CampaignModelMaster implements IModel, Serializable, Comparable<Cam
         result = prime * result + ((this.description == null) ? 0 : this.description.hashCode());
         result = prime * result + ((this.metadata == null) ? 0 : this.metadata.hashCode());
         result = prime * result + ((this.enableCampaignCode == null) ? 0 : this.enableCampaignCode.hashCode());
+        result = prime * result + ((this.acquireActions == null) ? 0 : this.acquireActions.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
         result = prime * result + ((this.revision == null) ? 0 : this.revision.hashCode());
@@ -200,6 +224,11 @@ public class CampaignModelMaster implements IModel, Serializable, Comparable<Cam
 		if (enableCampaignCode == null) {
 			return other.enableCampaignCode == null;
 		} else if (!enableCampaignCode.equals(other.enableCampaignCode)) {
+			return false;
+		}
+		if (acquireActions == null) {
+			return other.acquireActions == null;
+		} else if (!acquireActions.equals(other.acquireActions)) {
 			return false;
 		}
 		if (createdAt == null) {

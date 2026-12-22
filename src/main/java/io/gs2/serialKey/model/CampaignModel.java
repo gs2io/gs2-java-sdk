@@ -33,6 +33,7 @@ public class CampaignModel implements IModel, Serializable, Comparable<CampaignM
 	private String name;
 	private String metadata;
 	private Boolean enableCampaignCode;
+	private List<AcquireAction> acquireActions;
 	public String getCampaignId() {
 		return campaignId;
 	}
@@ -73,6 +74,16 @@ public class CampaignModel implements IModel, Serializable, Comparable<CampaignM
 		this.enableCampaignCode = enableCampaignCode;
 		return this;
 	}
+	public List<AcquireAction> getAcquireActions() {
+		return acquireActions;
+	}
+	public void setAcquireActions(List<AcquireAction> acquireActions) {
+		this.acquireActions = acquireActions;
+	}
+	public CampaignModel withAcquireActions(List<AcquireAction> acquireActions) {
+		this.acquireActions = acquireActions;
+		return this;
+	}
 
     public static CampaignModel fromJson(JsonNode data) {
         if (data == null) {
@@ -82,7 +93,13 @@ public class CampaignModel implements IModel, Serializable, Comparable<CampaignM
             .withCampaignId(data.get("campaignId") == null || data.get("campaignId").isNull() ? null : data.get("campaignId").asText())
             .withName(data.get("name") == null || data.get("name").isNull() ? null : data.get("name").asText())
             .withMetadata(data.get("metadata") == null || data.get("metadata").isNull() ? null : data.get("metadata").asText())
-            .withEnableCampaignCode(data.get("enableCampaignCode") == null || data.get("enableCampaignCode").isNull() ? null : data.get("enableCampaignCode").booleanValue());
+            .withEnableCampaignCode(data.get("enableCampaignCode") == null || data.get("enableCampaignCode").isNull() ? null : data.get("enableCampaignCode").booleanValue())
+            .withAcquireActions(data.get("acquireActions") == null || data.get("acquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("acquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -92,6 +109,12 @@ public class CampaignModel implements IModel, Serializable, Comparable<CampaignM
                 put("name", getName());
                 put("metadata", getMetadata());
                 put("enableCampaignCode", getEnableCampaignCode());
+                put("acquireActions", getAcquireActions() == null ? null :
+                    getAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }
@@ -109,6 +132,7 @@ public class CampaignModel implements IModel, Serializable, Comparable<CampaignM
         result = prime * result + ((this.name == null) ? 0 : this.name.hashCode());
         result = prime * result + ((this.metadata == null) ? 0 : this.metadata.hashCode());
         result = prime * result + ((this.enableCampaignCode == null) ? 0 : this.enableCampaignCode.hashCode());
+        result = prime * result + ((this.acquireActions == null) ? 0 : this.acquireActions.hashCode());
 		return result;
 	}
 
@@ -139,6 +163,11 @@ public class CampaignModel implements IModel, Serializable, Comparable<CampaignM
 		if (enableCampaignCode == null) {
 			return other.enableCampaignCode == null;
 		} else if (!enableCampaignCode.equals(other.enableCampaignCode)) {
+			return false;
+		}
+		if (acquireActions == null) {
+			return other.acquireActions == null;
+		} else if (!acquireActions.equals(other.acquireActions)) {
 			return false;
 		}
 		return true;

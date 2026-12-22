@@ -26,8 +26,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.model.*;
 import io.gs2.serialKey.model.*;
 import io.gs2.serialKey.model.SerialKey;
-import io.gs2.serialKey.model.CampaignModel;
 import io.gs2.serialKey.model.AcquireAction;
+import io.gs2.serialKey.model.CampaignModel;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)

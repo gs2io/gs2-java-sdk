@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
+import io.gs2.serialKey.model.AcquireAction;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -33,6 +34,7 @@ public class CreateCampaignModelMasterRequest extends Gs2BasicRequest<CreateCamp
     private String description;
     private String metadata;
     private Boolean enableCampaignCode;
+    private List<AcquireAction> acquireActions;
 	public String getNamespaceName() {
 		return namespaceName;
 	}
@@ -83,6 +85,16 @@ public class CreateCampaignModelMasterRequest extends Gs2BasicRequest<CreateCamp
 		this.enableCampaignCode = enableCampaignCode;
 		return this;
 	}
+	public List<AcquireAction> getAcquireActions() {
+		return acquireActions;
+	}
+	public void setAcquireActions(List<AcquireAction> acquireActions) {
+		this.acquireActions = acquireActions;
+	}
+	public CreateCampaignModelMasterRequest withAcquireActions(List<AcquireAction> acquireActions) {
+		this.acquireActions = acquireActions;
+		return this;
+	}
 
     public static CreateCampaignModelMasterRequest fromJson(JsonNode data) {
         if (data == null) {
@@ -93,7 +105,13 @@ public class CreateCampaignModelMasterRequest extends Gs2BasicRequest<CreateCamp
             .withName(data.get("name") == null || data.get("name").isNull() ? null : data.get("name").asText())
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
             .withMetadata(data.get("metadata") == null || data.get("metadata").isNull() ? null : data.get("metadata").asText())
-            .withEnableCampaignCode(data.get("enableCampaignCode") == null || data.get("enableCampaignCode").isNull() ? null : data.get("enableCampaignCode").booleanValue());
+            .withEnableCampaignCode(data.get("enableCampaignCode") == null || data.get("enableCampaignCode").isNull() ? null : data.get("enableCampaignCode").booleanValue())
+            .withAcquireActions(data.get("acquireActions") == null || data.get("acquireActions").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("acquireActions").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return AcquireAction.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -104,6 +122,12 @@ public class CreateCampaignModelMasterRequest extends Gs2BasicRequest<CreateCamp
                 put("description", getDescription());
                 put("metadata", getMetadata());
                 put("enableCampaignCode", getEnableCampaignCode());
+                put("acquireActions", getAcquireActions() == null ? null :
+                    getAcquireActions().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }
