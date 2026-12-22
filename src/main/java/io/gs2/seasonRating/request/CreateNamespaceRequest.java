@@ -26,6 +26,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
 import io.gs2.seasonRating.model.TransactionSetting;
 import io.gs2.seasonRating.model.TransactionSettingV2;
+import io.gs2.seasonRating.model.MobileNotificationMessage;
+import io.gs2.seasonRating.model.NotificationSetting;
 import io.gs2.seasonRating.model.LogSetting;
 
 @SuppressWarnings("serial")
@@ -35,6 +37,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
     private String description;
     private TransactionSetting transactionSetting;
     private TransactionSettingV2 transactionSettingV2;
+    private NotificationSetting changeRatingNotification;
     private LogSetting logSetting;
 	public String getName() {
 		return name;
@@ -79,6 +82,16 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
 		this.transactionSettingV2 = transactionSettingV2;
 		return this;
 	}
+	public NotificationSetting getChangeRatingNotification() {
+		return changeRatingNotification;
+	}
+	public void setChangeRatingNotification(NotificationSetting changeRatingNotification) {
+		this.changeRatingNotification = changeRatingNotification;
+	}
+	public CreateNamespaceRequest withChangeRatingNotification(NotificationSetting changeRatingNotification) {
+		this.changeRatingNotification = changeRatingNotification;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -99,6 +112,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
             .withTransactionSetting(data.get("transactionSetting") == null || data.get("transactionSetting").isNull() ? null : TransactionSetting.fromJson(data.get("transactionSetting")))
             .withTransactionSettingV2(data.get("transactionSettingV2") == null || data.get("transactionSettingV2").isNull() ? null : TransactionSettingV2.fromJson(data.get("transactionSettingV2")))
+            .withChangeRatingNotification(data.get("changeRatingNotification") == null || data.get("changeRatingNotification").isNull() ? null : NotificationSetting.fromJson(data.get("changeRatingNotification")))
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")));
     }
 
@@ -109,6 +123,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
                 put("description", getDescription());
                 put("transactionSetting", getTransactionSetting() != null ? getTransactionSetting().toJson() : null);
                 put("transactionSettingV2", getTransactionSettingV2() != null ? getTransactionSettingV2().toJson() : null);
+                put("changeRatingNotification", getChangeRatingNotification() != null ? getChangeRatingNotification().toJson() : null);
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
             }}
         );

@@ -34,6 +34,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	private String description;
 	private TransactionSetting transactionSetting;
 	private TransactionSettingV2 transactionSettingV2;
+	private NotificationSetting changeRatingNotification;
 	private LogSetting logSetting;
 	private Long createdAt;
 	private Long updatedAt;
@@ -91,6 +92,16 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		this.transactionSettingV2 = transactionSettingV2;
 		return this;
 	}
+	public NotificationSetting getChangeRatingNotification() {
+		return changeRatingNotification;
+	}
+	public void setChangeRatingNotification(NotificationSetting changeRatingNotification) {
+		this.changeRatingNotification = changeRatingNotification;
+	}
+	public Namespace withChangeRatingNotification(NotificationSetting changeRatingNotification) {
+		this.changeRatingNotification = changeRatingNotification;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -142,6 +153,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
             .withTransactionSetting(data.get("transactionSetting") == null || data.get("transactionSetting").isNull() ? null : TransactionSetting.fromJson(data.get("transactionSetting")))
             .withTransactionSettingV2(data.get("transactionSettingV2") == null || data.get("transactionSettingV2").isNull() ? null : TransactionSettingV2.fromJson(data.get("transactionSettingV2")))
+            .withChangeRatingNotification(data.get("changeRatingNotification") == null || data.get("changeRatingNotification").isNull() ? null : NotificationSetting.fromJson(data.get("changeRatingNotification")))
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
@@ -156,6 +168,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
                 put("description", getDescription());
                 put("transactionSetting", getTransactionSetting() != null ? getTransactionSetting().toJson() : null);
                 put("transactionSettingV2", getTransactionSettingV2() != null ? getTransactionSettingV2().toJson() : null);
+                put("changeRatingNotification", getChangeRatingNotification() != null ? getChangeRatingNotification().toJson() : null);
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
@@ -178,6 +191,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
         result = prime * result + ((this.description == null) ? 0 : this.description.hashCode());
         result = prime * result + ((this.transactionSetting == null) ? 0 : this.transactionSetting.hashCode());
         result = prime * result + ((this.transactionSettingV2 == null) ? 0 : this.transactionSettingV2.hashCode());
+        result = prime * result + ((this.changeRatingNotification == null) ? 0 : this.changeRatingNotification.hashCode());
         result = prime * result + ((this.logSetting == null) ? 0 : this.logSetting.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
@@ -217,6 +231,11 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		if (transactionSettingV2 == null) {
 			return other.transactionSettingV2 == null;
 		} else if (!transactionSettingV2.equals(other.transactionSettingV2)) {
+			return false;
+		}
+		if (changeRatingNotification == null) {
+			return other.changeRatingNotification == null;
+		} else if (!changeRatingNotification.equals(other.changeRatingNotification)) {
 			return false;
 		}
 		if (logSetting == null) {

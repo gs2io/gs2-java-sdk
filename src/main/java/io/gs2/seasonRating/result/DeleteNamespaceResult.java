@@ -27,6 +27,8 @@ import io.gs2.core.model.*;
 import io.gs2.seasonRating.model.*;
 import io.gs2.seasonRating.model.TransactionSetting;
 import io.gs2.seasonRating.model.TransactionSettingV2;
+import io.gs2.seasonRating.model.MobileNotificationMessage;
+import io.gs2.seasonRating.model.NotificationSetting;
 import io.gs2.seasonRating.model.LogSetting;
 import io.gs2.seasonRating.model.Namespace;
 
