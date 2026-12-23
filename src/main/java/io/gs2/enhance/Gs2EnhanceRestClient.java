@@ -3852,6 +3852,9 @@ public class Gs2EnhanceRestClient extends AbstractGs2Client<Gs2EnhanceRestClient
             if (this.request.getContextStack() != null) {
                 queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
             }
+            if (this.request.getProgressName() != null) {
+                queryStrings.add("progressName=" + EncodingUtil.urlEncode((String.valueOf(this.request.getProgressName()))));
+            }
             url += "?" + String.join("&", queryStrings);
 
             builder

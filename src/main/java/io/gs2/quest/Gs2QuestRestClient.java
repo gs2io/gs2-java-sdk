@@ -3522,6 +3522,9 @@ public class Gs2QuestRestClient extends AbstractGs2Client<Gs2QuestRestClient> {
             if (this.request.getContextStack() != null) {
                 queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
             }
+            if (this.request.getTransactionId() != null) {
+                queryStrings.add("transactionId=" + EncodingUtil.urlEncode((String.valueOf(this.request.getTransactionId()))));
+            }
             url += "?" + String.join("&", queryStrings);
 
             builder

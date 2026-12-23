@@ -25,6 +25,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
 import io.gs2.deploy.model.GitHubCheckoutSetting;
+import io.gs2.deploy.model.StackParameter;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -32,6 +33,7 @@ public class CreateStackFromGitHubRequest extends Gs2BasicRequest<CreateStackFro
     private String name;
     private String description;
     private GitHubCheckoutSetting checkoutSetting;
+    private List<StackParameter> parameters;
 	public String getName() {
 		return name;
 	}
@@ -62,6 +64,16 @@ public class CreateStackFromGitHubRequest extends Gs2BasicRequest<CreateStackFro
 		this.checkoutSetting = checkoutSetting;
 		return this;
 	}
+	public List<StackParameter> getParameters() {
+		return parameters;
+	}
+	public void setParameters(List<StackParameter> parameters) {
+		this.parameters = parameters;
+	}
+	public CreateStackFromGitHubRequest withParameters(List<StackParameter> parameters) {
+		this.parameters = parameters;
+		return this;
+	}
 
     public static CreateStackFromGitHubRequest fromJson(JsonNode data) {
         if (data == null) {
@@ -70,7 +82,13 @@ public class CreateStackFromGitHubRequest extends Gs2BasicRequest<CreateStackFro
         return new CreateStackFromGitHubRequest()
             .withName(data.get("name") == null || data.get("name").isNull() ? null : data.get("name").asText())
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
-            .withCheckoutSetting(data.get("checkoutSetting") == null || data.get("checkoutSetting").isNull() ? null : GitHubCheckoutSetting.fromJson(data.get("checkoutSetting")));
+            .withCheckoutSetting(data.get("checkoutSetting") == null || data.get("checkoutSetting").isNull() ? null : GitHubCheckoutSetting.fromJson(data.get("checkoutSetting")))
+            .withParameters(data.get("parameters") == null || data.get("parameters").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("parameters").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return StackParameter.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -79,6 +97,12 @@ public class CreateStackFromGitHubRequest extends Gs2BasicRequest<CreateStackFro
                 put("name", getName());
                 put("description", getDescription());
                 put("checkoutSetting", getCheckoutSetting() != null ? getCheckoutSetting().toJson() : null);
+                put("parameters", getParameters() == null ? null :
+                    getParameters().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }

@@ -30,6 +30,7 @@ import io.gs2.core.control.Gs2BasicRequest;
 public class DeleteProgressByUserIdRequest extends Gs2BasicRequest<DeleteProgressByUserIdRequest> {
     private String namespaceName;
     private String userId;
+    private String transactionId;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -50,6 +51,16 @@ public class DeleteProgressByUserIdRequest extends Gs2BasicRequest<DeleteProgres
 	}
 	public DeleteProgressByUserIdRequest withUserId(String userId) {
 		this.userId = userId;
+		return this;
+	}
+	public String getTransactionId() {
+		return transactionId;
+	}
+	public void setTransactionId(String transactionId) {
+		this.transactionId = transactionId;
+	}
+	public DeleteProgressByUserIdRequest withTransactionId(String transactionId) {
+		this.transactionId = transactionId;
 		return this;
 	}
 	public String getTimeOffsetToken() {
@@ -83,6 +94,7 @@ public class DeleteProgressByUserIdRequest extends Gs2BasicRequest<DeleteProgres
         return new DeleteProgressByUserIdRequest()
             .withNamespaceName(data.get("namespaceName") == null || data.get("namespaceName").isNull() ? null : data.get("namespaceName").asText())
             .withUserId(data.get("userId") == null || data.get("userId").isNull() ? null : data.get("userId").asText())
+            .withTransactionId(data.get("transactionId") == null || data.get("transactionId").isNull() ? null : data.get("transactionId").asText())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -91,6 +103,7 @@ public class DeleteProgressByUserIdRequest extends Gs2BasicRequest<DeleteProgres
             new HashMap<String, Object>() {{
                 put("namespaceName", getNamespaceName());
                 put("userId", getUserId());
+                put("transactionId", getTransactionId());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

@@ -278,6 +278,12 @@ public class Gs2DeployRestClient extends AbstractGs2Client<Gs2DeployRestClient> 
                     put("mode", request.getMode());
                     put("template", request.getTemplate());
                     put("uploadToken", request.getUploadToken());
+                    put("parameters", request.getParameters() == null ? null :
+                        request.getParameters().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -359,6 +365,12 @@ public class Gs2DeployRestClient extends AbstractGs2Client<Gs2DeployRestClient> 
                     put("name", request.getName());
                     put("description", request.getDescription());
                     put("checkoutSetting", request.getCheckoutSetting() != null ? request.getCheckoutSetting().toJson() : null);
+                    put("parameters", request.getParameters() == null ? null :
+                        request.getParameters().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -913,6 +925,12 @@ public class Gs2DeployRestClient extends AbstractGs2Client<Gs2DeployRestClient> 
                     put("mode", request.getMode());
                     put("template", request.getTemplate());
                     put("uploadToken", request.getUploadToken());
+                    put("parameters", request.getParameters() == null ? null :
+                        request.getParameters().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -1112,6 +1130,12 @@ public class Gs2DeployRestClient extends AbstractGs2Client<Gs2DeployRestClient> 
                     put("mode", request.getMode());
                     put("template", request.getTemplate());
                     put("uploadToken", request.getUploadToken());
+                    put("parameters", request.getParameters() == null ? null :
+                        request.getParameters().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -1194,6 +1218,12 @@ public class Gs2DeployRestClient extends AbstractGs2Client<Gs2DeployRestClient> 
                 new HashMap<String, Object>() {{
                     put("description", request.getDescription());
                     put("checkoutSetting", request.getCheckoutSetting() != null ? request.getCheckoutSetting().toJson() : null);
+                    put("parameters", request.getParameters() == null ? null :
+                        request.getParameters().stream().map(item -> {
+                            //noinspection Convert2MethodRef
+                            return item.toJson();
+                        }
+                    ).collect(Collectors.toList()));
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());

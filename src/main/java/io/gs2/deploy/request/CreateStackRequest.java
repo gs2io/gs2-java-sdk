@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
+import io.gs2.deploy.model.StackParameter;
 
 @SuppressWarnings("serial")
 @JsonIgnoreProperties(ignoreUnknown=true)
@@ -33,6 +34,7 @@ public class CreateStackRequest extends Gs2BasicRequest<CreateStackRequest> {
     private String mode;
     private String template;
     private String uploadToken;
+    private List<StackParameter> parameters;
 	public String getName() {
 		return name;
 	}
@@ -83,6 +85,16 @@ public class CreateStackRequest extends Gs2BasicRequest<CreateStackRequest> {
 		this.uploadToken = uploadToken;
 		return this;
 	}
+	public List<StackParameter> getParameters() {
+		return parameters;
+	}
+	public void setParameters(List<StackParameter> parameters) {
+		this.parameters = parameters;
+	}
+	public CreateStackRequest withParameters(List<StackParameter> parameters) {
+		this.parameters = parameters;
+		return this;
+	}
 
     public static CreateStackRequest fromJson(JsonNode data) {
         if (data == null) {
@@ -93,7 +105,13 @@ public class CreateStackRequest extends Gs2BasicRequest<CreateStackRequest> {
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
             .withMode(data.get("mode") == null || data.get("mode").isNull() ? null : data.get("mode").asText())
             .withTemplate(data.get("template") == null || data.get("template").isNull() ? null : data.get("template").asText())
-            .withUploadToken(data.get("uploadToken") == null || data.get("uploadToken").isNull() ? null : data.get("uploadToken").asText());
+            .withUploadToken(data.get("uploadToken") == null || data.get("uploadToken").isNull() ? null : data.get("uploadToken").asText())
+            .withParameters(data.get("parameters") == null || data.get("parameters").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("parameters").elements(), Spliterator.NONNULL), false).map(item -> {
+                    //noinspection Convert2MethodRef
+                    return StackParameter.fromJson(item);
+                }
+            ).collect(Collectors.toList()));
     }
 
     public JsonNode toJson() {
@@ -104,6 +122,12 @@ public class CreateStackRequest extends Gs2BasicRequest<CreateStackRequest> {
                 put("mode", getMode());
                 put("template", getTemplate());
                 put("uploadToken", getUploadToken());
+                put("parameters", getParameters() == null ? null :
+                    getParameters().stream().map(item -> {
+                        //noinspection Convert2MethodRef
+                        return item.toJson();
+                    }
+                ).collect(Collectors.toList()));
             }}
         );
     }
