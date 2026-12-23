@@ -164,6 +164,9 @@ public class Gs2Ranking2RestClient extends AbstractGs2Client<Gs2Ranking2RestClie
                     put("description", request.getDescription());
                     put("transactionSetting", request.getTransactionSetting() != null ? request.getTransactionSetting().toJson() : null);
                     put("transactionSettingV2", request.getTransactionSettingV2() != null ? request.getTransactionSettingV2().toJson() : null);
+                    put("putGlobalRankingScoreScript", request.getPutGlobalRankingScoreScript() != null ? request.getPutGlobalRankingScoreScript().toJson() : null);
+                    put("putClusterRankingScoreScript", request.getPutClusterRankingScoreScript() != null ? request.getPutClusterRankingScoreScript().toJson() : null);
+                    put("putSubscribeRankingScoreScript", request.getPutSubscribeRankingScoreScript() != null ? request.getPutSubscribeRankingScoreScript().toJson() : null);
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);
                     put("contextStack", request.getContextStack());
                 }}
@@ -408,6 +411,9 @@ public class Gs2Ranking2RestClient extends AbstractGs2Client<Gs2Ranking2RestClie
                     put("description", request.getDescription());
                     put("transactionSetting", request.getTransactionSetting() != null ? request.getTransactionSetting().toJson() : null);
                     put("transactionSettingV2", request.getTransactionSettingV2() != null ? request.getTransactionSettingV2().toJson() : null);
+                    put("putGlobalRankingScoreScript", request.getPutGlobalRankingScoreScript() != null ? request.getPutGlobalRankingScoreScript().toJson() : null);
+                    put("putClusterRankingScoreScript", request.getPutClusterRankingScoreScript() != null ? request.getPutClusterRankingScoreScript().toJson() : null);
+                    put("putSubscribeRankingScoreScript", request.getPutSubscribeRankingScoreScript() != null ? request.getPutSubscribeRankingScoreScript().toJson() : null);
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);
                     put("contextStack", request.getContextStack());
                 }}
@@ -1183,6 +1189,344 @@ public class Gs2Ranking2RestClient extends AbstractGs2Client<Gs2Ranking2RestClie
     ) {
         final AsyncResult<CheckImportUserDataByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
         checkImportUserDataByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DescribeIgnoreUsersTask extends Gs2RestSessionTask<DescribeIgnoreUsersResult> {
+        private DescribeIgnoreUsersRequest request;
+
+        public DescribeIgnoreUsersTask(
+            DescribeIgnoreUsersRequest request,
+            AsyncAction<AsyncResult<DescribeIgnoreUsersResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeIgnoreUsersResult parse(JsonNode data) {
+            return DescribeIgnoreUsersResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "ranking2")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/ignore/user";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeIgnoreUsersAsync(
+            DescribeIgnoreUsersRequest request,
+            AsyncAction<AsyncResult<DescribeIgnoreUsersResult>> callback
+    ) {
+        DescribeIgnoreUsersTask task = new DescribeIgnoreUsersTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeIgnoreUsersResult describeIgnoreUsers(
+            DescribeIgnoreUsersRequest request
+    ) {
+        final AsyncResult<DescribeIgnoreUsersResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeIgnoreUsersAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class GetIgnoreUserTask extends Gs2RestSessionTask<GetIgnoreUserResult> {
+        private GetIgnoreUserRequest request;
+
+        public GetIgnoreUserTask(
+            GetIgnoreUserRequest request,
+            AsyncAction<AsyncResult<GetIgnoreUserResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public GetIgnoreUserResult parse(JsonNode data) {
+            return GetIgnoreUserResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "ranking2")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/ignore/user/{userId}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void getIgnoreUserAsync(
+            GetIgnoreUserRequest request,
+            AsyncAction<AsyncResult<GetIgnoreUserResult>> callback
+    ) {
+        GetIgnoreUserTask task = new GetIgnoreUserTask(request, callback);
+        session.execute(task);
+    }
+
+    public GetIgnoreUserResult getIgnoreUser(
+            GetIgnoreUserRequest request
+    ) {
+        final AsyncResult<GetIgnoreUserResult>[] resultAsyncResult = new AsyncResult[]{null};
+        getIgnoreUserAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class AddIgnoreUserTask extends Gs2RestSessionTask<AddIgnoreUserResult> {
+        private AddIgnoreUserRequest request;
+
+        public AddIgnoreUserTask(
+            AddIgnoreUserRequest request,
+            AsyncAction<AsyncResult<AddIgnoreUserResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public AddIgnoreUserResult parse(JsonNode data) {
+            return AddIgnoreUserResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "ranking2")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/ignore/user/{userId}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.PUT)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void addIgnoreUserAsync(
+            AddIgnoreUserRequest request,
+            AsyncAction<AsyncResult<AddIgnoreUserResult>> callback
+    ) {
+        AddIgnoreUserTask task = new AddIgnoreUserTask(request, callback);
+        session.execute(task);
+    }
+
+    public AddIgnoreUserResult addIgnoreUser(
+            AddIgnoreUserRequest request
+    ) {
+        final AsyncResult<AddIgnoreUserResult>[] resultAsyncResult = new AsyncResult[]{null};
+        addIgnoreUserAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DeleteIgnoreUserTask extends Gs2RestSessionTask<DeleteIgnoreUserResult> {
+        private DeleteIgnoreUserRequest request;
+
+        public DeleteIgnoreUserTask(
+            DeleteIgnoreUserRequest request,
+            AsyncAction<AsyncResult<DeleteIgnoreUserResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DeleteIgnoreUserResult parse(JsonNode data) {
+            return DeleteIgnoreUserResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "ranking2")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/ignore/user/{userId}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.DELETE)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void deleteIgnoreUserAsync(
+            DeleteIgnoreUserRequest request,
+            AsyncAction<AsyncResult<DeleteIgnoreUserResult>> callback
+    ) {
+        DeleteIgnoreUserTask task = new DeleteIgnoreUserTask(request, callback);
+        session.execute(task);
+    }
+
+    public DeleteIgnoreUserResult deleteIgnoreUser(
+            DeleteIgnoreUserRequest request
+    ) {
+        final AsyncResult<DeleteIgnoreUserResult>[] resultAsyncResult = new AsyncResult[]{null};
+        deleteIgnoreUserAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );
@@ -2458,7 +2802,7 @@ public class Gs2Ranking2RestClient extends AbstractGs2Client<Gs2Ranking2RestClie
             String url = Gs2RestSession.EndpointHost
                 .replace("{service}", "ranking2")
                 .replace("{region}", session.getRegion().getName())
-                + "/{namespaceName}/user/{userId}/score/global/{rankingName}/verify/{verifyType}";
+                + "/{namespaceName}/user/me/score/global/{rankingName}/verify/{verifyType}";
 
             url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
             url = url.replace("{rankingName}", this.request.getRankingName() == null || this.request.getRankingName().length() == 0 ? "null" : String.valueOf(this.request.getRankingName()));
@@ -5319,7 +5663,7 @@ public class Gs2Ranking2RestClient extends AbstractGs2Client<Gs2Ranking2RestClie
             String url = Gs2RestSession.EndpointHost
                 .replace("{service}", "ranking2")
                 .replace("{region}", session.getRegion().getName())
-                + "/{namespaceName}/user/{userId}/score/cluster/{rankingName}/{clusterName}/verify/{verifyType}";
+                + "/{namespaceName}/user/me/score/cluster/{rankingName}/{clusterName}/verify/{verifyType}";
 
             url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
             url = url.replace("{rankingName}", this.request.getRankingName() == null || this.request.getRankingName().length() == 0 ? "null" : String.valueOf(this.request.getRankingName()));
@@ -8528,7 +8872,7 @@ public class Gs2Ranking2RestClient extends AbstractGs2Client<Gs2Ranking2RestClie
             String url = Gs2RestSession.EndpointHost
                 .replace("{service}", "ranking2")
                 .replace("{region}", session.getRegion().getName())
-                + "/{namespaceName}/user/{userId}/score/subscribe/{rankingName}/verify/{verifyType}";
+                + "/{namespaceName}/user/me/score/subscribe/{rankingName}/verify/{verifyType}";
 
             url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
             url = url.replace("{rankingName}", this.request.getRankingName() == null || this.request.getRankingName().length() == 0 ? "null" : String.valueOf(this.request.getRankingName()));

@@ -34,6 +34,9 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	private String description;
 	private TransactionSetting transactionSetting;
 	private TransactionSettingV2 transactionSettingV2;
+	private ScriptSetting putGlobalRankingScoreScript;
+	private ScriptSetting putClusterRankingScoreScript;
+	private ScriptSetting putSubscribeRankingScoreScript;
 	private LogSetting logSetting;
 	private Long createdAt;
 	private Long updatedAt;
@@ -91,6 +94,36 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		this.transactionSettingV2 = transactionSettingV2;
 		return this;
 	}
+	public ScriptSetting getPutGlobalRankingScoreScript() {
+		return putGlobalRankingScoreScript;
+	}
+	public void setPutGlobalRankingScoreScript(ScriptSetting putGlobalRankingScoreScript) {
+		this.putGlobalRankingScoreScript = putGlobalRankingScoreScript;
+	}
+	public Namespace withPutGlobalRankingScoreScript(ScriptSetting putGlobalRankingScoreScript) {
+		this.putGlobalRankingScoreScript = putGlobalRankingScoreScript;
+		return this;
+	}
+	public ScriptSetting getPutClusterRankingScoreScript() {
+		return putClusterRankingScoreScript;
+	}
+	public void setPutClusterRankingScoreScript(ScriptSetting putClusterRankingScoreScript) {
+		this.putClusterRankingScoreScript = putClusterRankingScoreScript;
+	}
+	public Namespace withPutClusterRankingScoreScript(ScriptSetting putClusterRankingScoreScript) {
+		this.putClusterRankingScoreScript = putClusterRankingScoreScript;
+		return this;
+	}
+	public ScriptSetting getPutSubscribeRankingScoreScript() {
+		return putSubscribeRankingScoreScript;
+	}
+	public void setPutSubscribeRankingScoreScript(ScriptSetting putSubscribeRankingScoreScript) {
+		this.putSubscribeRankingScoreScript = putSubscribeRankingScoreScript;
+	}
+	public Namespace withPutSubscribeRankingScoreScript(ScriptSetting putSubscribeRankingScoreScript) {
+		this.putSubscribeRankingScoreScript = putSubscribeRankingScoreScript;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -142,6 +175,9 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
             .withTransactionSetting(data.get("transactionSetting") == null || data.get("transactionSetting").isNull() ? null : TransactionSetting.fromJson(data.get("transactionSetting")))
             .withTransactionSettingV2(data.get("transactionSettingV2") == null || data.get("transactionSettingV2").isNull() ? null : TransactionSettingV2.fromJson(data.get("transactionSettingV2")))
+            .withPutGlobalRankingScoreScript(data.get("putGlobalRankingScoreScript") == null || data.get("putGlobalRankingScoreScript").isNull() ? null : ScriptSetting.fromJson(data.get("putGlobalRankingScoreScript")))
+            .withPutClusterRankingScoreScript(data.get("putClusterRankingScoreScript") == null || data.get("putClusterRankingScoreScript").isNull() ? null : ScriptSetting.fromJson(data.get("putClusterRankingScoreScript")))
+            .withPutSubscribeRankingScoreScript(data.get("putSubscribeRankingScoreScript") == null || data.get("putSubscribeRankingScoreScript").isNull() ? null : ScriptSetting.fromJson(data.get("putSubscribeRankingScoreScript")))
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
@@ -156,6 +192,9 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
                 put("description", getDescription());
                 put("transactionSetting", getTransactionSetting() != null ? getTransactionSetting().toJson() : null);
                 put("transactionSettingV2", getTransactionSettingV2() != null ? getTransactionSettingV2().toJson() : null);
+                put("putGlobalRankingScoreScript", getPutGlobalRankingScoreScript() != null ? getPutGlobalRankingScoreScript().toJson() : null);
+                put("putClusterRankingScoreScript", getPutClusterRankingScoreScript() != null ? getPutClusterRankingScoreScript().toJson() : null);
+                put("putSubscribeRankingScoreScript", getPutSubscribeRankingScoreScript() != null ? getPutSubscribeRankingScoreScript().toJson() : null);
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
@@ -178,6 +217,9 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
         result = prime * result + ((this.description == null) ? 0 : this.description.hashCode());
         result = prime * result + ((this.transactionSetting == null) ? 0 : this.transactionSetting.hashCode());
         result = prime * result + ((this.transactionSettingV2 == null) ? 0 : this.transactionSettingV2.hashCode());
+        result = prime * result + ((this.putGlobalRankingScoreScript == null) ? 0 : this.putGlobalRankingScoreScript.hashCode());
+        result = prime * result + ((this.putClusterRankingScoreScript == null) ? 0 : this.putClusterRankingScoreScript.hashCode());
+        result = prime * result + ((this.putSubscribeRankingScoreScript == null) ? 0 : this.putSubscribeRankingScoreScript.hashCode());
         result = prime * result + ((this.logSetting == null) ? 0 : this.logSetting.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
@@ -217,6 +259,21 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		if (transactionSettingV2 == null) {
 			return other.transactionSettingV2 == null;
 		} else if (!transactionSettingV2.equals(other.transactionSettingV2)) {
+			return false;
+		}
+		if (putGlobalRankingScoreScript == null) {
+			return other.putGlobalRankingScoreScript == null;
+		} else if (!putGlobalRankingScoreScript.equals(other.putGlobalRankingScoreScript)) {
+			return false;
+		}
+		if (putClusterRankingScoreScript == null) {
+			return other.putClusterRankingScoreScript == null;
+		} else if (!putClusterRankingScoreScript.equals(other.putClusterRankingScoreScript)) {
+			return false;
+		}
+		if (putSubscribeRankingScoreScript == null) {
+			return other.putSubscribeRankingScoreScript == null;
+		} else if (!putSubscribeRankingScoreScript.equals(other.putSubscribeRankingScoreScript)) {
 			return false;
 		}
 		if (logSetting == null) {

@@ -26,6 +26,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import io.gs2.core.control.Gs2BasicRequest;
 import io.gs2.ranking2.model.TransactionSetting;
 import io.gs2.ranking2.model.TransactionSettingV2;
+import io.gs2.ranking2.model.ScriptSetting;
 import io.gs2.ranking2.model.LogSetting;
 
 @SuppressWarnings("serial")
@@ -35,6 +36,9 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
     private String description;
     private TransactionSetting transactionSetting;
     private TransactionSettingV2 transactionSettingV2;
+    private ScriptSetting putGlobalRankingScoreScript;
+    private ScriptSetting putClusterRankingScoreScript;
+    private ScriptSetting putSubscribeRankingScoreScript;
     private LogSetting logSetting;
 	public String getName() {
 		return name;
@@ -79,6 +83,36 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
 		this.transactionSettingV2 = transactionSettingV2;
 		return this;
 	}
+	public ScriptSetting getPutGlobalRankingScoreScript() {
+		return putGlobalRankingScoreScript;
+	}
+	public void setPutGlobalRankingScoreScript(ScriptSetting putGlobalRankingScoreScript) {
+		this.putGlobalRankingScoreScript = putGlobalRankingScoreScript;
+	}
+	public CreateNamespaceRequest withPutGlobalRankingScoreScript(ScriptSetting putGlobalRankingScoreScript) {
+		this.putGlobalRankingScoreScript = putGlobalRankingScoreScript;
+		return this;
+	}
+	public ScriptSetting getPutClusterRankingScoreScript() {
+		return putClusterRankingScoreScript;
+	}
+	public void setPutClusterRankingScoreScript(ScriptSetting putClusterRankingScoreScript) {
+		this.putClusterRankingScoreScript = putClusterRankingScoreScript;
+	}
+	public CreateNamespaceRequest withPutClusterRankingScoreScript(ScriptSetting putClusterRankingScoreScript) {
+		this.putClusterRankingScoreScript = putClusterRankingScoreScript;
+		return this;
+	}
+	public ScriptSetting getPutSubscribeRankingScoreScript() {
+		return putSubscribeRankingScoreScript;
+	}
+	public void setPutSubscribeRankingScoreScript(ScriptSetting putSubscribeRankingScoreScript) {
+		this.putSubscribeRankingScoreScript = putSubscribeRankingScoreScript;
+	}
+	public CreateNamespaceRequest withPutSubscribeRankingScoreScript(ScriptSetting putSubscribeRankingScoreScript) {
+		this.putSubscribeRankingScoreScript = putSubscribeRankingScoreScript;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -99,6 +133,9 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
             .withTransactionSetting(data.get("transactionSetting") == null || data.get("transactionSetting").isNull() ? null : TransactionSetting.fromJson(data.get("transactionSetting")))
             .withTransactionSettingV2(data.get("transactionSettingV2") == null || data.get("transactionSettingV2").isNull() ? null : TransactionSettingV2.fromJson(data.get("transactionSettingV2")))
+            .withPutGlobalRankingScoreScript(data.get("putGlobalRankingScoreScript") == null || data.get("putGlobalRankingScoreScript").isNull() ? null : ScriptSetting.fromJson(data.get("putGlobalRankingScoreScript")))
+            .withPutClusterRankingScoreScript(data.get("putClusterRankingScoreScript") == null || data.get("putClusterRankingScoreScript").isNull() ? null : ScriptSetting.fromJson(data.get("putClusterRankingScoreScript")))
+            .withPutSubscribeRankingScoreScript(data.get("putSubscribeRankingScoreScript") == null || data.get("putSubscribeRankingScoreScript").isNull() ? null : ScriptSetting.fromJson(data.get("putSubscribeRankingScoreScript")))
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")));
     }
 
@@ -109,6 +146,9 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
                 put("description", getDescription());
                 put("transactionSetting", getTransactionSetting() != null ? getTransactionSetting().toJson() : null);
                 put("transactionSettingV2", getTransactionSettingV2() != null ? getTransactionSettingV2().toJson() : null);
+                put("putGlobalRankingScoreScript", getPutGlobalRankingScoreScript() != null ? getPutGlobalRankingScoreScript().toJson() : null);
+                put("putClusterRankingScoreScript", getPutClusterRankingScoreScript() != null ? getPutClusterRankingScoreScript().toJson() : null);
+                put("putSubscribeRankingScoreScript", getPutSubscribeRankingScoreScript() != null ? getPutSubscribeRankingScoreScript().toJson() : null);
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
             }}
         );
