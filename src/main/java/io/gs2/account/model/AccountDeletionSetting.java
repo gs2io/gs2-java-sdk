@@ -32,6 +32,7 @@ public class AccountDeletionSetting implements IModel, Serializable {
 	private Integer gracePeriodMinutes;
 	private String loginDuringGracePeriod;
 	private String cleanUserDataScope;
+	private Boolean allowImmediateDeletion;
 	public Integer getGracePeriodMinutes() {
 		return gracePeriodMinutes;
 	}
@@ -62,6 +63,16 @@ public class AccountDeletionSetting implements IModel, Serializable {
 		this.cleanUserDataScope = cleanUserDataScope;
 		return this;
 	}
+	public Boolean getAllowImmediateDeletion() {
+		return allowImmediateDeletion;
+	}
+	public void setAllowImmediateDeletion(Boolean allowImmediateDeletion) {
+		this.allowImmediateDeletion = allowImmediateDeletion;
+	}
+	public AccountDeletionSetting withAllowImmediateDeletion(Boolean allowImmediateDeletion) {
+		this.allowImmediateDeletion = allowImmediateDeletion;
+		return this;
+	}
 
     public static AccountDeletionSetting fromJson(JsonNode data) {
         if (data == null) {
@@ -70,7 +81,8 @@ public class AccountDeletionSetting implements IModel, Serializable {
         return new AccountDeletionSetting()
             .withGracePeriodMinutes(data.get("gracePeriodMinutes") == null || data.get("gracePeriodMinutes").isNull() ? null : data.get("gracePeriodMinutes").intValue())
             .withLoginDuringGracePeriod(data.get("loginDuringGracePeriod") == null || data.get("loginDuringGracePeriod").isNull() ? null : data.get("loginDuringGracePeriod").asText())
-            .withCleanUserDataScope(data.get("cleanUserDataScope") == null || data.get("cleanUserDataScope").isNull() ? null : data.get("cleanUserDataScope").asText());
+            .withCleanUserDataScope(data.get("cleanUserDataScope") == null || data.get("cleanUserDataScope").isNull() ? null : data.get("cleanUserDataScope").asText())
+            .withAllowImmediateDeletion(data.get("allowImmediateDeletion") == null || data.get("allowImmediateDeletion").isNull() ? null : data.get("allowImmediateDeletion").booleanValue());
     }
 
     public JsonNode toJson() {
@@ -79,6 +91,7 @@ public class AccountDeletionSetting implements IModel, Serializable {
                 put("gracePeriodMinutes", getGracePeriodMinutes());
                 put("loginDuringGracePeriod", getLoginDuringGracePeriod());
                 put("cleanUserDataScope", getCleanUserDataScope());
+                put("allowImmediateDeletion", getAllowImmediateDeletion());
             }}
         );
     }
@@ -90,6 +103,7 @@ public class AccountDeletionSetting implements IModel, Serializable {
         result = prime * result + ((this.gracePeriodMinutes == null) ? 0 : this.gracePeriodMinutes.hashCode());
         result = prime * result + ((this.loginDuringGracePeriod == null) ? 0 : this.loginDuringGracePeriod.hashCode());
         result = prime * result + ((this.cleanUserDataScope == null) ? 0 : this.cleanUserDataScope.hashCode());
+        result = prime * result + ((this.allowImmediateDeletion == null) ? 0 : this.allowImmediateDeletion.hashCode());
 		return result;
 	}
 
@@ -115,6 +129,11 @@ public class AccountDeletionSetting implements IModel, Serializable {
 		if (cleanUserDataScope == null) {
 			return other.cleanUserDataScope == null;
 		} else if (!cleanUserDataScope.equals(other.cleanUserDataScope)) {
+			return false;
+		}
+		if (allowImmediateDeletion == null) {
+			return other.allowImmediateDeletion == null;
+		} else if (!allowImmediateDeletion.equals(other.allowImmediateDeletion)) {
 			return false;
 		}
 		return true;

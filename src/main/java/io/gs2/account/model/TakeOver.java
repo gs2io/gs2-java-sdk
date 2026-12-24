@@ -34,6 +34,7 @@ public class TakeOver implements IModel, Serializable, Comparable<TakeOver> {
 	private Integer type;
 	private String userIdentifier;
 	private String password;
+	private Boolean revocable;
 	private Long createdAt;
 	private Long expiresAt;
 	private Integer failedAttempts;
@@ -88,6 +89,16 @@ public class TakeOver implements IModel, Serializable, Comparable<TakeOver> {
 		this.password = password;
 		return this;
 	}
+	public Boolean getRevocable() {
+		return revocable;
+	}
+	public void setRevocable(Boolean revocable) {
+		this.revocable = revocable;
+	}
+	public TakeOver withRevocable(Boolean revocable) {
+		this.revocable = revocable;
+		return this;
+	}
 	public Long getCreatedAt() {
 		return createdAt;
 	}
@@ -139,6 +150,7 @@ public class TakeOver implements IModel, Serializable, Comparable<TakeOver> {
             .withType(data.get("type") == null || data.get("type").isNull() ? null : data.get("type").intValue())
             .withUserIdentifier(data.get("userIdentifier") == null || data.get("userIdentifier").isNull() ? null : data.get("userIdentifier").asText())
             .withPassword(data.get("password") == null || data.get("password").isNull() ? null : data.get("password").asText())
+            .withRevocable(data.get("revocable") == null || data.get("revocable").isNull() ? null : data.get("revocable").booleanValue())
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withExpiresAt(data.get("expiresAt") == null || data.get("expiresAt").isNull() ? null : data.get("expiresAt").longValue())
             .withFailedAttempts(data.get("failedAttempts") == null || data.get("failedAttempts").isNull() ? null : data.get("failedAttempts").intValue())
@@ -153,6 +165,7 @@ public class TakeOver implements IModel, Serializable, Comparable<TakeOver> {
                 put("type", getType());
                 put("userIdentifier", getUserIdentifier());
                 put("password", getPassword());
+                put("revocable", getRevocable());
                 put("createdAt", getCreatedAt());
                 put("expiresAt", getExpiresAt());
                 put("failedAttempts", getFailedAttempts());
@@ -175,6 +188,7 @@ public class TakeOver implements IModel, Serializable, Comparable<TakeOver> {
         result = prime * result + ((this.type == null) ? 0 : this.type.hashCode());
         result = prime * result + ((this.userIdentifier == null) ? 0 : this.userIdentifier.hashCode());
         result = prime * result + ((this.password == null) ? 0 : this.password.hashCode());
+        result = prime * result + ((this.revocable == null) ? 0 : this.revocable.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.expiresAt == null) ? 0 : this.expiresAt.hashCode());
         result = prime * result + ((this.failedAttempts == null) ? 0 : this.failedAttempts.hashCode());
@@ -214,6 +228,11 @@ public class TakeOver implements IModel, Serializable, Comparable<TakeOver> {
 		if (password == null) {
 			return other.password == null;
 		} else if (!password.equals(other.password)) {
+			return false;
+		}
+		if (revocable == null) {
+			return other.revocable == null;
+		} else if (!revocable.equals(other.revocable)) {
 			return false;
 		}
 		if (createdAt == null) {

@@ -32,6 +32,7 @@ public class CreateTakeOverOpenIdConnectAndByUserIdRequest extends Gs2BasicReque
     private String userId;
     private Integer type;
     private String idToken;
+    private String authorizationCode;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -74,6 +75,16 @@ public class CreateTakeOverOpenIdConnectAndByUserIdRequest extends Gs2BasicReque
 		this.idToken = idToken;
 		return this;
 	}
+	public String getAuthorizationCode() {
+		return authorizationCode;
+	}
+	public void setAuthorizationCode(String authorizationCode) {
+		this.authorizationCode = authorizationCode;
+	}
+	public CreateTakeOverOpenIdConnectAndByUserIdRequest withAuthorizationCode(String authorizationCode) {
+		this.authorizationCode = authorizationCode;
+		return this;
+	}
 	public String getTimeOffsetToken() {
 		return timeOffsetToken;
 	}
@@ -107,6 +118,7 @@ public class CreateTakeOverOpenIdConnectAndByUserIdRequest extends Gs2BasicReque
             .withUserId(data.get("userId") == null || data.get("userId").isNull() ? null : data.get("userId").asText())
             .withType(data.get("type") == null || data.get("type").isNull() ? null : data.get("type").intValue())
             .withIdToken(data.get("idToken") == null || data.get("idToken").isNull() ? null : data.get("idToken").asText())
+            .withAuthorizationCode(data.get("authorizationCode") == null || data.get("authorizationCode").isNull() ? null : data.get("authorizationCode").asText())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -117,6 +129,7 @@ public class CreateTakeOverOpenIdConnectAndByUserIdRequest extends Gs2BasicReque
                 put("userId", getUserId());
                 put("type", getType());
                 put("idToken", getIdToken());
+                put("authorizationCode", getAuthorizationCode());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );

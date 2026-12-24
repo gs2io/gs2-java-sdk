@@ -46,6 +46,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	private ScriptSetting requestDeletionScript;
 	private ScriptSetting cancelDeletionScript;
 	private ScriptSetting executeDeletionScript;
+	private RevocationSetting revocationSetting;
 	private LogSetting logSetting;
 	private Long createdAt;
 	private Long updatedAt;
@@ -223,6 +224,16 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		this.executeDeletionScript = executeDeletionScript;
 		return this;
 	}
+	public RevocationSetting getRevocationSetting() {
+		return revocationSetting;
+	}
+	public void setRevocationSetting(RevocationSetting revocationSetting) {
+		this.revocationSetting = revocationSetting;
+	}
+	public Namespace withRevocationSetting(RevocationSetting revocationSetting) {
+		this.revocationSetting = revocationSetting;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -286,6 +297,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
             .withRequestDeletionScript(data.get("requestDeletionScript") == null || data.get("requestDeletionScript").isNull() ? null : ScriptSetting.fromJson(data.get("requestDeletionScript")))
             .withCancelDeletionScript(data.get("cancelDeletionScript") == null || data.get("cancelDeletionScript").isNull() ? null : ScriptSetting.fromJson(data.get("cancelDeletionScript")))
             .withExecuteDeletionScript(data.get("executeDeletionScript") == null || data.get("executeDeletionScript").isNull() ? null : ScriptSetting.fromJson(data.get("executeDeletionScript")))
+            .withRevocationSetting(data.get("revocationSetting") == null || data.get("revocationSetting").isNull() ? null : RevocationSetting.fromJson(data.get("revocationSetting")))
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
@@ -312,6 +324,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
                 put("requestDeletionScript", getRequestDeletionScript() != null ? getRequestDeletionScript().toJson() : null);
                 put("cancelDeletionScript", getCancelDeletionScript() != null ? getCancelDeletionScript().toJson() : null);
                 put("executeDeletionScript", getExecuteDeletionScript() != null ? getExecuteDeletionScript().toJson() : null);
+                put("revocationSetting", getRevocationSetting() != null ? getRevocationSetting().toJson() : null);
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
@@ -346,6 +359,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
         result = prime * result + ((this.requestDeletionScript == null) ? 0 : this.requestDeletionScript.hashCode());
         result = prime * result + ((this.cancelDeletionScript == null) ? 0 : this.cancelDeletionScript.hashCode());
         result = prime * result + ((this.executeDeletionScript == null) ? 0 : this.executeDeletionScript.hashCode());
+        result = prime * result + ((this.revocationSetting == null) ? 0 : this.revocationSetting.hashCode());
         result = prime * result + ((this.logSetting == null) ? 0 : this.logSetting.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
@@ -445,6 +459,11 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		if (executeDeletionScript == null) {
 			return other.executeDeletionScript == null;
 		} else if (!executeDeletionScript.equals(other.executeDeletionScript)) {
+			return false;
+		}
+		if (revocationSetting == null) {
+			return other.revocationSetting == null;
+		} else if (!revocationSetting.equals(other.revocationSetting)) {
 			return false;
 		}
 		if (logSetting == null) {

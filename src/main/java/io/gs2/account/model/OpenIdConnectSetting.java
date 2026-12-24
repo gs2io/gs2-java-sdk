@@ -31,6 +31,7 @@ import io.gs2.core.model.IModel;
 public class OpenIdConnectSetting implements IModel, Serializable {
 	private String configurationPath;
 	private String clientId;
+	private List<String> allowedClientIds;
 	private String clientSecret;
 	private String appleTeamId;
 	private String appleKeyId;
@@ -56,6 +57,16 @@ public class OpenIdConnectSetting implements IModel, Serializable {
 	}
 	public OpenIdConnectSetting withClientId(String clientId) {
 		this.clientId = clientId;
+		return this;
+	}
+	public List<String> getAllowedClientIds() {
+		return allowedClientIds;
+	}
+	public void setAllowedClientIds(List<String> allowedClientIds) {
+		this.allowedClientIds = allowedClientIds;
+	}
+	public OpenIdConnectSetting withAllowedClientIds(List<String> allowedClientIds) {
+		this.allowedClientIds = allowedClientIds;
 		return this;
 	}
 	public String getClientSecret() {
@@ -136,6 +147,11 @@ public class OpenIdConnectSetting implements IModel, Serializable {
         return new OpenIdConnectSetting()
             .withConfigurationPath(data.get("configurationPath") == null || data.get("configurationPath").isNull() ? null : data.get("configurationPath").asText())
             .withClientId(data.get("clientId") == null || data.get("clientId").isNull() ? null : data.get("clientId").asText())
+            .withAllowedClientIds(data.get("allowedClientIds") == null || data.get("allowedClientIds").isNull() ? null :
+                StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("allowedClientIds").elements(), Spliterator.NONNULL), false).map(item -> {
+                    return item.asText();
+                }
+            ).collect(Collectors.toList()))
             .withClientSecret(data.get("clientSecret") == null || data.get("clientSecret").isNull() ? null : data.get("clientSecret").asText())
             .withAppleTeamId(data.get("appleTeamId") == null || data.get("appleTeamId").isNull() ? null : data.get("appleTeamId").asText())
             .withAppleKeyId(data.get("appleKeyId") == null || data.get("appleKeyId").isNull() ? null : data.get("appleKeyId").asText())
@@ -159,6 +175,11 @@ public class OpenIdConnectSetting implements IModel, Serializable {
             new HashMap<String, Object>() {{
                 put("configurationPath", getConfigurationPath());
                 put("clientId", getClientId());
+                put("allowedClientIds", getAllowedClientIds() == null ? null :
+                    getAllowedClientIds().stream().map(item -> {
+                        return item;
+                    }
+                ).collect(Collectors.toList()));
                 put("clientSecret", getClientSecret());
                 put("appleTeamId", getAppleTeamId());
                 put("appleKeyId", getAppleKeyId());
@@ -185,6 +206,7 @@ public class OpenIdConnectSetting implements IModel, Serializable {
         int result = 1;
         result = prime * result + ((this.configurationPath == null) ? 0 : this.configurationPath.hashCode());
         result = prime * result + ((this.clientId == null) ? 0 : this.clientId.hashCode());
+        result = prime * result + ((this.allowedClientIds == null) ? 0 : this.allowedClientIds.hashCode());
         result = prime * result + ((this.clientSecret == null) ? 0 : this.clientSecret.hashCode());
         result = prime * result + ((this.appleTeamId == null) ? 0 : this.appleTeamId.hashCode());
         result = prime * result + ((this.appleKeyId == null) ? 0 : this.appleKeyId.hashCode());
@@ -212,6 +234,11 @@ public class OpenIdConnectSetting implements IModel, Serializable {
 		if (clientId == null) {
 			return other.clientId == null;
 		} else if (!clientId.equals(other.clientId)) {
+			return false;
+		}
+		if (allowedClientIds == null) {
+			return other.allowedClientIds == null;
+		} else if (!allowedClientIds.equals(other.allowedClientIds)) {
 			return false;
 		}
 		if (clientSecret == null) {

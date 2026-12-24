@@ -176,6 +176,7 @@ public class Gs2AccountRestClient extends AbstractGs2Client<Gs2AccountRestClient
                     put("requestDeletionScript", request.getRequestDeletionScript() != null ? request.getRequestDeletionScript().toJson() : null);
                     put("cancelDeletionScript", request.getCancelDeletionScript() != null ? request.getCancelDeletionScript().toJson() : null);
                     put("executeDeletionScript", request.getExecuteDeletionScript() != null ? request.getExecuteDeletionScript().toJson() : null);
+                    put("revocationSetting", request.getRevocationSetting() != null ? request.getRevocationSetting().toJson() : null);
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);
                     put("contextStack", request.getContextStack());
                 }}
@@ -431,6 +432,7 @@ public class Gs2AccountRestClient extends AbstractGs2Client<Gs2AccountRestClient
                     put("requestDeletionScript", request.getRequestDeletionScript() != null ? request.getRequestDeletionScript().toJson() : null);
                     put("cancelDeletionScript", request.getCancelDeletionScript() != null ? request.getCancelDeletionScript().toJson() : null);
                     put("executeDeletionScript", request.getExecuteDeletionScript() != null ? request.getExecuteDeletionScript().toJson() : null);
+                    put("revocationSetting", request.getRevocationSetting() != null ? request.getRevocationSetting().toJson() : null);
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);
                     put("contextStack", request.getContextStack());
                 }}
@@ -2516,6 +2518,92 @@ public class Gs2AccountRestClient extends AbstractGs2Client<Gs2AccountRestClient
         return resultAsyncResult[0].getResult();
     }
 
+    class ExecuteDeletionTask extends Gs2RestSessionTask<ExecuteDeletionResult> {
+        private ExecuteDeletionRequest request;
+
+        public ExecuteDeletionTask(
+            ExecuteDeletionRequest request,
+            AsyncAction<AsyncResult<ExecuteDeletionResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public ExecuteDeletionResult parse(JsonNode data) {
+            return ExecuteDeletionResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "account")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/account/me/deletion/execute";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void executeDeletionAsync(
+            ExecuteDeletionRequest request,
+            AsyncAction<AsyncResult<ExecuteDeletionResult>> callback
+    ) {
+        ExecuteDeletionTask task = new ExecuteDeletionTask(request, callback);
+        session.execute(task);
+    }
+
+    public ExecuteDeletionResult executeDeletion(
+            ExecuteDeletionRequest request
+    ) {
+        final AsyncResult<ExecuteDeletionResult>[] resultAsyncResult = new AsyncResult[]{null};
+        executeDeletionAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class ExecuteDeletionByUserIdTask extends Gs2RestSessionTask<ExecuteDeletionByUserIdResult> {
         private ExecuteDeletionByUserIdRequest request;
 
@@ -3163,6 +3251,7 @@ public class Gs2AccountRestClient extends AbstractGs2Client<Gs2AccountRestClient
                 new HashMap<String, Object>() {{
                     put("type", request.getType());
                     put("idToken", request.getIdToken());
+                    put("authorizationCode", request.getAuthorizationCode());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -3252,6 +3341,7 @@ public class Gs2AccountRestClient extends AbstractGs2Client<Gs2AccountRestClient
                 new HashMap<String, Object>() {{
                     put("type", request.getType());
                     put("idToken", request.getIdToken());
+                    put("authorizationCode", request.getAuthorizationCode());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());
@@ -3639,6 +3729,185 @@ public class Gs2AccountRestClient extends AbstractGs2Client<Gs2AccountRestClient
     ) {
         final AsyncResult<UpdateTakeOverByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
         updateTakeOverByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class UpdateTakeOverOpenIdConnectTask extends Gs2RestSessionTask<UpdateTakeOverOpenIdConnectResult> {
+        private UpdateTakeOverOpenIdConnectRequest request;
+
+        public UpdateTakeOverOpenIdConnectTask(
+            UpdateTakeOverOpenIdConnectRequest request,
+            AsyncAction<AsyncResult<UpdateTakeOverOpenIdConnectResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public UpdateTakeOverOpenIdConnectResult parse(JsonNode data) {
+            return UpdateTakeOverOpenIdConnectResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "account")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/account/me/takeover/type/{type}/openIdConnect";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{type}", this.request.getType() == null  ? "null" : String.valueOf(this.request.getType()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("idToken", request.getIdToken());
+                    put("authorizationCode", request.getAuthorizationCode());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.PUT)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getAccessToken() != null) {
+                builder.setHeader("X-GS2-ACCESS-TOKEN", this.request.getAccessToken());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void updateTakeOverOpenIdConnectAsync(
+            UpdateTakeOverOpenIdConnectRequest request,
+            AsyncAction<AsyncResult<UpdateTakeOverOpenIdConnectResult>> callback
+    ) {
+        UpdateTakeOverOpenIdConnectTask task = new UpdateTakeOverOpenIdConnectTask(request, callback);
+        session.execute(task);
+    }
+
+    public UpdateTakeOverOpenIdConnectResult updateTakeOverOpenIdConnect(
+            UpdateTakeOverOpenIdConnectRequest request
+    ) {
+        final AsyncResult<UpdateTakeOverOpenIdConnectResult>[] resultAsyncResult = new AsyncResult[]{null};
+        updateTakeOverOpenIdConnectAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class UpdateTakeOverOpenIdConnectByUserIdTask extends Gs2RestSessionTask<UpdateTakeOverOpenIdConnectByUserIdResult> {
+        private UpdateTakeOverOpenIdConnectByUserIdRequest request;
+
+        public UpdateTakeOverOpenIdConnectByUserIdTask(
+            UpdateTakeOverOpenIdConnectByUserIdRequest request,
+            AsyncAction<AsyncResult<UpdateTakeOverOpenIdConnectByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public UpdateTakeOverOpenIdConnectByUserIdResult parse(JsonNode data) {
+            return UpdateTakeOverOpenIdConnectByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "account")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/account/{userId}/takeover/type/{type}/openIdConnect";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+            url = url.replace("{type}", this.request.getType() == null  ? "null" : String.valueOf(this.request.getType()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("idToken", request.getIdToken());
+                    put("authorizationCode", request.getAuthorizationCode());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.PUT)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getDuplicationAvoider() != null) {
+                builder.setHeader("X-GS2-DUPLICATION-AVOIDER", this.request.getDuplicationAvoider());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void updateTakeOverOpenIdConnectByUserIdAsync(
+            UpdateTakeOverOpenIdConnectByUserIdRequest request,
+            AsyncAction<AsyncResult<UpdateTakeOverOpenIdConnectByUserIdResult>> callback
+    ) {
+        UpdateTakeOverOpenIdConnectByUserIdTask task = new UpdateTakeOverOpenIdConnectByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public UpdateTakeOverOpenIdConnectByUserIdResult updateTakeOverOpenIdConnectByUserId(
+            UpdateTakeOverOpenIdConnectByUserIdRequest request
+    ) {
+        final AsyncResult<UpdateTakeOverOpenIdConnectByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        updateTakeOverOpenIdConnectByUserIdAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );
@@ -5366,6 +5635,263 @@ public class Gs2AccountRestClient extends AbstractGs2Client<Gs2AccountRestClient
     ) {
         final AsyncResult<DeleteDataOwnerByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
         deleteDataOwnerByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DescribeRevocationResultsTask extends Gs2RestSessionTask<DescribeRevocationResultsResult> {
+        private DescribeRevocationResultsRequest request;
+
+        public DescribeRevocationResultsTask(
+            DescribeRevocationResultsRequest request,
+            AsyncAction<AsyncResult<DescribeRevocationResultsResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeRevocationResultsResult parse(JsonNode data) {
+            return DescribeRevocationResultsResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "account")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/revocation/result";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeRevocationResultsAsync(
+            DescribeRevocationResultsRequest request,
+            AsyncAction<AsyncResult<DescribeRevocationResultsResult>> callback
+    ) {
+        DescribeRevocationResultsTask task = new DescribeRevocationResultsTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeRevocationResultsResult describeRevocationResults(
+            DescribeRevocationResultsRequest request
+    ) {
+        final AsyncResult<DescribeRevocationResultsResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeRevocationResultsAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class DescribeRevocationResultsByUserIdTask extends Gs2RestSessionTask<DescribeRevocationResultsByUserIdResult> {
+        private DescribeRevocationResultsByUserIdRequest request;
+
+        public DescribeRevocationResultsByUserIdTask(
+            DescribeRevocationResultsByUserIdRequest request,
+            AsyncAction<AsyncResult<DescribeRevocationResultsByUserIdResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeRevocationResultsByUserIdResult parse(JsonNode data) {
+            return DescribeRevocationResultsByUserIdResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "account")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/account/{userId}/revocation/result";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{userId}", this.request.getUserId() == null || this.request.getUserId().length() == 0 ? "null" : String.valueOf(this.request.getUserId()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+            if (this.request.getTimeOffsetToken() != null) {
+                builder.setHeader("X-GS2-TIME-OFFSET-TOKEN", this.request.getTimeOffsetToken());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeRevocationResultsByUserIdAsync(
+            DescribeRevocationResultsByUserIdRequest request,
+            AsyncAction<AsyncResult<DescribeRevocationResultsByUserIdResult>> callback
+    ) {
+        DescribeRevocationResultsByUserIdTask task = new DescribeRevocationResultsByUserIdTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeRevocationResultsByUserIdResult describeRevocationResultsByUserId(
+            DescribeRevocationResultsByUserIdRequest request
+    ) {
+        final AsyncResult<DescribeRevocationResultsByUserIdResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeRevocationResultsByUserIdAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class GetRevocationResultTask extends Gs2RestSessionTask<GetRevocationResultResult> {
+        private GetRevocationResultRequest request;
+
+        public GetRevocationResultTask(
+            GetRevocationResultRequest request,
+            AsyncAction<AsyncResult<GetRevocationResultResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public GetRevocationResultResult parse(JsonNode data) {
+            return GetRevocationResultResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "account")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/revocation/result/{scheduleKey}";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+            url = url.replace("{scheduleKey}", this.request.getScheduleKey() == null || this.request.getScheduleKey().length() == 0 ? "null" : String.valueOf(this.request.getScheduleKey()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void getRevocationResultAsync(
+            GetRevocationResultRequest request,
+            AsyncAction<AsyncResult<GetRevocationResultResult>> callback
+    ) {
+        GetRevocationResultTask task = new GetRevocationResultTask(request, callback);
+        session.execute(task);
+    }
+
+    public GetRevocationResultResult getRevocationResult(
+            GetRevocationResultRequest request
+    ) {
+        final AsyncResult<GetRevocationResultResult>[] resultAsyncResult = new AsyncResult[]{null};
+        getRevocationResultAsync(
                 request,
                 result -> resultAsyncResult[0] = result
         );

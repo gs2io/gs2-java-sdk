@@ -2852,6 +2852,7 @@ public class Gs2SkillTreeRestClient extends AbstractGs2Client<Gs2SkillTreeRestCl
 
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
+                    put("expectedRevision", request.getExpectedRevision());
                     put("contextStack", request.getContextStack());
                 }}
             ).toString().getBytes());

@@ -28,6 +28,7 @@ import io.gs2.account.model.TransactionSetting;
 import io.gs2.account.model.TransactionSettingV2;
 import io.gs2.account.model.ScriptSetting;
 import io.gs2.account.model.AccountDeletionSetting;
+import io.gs2.account.model.RevocationSetting;
 import io.gs2.account.model.LogSetting;
 
 @SuppressWarnings("serial")
@@ -48,6 +49,7 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
     private ScriptSetting requestDeletionScript;
     private ScriptSetting cancelDeletionScript;
     private ScriptSetting executeDeletionScript;
+    private RevocationSetting revocationSetting;
     private LogSetting logSetting;
 	public String getNamespaceName() {
 		return namespaceName;
@@ -202,6 +204,16 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
 		this.executeDeletionScript = executeDeletionScript;
 		return this;
 	}
+	public RevocationSetting getRevocationSetting() {
+		return revocationSetting;
+	}
+	public void setRevocationSetting(RevocationSetting revocationSetting) {
+		this.revocationSetting = revocationSetting;
+	}
+	public UpdateNamespaceRequest withRevocationSetting(RevocationSetting revocationSetting) {
+		this.revocationSetting = revocationSetting;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -233,6 +245,7 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
             .withRequestDeletionScript(data.get("requestDeletionScript") == null || data.get("requestDeletionScript").isNull() ? null : ScriptSetting.fromJson(data.get("requestDeletionScript")))
             .withCancelDeletionScript(data.get("cancelDeletionScript") == null || data.get("cancelDeletionScript").isNull() ? null : ScriptSetting.fromJson(data.get("cancelDeletionScript")))
             .withExecuteDeletionScript(data.get("executeDeletionScript") == null || data.get("executeDeletionScript").isNull() ? null : ScriptSetting.fromJson(data.get("executeDeletionScript")))
+            .withRevocationSetting(data.get("revocationSetting") == null || data.get("revocationSetting").isNull() ? null : RevocationSetting.fromJson(data.get("revocationSetting")))
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")));
     }
 
@@ -254,6 +267,7 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
                 put("requestDeletionScript", getRequestDeletionScript() != null ? getRequestDeletionScript().toJson() : null);
                 put("cancelDeletionScript", getCancelDeletionScript() != null ? getCancelDeletionScript().toJson() : null);
                 put("executeDeletionScript", getExecuteDeletionScript() != null ? getExecuteDeletionScript().toJson() : null);
+                put("revocationSetting", getRevocationSetting() != null ? getRevocationSetting().toJson() : null);
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
             }}
         );

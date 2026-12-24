@@ -31,6 +31,7 @@ public class MarkResetByUserIdRequest extends Gs2BasicRequest<MarkResetByUserIdR
     private String namespaceName;
     private String userId;
     private String propertyId;
+    private Long expectedRevision;
     private String timeOffsetToken;
     private String duplicationAvoider;
 	public String getNamespaceName() {
@@ -61,6 +62,16 @@ public class MarkResetByUserIdRequest extends Gs2BasicRequest<MarkResetByUserIdR
 	}
 	public MarkResetByUserIdRequest withPropertyId(String propertyId) {
 		this.propertyId = propertyId;
+		return this;
+	}
+	public Long getExpectedRevision() {
+		return expectedRevision;
+	}
+	public void setExpectedRevision(Long expectedRevision) {
+		this.expectedRevision = expectedRevision;
+	}
+	public MarkResetByUserIdRequest withExpectedRevision(Long expectedRevision) {
+		this.expectedRevision = expectedRevision;
 		return this;
 	}
 	public String getTimeOffsetToken() {
@@ -95,6 +106,7 @@ public class MarkResetByUserIdRequest extends Gs2BasicRequest<MarkResetByUserIdR
             .withNamespaceName(data.get("namespaceName") == null || data.get("namespaceName").isNull() ? null : data.get("namespaceName").asText())
             .withUserId(data.get("userId") == null || data.get("userId").isNull() ? null : data.get("userId").asText())
             .withPropertyId(data.get("propertyId") == null || data.get("propertyId").isNull() ? null : data.get("propertyId").asText())
+            .withExpectedRevision(data.get("expectedRevision") == null || data.get("expectedRevision").isNull() ? null : data.get("expectedRevision").longValue())
             .withTimeOffsetToken(data.get("timeOffsetToken") == null || data.get("timeOffsetToken").isNull() ? null : data.get("timeOffsetToken").asText());
     }
 
@@ -104,6 +116,7 @@ public class MarkResetByUserIdRequest extends Gs2BasicRequest<MarkResetByUserIdR
                 put("namespaceName", getNamespaceName());
                 put("userId", getUserId());
                 put("propertyId", getPropertyId());
+                put("expectedRevision", getExpectedRevision());
                 put("timeOffsetToken", getTimeOffsetToken());
             }}
         );
