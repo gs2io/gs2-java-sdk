@@ -51,6 +51,7 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
     private String renewScript;
     private String unsubscribeScript;
     private ScriptSetting takeOverScript;
+    private String refundScript;
     private NotificationSetting changeSubscriptionStatusNotification;
     private LogSetting logSetting;
 	public String getNamespaceName() {
@@ -186,6 +187,16 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
 		this.takeOverScript = takeOverScript;
 		return this;
 	}
+	public String getRefundScript() {
+		return refundScript;
+	}
+	public void setRefundScript(String refundScript) {
+		this.refundScript = refundScript;
+	}
+	public UpdateNamespaceRequest withRefundScript(String refundScript) {
+		this.refundScript = refundScript;
+		return this;
+	}
 	public NotificationSetting getChangeSubscriptionStatusNotification() {
 		return changeSubscriptionStatusNotification;
 	}
@@ -225,6 +236,7 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
             .withRenewScript(data.get("renewScript") == null || data.get("renewScript").isNull() ? null : data.get("renewScript").asText())
             .withUnsubscribeScript(data.get("unsubscribeScript") == null || data.get("unsubscribeScript").isNull() ? null : data.get("unsubscribeScript").asText())
             .withTakeOverScript(data.get("takeOverScript") == null || data.get("takeOverScript").isNull() ? null : ScriptSetting.fromJson(data.get("takeOverScript")))
+            .withRefundScript(data.get("refundScript") == null || data.get("refundScript").isNull() ? null : data.get("refundScript").asText())
             .withChangeSubscriptionStatusNotification(data.get("changeSubscriptionStatusNotification") == null || data.get("changeSubscriptionStatusNotification").isNull() ? null : NotificationSetting.fromJson(data.get("changeSubscriptionStatusNotification")))
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")));
     }
@@ -245,6 +257,7 @@ public class UpdateNamespaceRequest extends Gs2BasicRequest<UpdateNamespaceReque
                 put("renewScript", getRenewScript());
                 put("unsubscribeScript", getUnsubscribeScript());
                 put("takeOverScript", getTakeOverScript() != null ? getTakeOverScript().toJson() : null);
+                put("refundScript", getRefundScript());
                 put("changeSubscriptionStatusNotification", getChangeSubscriptionStatusNotification() != null ? getChangeSubscriptionStatusNotification().toJson() : null);
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
             }}

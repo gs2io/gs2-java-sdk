@@ -174,6 +174,7 @@ public class Gs2Money2RestClient extends AbstractGs2Client<Gs2Money2RestClient> 
                     put("renewScript", request.getRenewScript());
                     put("unsubscribeScript", request.getUnsubscribeScript());
                     put("takeOverScript", request.getTakeOverScript() != null ? request.getTakeOverScript().toJson() : null);
+                    put("refundScript", request.getRefundScript());
                     put("changeSubscriptionStatusNotification", request.getChangeSubscriptionStatusNotification() != null ? request.getChangeSubscriptionStatusNotification().toJson() : null);
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);
                     put("contextStack", request.getContextStack());
@@ -428,6 +429,7 @@ public class Gs2Money2RestClient extends AbstractGs2Client<Gs2Money2RestClient> 
                     put("renewScript", request.getRenewScript());
                     put("unsubscribeScript", request.getUnsubscribeScript());
                     put("takeOverScript", request.getTakeOverScript() != null ? request.getTakeOverScript().toJson() : null);
+                    put("refundScript", request.getRefundScript());
                     put("changeSubscriptionStatusNotification", request.getChangeSubscriptionStatusNotification() != null ? request.getChangeSubscriptionStatusNotification().toJson() : null);
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);
                     put("contextStack", request.getContextStack());
