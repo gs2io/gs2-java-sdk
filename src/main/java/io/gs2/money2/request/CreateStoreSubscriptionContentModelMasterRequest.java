@@ -38,6 +38,7 @@ public class CreateStoreSubscriptionContentModelMasterRequest extends Gs2BasicRe
     private String triggerName;
     private String triggerExtendMode;
     private Integer rollupHour;
+    private String triggerStartMode;
     private Integer reallocateSpanDays;
     private AppleAppStoreSubscriptionContent appleAppStore;
     private GooglePlaySubscriptionContent googlePlay;
@@ -121,6 +122,16 @@ public class CreateStoreSubscriptionContentModelMasterRequest extends Gs2BasicRe
 		this.rollupHour = rollupHour;
 		return this;
 	}
+	public String getTriggerStartMode() {
+		return triggerStartMode;
+	}
+	public void setTriggerStartMode(String triggerStartMode) {
+		this.triggerStartMode = triggerStartMode;
+	}
+	public CreateStoreSubscriptionContentModelMasterRequest withTriggerStartMode(String triggerStartMode) {
+		this.triggerStartMode = triggerStartMode;
+		return this;
+	}
 	public Integer getReallocateSpanDays() {
 		return reallocateSpanDays;
 	}
@@ -165,6 +176,7 @@ public class CreateStoreSubscriptionContentModelMasterRequest extends Gs2BasicRe
             .withTriggerName(data.get("triggerName") == null || data.get("triggerName").isNull() ? null : data.get("triggerName").asText())
             .withTriggerExtendMode(data.get("triggerExtendMode") == null || data.get("triggerExtendMode").isNull() ? null : data.get("triggerExtendMode").asText())
             .withRollupHour(data.get("rollupHour") == null || data.get("rollupHour").isNull() ? null : data.get("rollupHour").intValue())
+            .withTriggerStartMode(data.get("triggerStartMode") == null || data.get("triggerStartMode").isNull() ? null : data.get("triggerStartMode").asText())
             .withReallocateSpanDays(data.get("reallocateSpanDays") == null || data.get("reallocateSpanDays").isNull() ? null : data.get("reallocateSpanDays").intValue())
             .withAppleAppStore(data.get("appleAppStore") == null || data.get("appleAppStore").isNull() ? null : AppleAppStoreSubscriptionContent.fromJson(data.get("appleAppStore")))
             .withGooglePlay(data.get("googlePlay") == null || data.get("googlePlay").isNull() ? null : GooglePlaySubscriptionContent.fromJson(data.get("googlePlay")));
@@ -181,6 +193,7 @@ public class CreateStoreSubscriptionContentModelMasterRequest extends Gs2BasicRe
                 put("triggerName", getTriggerName());
                 put("triggerExtendMode", getTriggerExtendMode());
                 put("rollupHour", getRollupHour());
+                put("triggerStartMode", getTriggerStartMode());
                 put("reallocateSpanDays", getReallocateSpanDays());
                 put("appleAppStore", getAppleAppStore() != null ? getAppleAppStore().toJson() : null);
                 put("googlePlay", getGooglePlay() != null ? getGooglePlay().toJson() : null);

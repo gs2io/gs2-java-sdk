@@ -36,6 +36,7 @@ public class StoreSubscriptionContentModel implements IModel, Serializable, Comp
 	private String triggerName;
 	private String triggerExtendMode;
 	private Integer rollupHour;
+	private String triggerStartMode;
 	private Integer reallocateSpanDays;
 	private AppleAppStoreSubscriptionContent appleAppStore;
 	private GooglePlaySubscriptionContent googlePlay;
@@ -109,6 +110,16 @@ public class StoreSubscriptionContentModel implements IModel, Serializable, Comp
 		this.rollupHour = rollupHour;
 		return this;
 	}
+	public String getTriggerStartMode() {
+		return triggerStartMode;
+	}
+	public void setTriggerStartMode(String triggerStartMode) {
+		this.triggerStartMode = triggerStartMode;
+	}
+	public StoreSubscriptionContentModel withTriggerStartMode(String triggerStartMode) {
+		this.triggerStartMode = triggerStartMode;
+		return this;
+	}
 	public Integer getReallocateSpanDays() {
 		return reallocateSpanDays;
 	}
@@ -152,6 +163,7 @@ public class StoreSubscriptionContentModel implements IModel, Serializable, Comp
             .withTriggerName(data.get("triggerName") == null || data.get("triggerName").isNull() ? null : data.get("triggerName").asText())
             .withTriggerExtendMode(data.get("triggerExtendMode") == null || data.get("triggerExtendMode").isNull() ? null : data.get("triggerExtendMode").asText())
             .withRollupHour(data.get("rollupHour") == null || data.get("rollupHour").isNull() ? null : data.get("rollupHour").intValue())
+            .withTriggerStartMode(data.get("triggerStartMode") == null || data.get("triggerStartMode").isNull() ? null : data.get("triggerStartMode").asText())
             .withReallocateSpanDays(data.get("reallocateSpanDays") == null || data.get("reallocateSpanDays").isNull() ? null : data.get("reallocateSpanDays").intValue())
             .withAppleAppStore(data.get("appleAppStore") == null || data.get("appleAppStore").isNull() ? null : AppleAppStoreSubscriptionContent.fromJson(data.get("appleAppStore")))
             .withGooglePlay(data.get("googlePlay") == null || data.get("googlePlay").isNull() ? null : GooglePlaySubscriptionContent.fromJson(data.get("googlePlay")));
@@ -167,6 +179,7 @@ public class StoreSubscriptionContentModel implements IModel, Serializable, Comp
                 put("triggerName", getTriggerName());
                 put("triggerExtendMode", getTriggerExtendMode());
                 put("rollupHour", getRollupHour());
+                put("triggerStartMode", getTriggerStartMode());
                 put("reallocateSpanDays", getReallocateSpanDays());
                 put("appleAppStore", getAppleAppStore() != null ? getAppleAppStore().toJson() : null);
                 put("googlePlay", getGooglePlay() != null ? getGooglePlay().toJson() : null);
@@ -190,6 +203,7 @@ public class StoreSubscriptionContentModel implements IModel, Serializable, Comp
         result = prime * result + ((this.triggerName == null) ? 0 : this.triggerName.hashCode());
         result = prime * result + ((this.triggerExtendMode == null) ? 0 : this.triggerExtendMode.hashCode());
         result = prime * result + ((this.rollupHour == null) ? 0 : this.rollupHour.hashCode());
+        result = prime * result + ((this.triggerStartMode == null) ? 0 : this.triggerStartMode.hashCode());
         result = prime * result + ((this.reallocateSpanDays == null) ? 0 : this.reallocateSpanDays.hashCode());
         result = prime * result + ((this.appleAppStore == null) ? 0 : this.appleAppStore.hashCode());
         result = prime * result + ((this.googlePlay == null) ? 0 : this.googlePlay.hashCode());
@@ -238,6 +252,11 @@ public class StoreSubscriptionContentModel implements IModel, Serializable, Comp
 		if (rollupHour == null) {
 			return other.rollupHour == null;
 		} else if (!rollupHour.equals(other.rollupHour)) {
+			return false;
+		}
+		if (triggerStartMode == null) {
+			return other.triggerStartMode == null;
+		} else if (!triggerStartMode.equals(other.triggerStartMode)) {
 			return false;
 		}
 		if (reallocateSpanDays == null) {

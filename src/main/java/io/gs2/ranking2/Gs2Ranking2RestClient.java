@@ -1543,6 +1543,175 @@ public class Gs2Ranking2RestClient extends AbstractGs2Client<Gs2Ranking2RestClie
         return resultAsyncResult[0].getResult();
     }
 
+    class DescribeRankingResetsTask extends Gs2RestSessionTask<DescribeRankingResetsResult> {
+        private DescribeRankingResetsRequest request;
+
+        public DescribeRankingResetsTask(
+            DescribeRankingResetsRequest request,
+            AsyncAction<AsyncResult<DescribeRankingResetsResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public DescribeRankingResetsResult parse(JsonNode data) {
+            return DescribeRankingResetsResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "ranking2")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/reset";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            List<String> queryStrings = new ArrayList<> ();
+            if (this.request.getContextStack() != null) {
+                queryStrings.add("contextStack=" + EncodingUtil.urlEncode(this.request.getContextStack()));
+            }
+            if (this.request.getPageToken() != null) {
+                queryStrings.add("pageToken=" + EncodingUtil.urlEncode((String.valueOf(this.request.getPageToken()))));
+            }
+            if (this.request.getLimit() != null) {
+                queryStrings.add("limit=" + String.valueOf(this.request.getLimit()));
+            }
+            url += "?" + String.join("&", queryStrings);
+
+            builder
+                .setMethod(HttpTask.Method.GET)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void describeRankingResetsAsync(
+            DescribeRankingResetsRequest request,
+            AsyncAction<AsyncResult<DescribeRankingResetsResult>> callback
+    ) {
+        DescribeRankingResetsTask task = new DescribeRankingResetsTask(request, callback);
+        session.execute(task);
+    }
+
+    public DescribeRankingResetsResult describeRankingResets(
+            DescribeRankingResetsRequest request
+    ) {
+        final AsyncResult<DescribeRankingResetsResult>[] resultAsyncResult = new AsyncResult[]{null};
+        describeRankingResetsAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
+    class ResetRankingTask extends Gs2RestSessionTask<ResetRankingResult> {
+        private ResetRankingRequest request;
+
+        public ResetRankingTask(
+            ResetRankingRequest request,
+            AsyncAction<AsyncResult<ResetRankingResult>> userCallback
+        ) {
+            super(
+                    (Gs2RestSession) session,
+                    userCallback
+            );
+            this.request = request;
+        }
+
+        @Override
+        public ResetRankingResult parse(JsonNode data) {
+            return ResetRankingResult.fromJson(data);
+        }
+
+        @Override
+        protected void executeImpl() {
+
+            String url = Gs2RestSession.EndpointHost
+                .replace("{service}", "ranking2")
+                .replace("{region}", session.getRegion().getName())
+                + "/{namespaceName}/reset";
+
+            url = url.replace("{namespaceName}", this.request.getNamespaceName() == null || this.request.getNamespaceName().length() == 0 ? "null" : String.valueOf(this.request.getNamespaceName()));
+
+            builder.setBody(new ObjectMapper().valueToTree(
+                new HashMap<String, Object>() {{
+                    put("rankingType", request.getRankingType());
+                    put("rankingName", request.getRankingName());
+                    put("season", request.getSeason());
+                    put("contextStack", request.getContextStack());
+                }}
+            ).toString().getBytes());
+
+            builder
+                .setMethod(HttpTask.Method.POST)
+                .setUrl(url)
+                .setHeader("Content-Type", "application/json")
+                .setHttpResponseHandler(this);
+
+            if (this.request.getRequestId() != null) {
+                builder.setHeader("X-GS2-REQUEST-ID", this.request.getRequestId());
+            }
+
+            builder
+                .build()
+                .send();
+        }
+    }
+
+    public void resetRankingAsync(
+            ResetRankingRequest request,
+            AsyncAction<AsyncResult<ResetRankingResult>> callback
+    ) {
+        ResetRankingTask task = new ResetRankingTask(request, callback);
+        session.execute(task);
+    }
+
+    public ResetRankingResult resetRanking(
+            ResetRankingRequest request
+    ) {
+        final AsyncResult<ResetRankingResult>[] resultAsyncResult = new AsyncResult[]{null};
+        resetRankingAsync(
+                request,
+                result -> resultAsyncResult[0] = result
+        );
+        while (resultAsyncResult[0] == null) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {}
+        }
+
+        if(resultAsyncResult[0].getError() != null) {
+            throw resultAsyncResult[0].getError();
+        }
+
+        return resultAsyncResult[0].getResult();
+    }
+
     class DescribeGlobalRankingModelsTask extends Gs2RestSessionTask<DescribeGlobalRankingModelsResult> {
         private DescribeGlobalRankingModelsRequest request;
 

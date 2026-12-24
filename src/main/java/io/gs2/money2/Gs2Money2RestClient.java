@@ -4255,6 +4255,7 @@ public class Gs2Money2RestClient extends AbstractGs2Client<Gs2Money2RestClient> 
                     put("triggerName", request.getTriggerName());
                     put("triggerExtendMode", request.getTriggerExtendMode());
                     put("rollupHour", request.getRollupHour());
+                    put("triggerStartMode", request.getTriggerStartMode());
                     put("reallocateSpanDays", request.getReallocateSpanDays());
                     put("appleAppStore", request.getAppleAppStore() != null ? request.getAppleAppStore().toJson() : null);
                     put("googlePlay", request.getGooglePlay() != null ? request.getGooglePlay().toJson() : null);
@@ -4426,6 +4427,7 @@ public class Gs2Money2RestClient extends AbstractGs2Client<Gs2Money2RestClient> 
                     put("triggerName", request.getTriggerName());
                     put("triggerExtendMode", request.getTriggerExtendMode());
                     put("rollupHour", request.getRollupHour());
+                    put("triggerStartMode", request.getTriggerStartMode());
                     put("reallocateSpanDays", request.getReallocateSpanDays());
                     put("appleAppStore", request.getAppleAppStore() != null ? request.getAppleAppStore().toJson() : null);
                     put("googlePlay", request.getGooglePlay() != null ? request.getGooglePlay().toJson() : null);

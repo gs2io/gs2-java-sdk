@@ -35,6 +35,7 @@ public class StoreSubscriptionContentModelMaster implements IModel, Serializable
 	private String metadata;
 	private String scheduleNamespaceId;
 	private String triggerName;
+	private String triggerStartMode;
 	private Integer reallocateSpanDays;
 	private String triggerExtendMode;
 	private Integer rollupHour;
@@ -101,6 +102,16 @@ public class StoreSubscriptionContentModelMaster implements IModel, Serializable
 	}
 	public StoreSubscriptionContentModelMaster withTriggerName(String triggerName) {
 		this.triggerName = triggerName;
+		return this;
+	}
+	public String getTriggerStartMode() {
+		return triggerStartMode;
+	}
+	public void setTriggerStartMode(String triggerStartMode) {
+		this.triggerStartMode = triggerStartMode;
+	}
+	public StoreSubscriptionContentModelMaster withTriggerStartMode(String triggerStartMode) {
+		this.triggerStartMode = triggerStartMode;
 		return this;
 	}
 	public Integer getReallocateSpanDays() {
@@ -195,6 +206,7 @@ public class StoreSubscriptionContentModelMaster implements IModel, Serializable
             .withMetadata(data.get("metadata") == null || data.get("metadata").isNull() ? null : data.get("metadata").asText())
             .withScheduleNamespaceId(data.get("scheduleNamespaceId") == null || data.get("scheduleNamespaceId").isNull() ? null : data.get("scheduleNamespaceId").asText())
             .withTriggerName(data.get("triggerName") == null || data.get("triggerName").isNull() ? null : data.get("triggerName").asText())
+            .withTriggerStartMode(data.get("triggerStartMode") == null || data.get("triggerStartMode").isNull() ? null : data.get("triggerStartMode").asText())
             .withReallocateSpanDays(data.get("reallocateSpanDays") == null || data.get("reallocateSpanDays").isNull() ? null : data.get("reallocateSpanDays").intValue())
             .withTriggerExtendMode(data.get("triggerExtendMode") == null || data.get("triggerExtendMode").isNull() ? null : data.get("triggerExtendMode").asText())
             .withRollupHour(data.get("rollupHour") == null || data.get("rollupHour").isNull() ? null : data.get("rollupHour").intValue())
@@ -214,6 +226,7 @@ public class StoreSubscriptionContentModelMaster implements IModel, Serializable
                 put("metadata", getMetadata());
                 put("scheduleNamespaceId", getScheduleNamespaceId());
                 put("triggerName", getTriggerName());
+                put("triggerStartMode", getTriggerStartMode());
                 put("reallocateSpanDays", getReallocateSpanDays());
                 put("triggerExtendMode", getTriggerExtendMode());
                 put("rollupHour", getRollupHour());
@@ -241,6 +254,7 @@ public class StoreSubscriptionContentModelMaster implements IModel, Serializable
         result = prime * result + ((this.metadata == null) ? 0 : this.metadata.hashCode());
         result = prime * result + ((this.scheduleNamespaceId == null) ? 0 : this.scheduleNamespaceId.hashCode());
         result = prime * result + ((this.triggerName == null) ? 0 : this.triggerName.hashCode());
+        result = prime * result + ((this.triggerStartMode == null) ? 0 : this.triggerStartMode.hashCode());
         result = prime * result + ((this.reallocateSpanDays == null) ? 0 : this.reallocateSpanDays.hashCode());
         result = prime * result + ((this.triggerExtendMode == null) ? 0 : this.triggerExtendMode.hashCode());
         result = prime * result + ((this.rollupHour == null) ? 0 : this.rollupHour.hashCode());
@@ -289,6 +303,11 @@ public class StoreSubscriptionContentModelMaster implements IModel, Serializable
 		if (triggerName == null) {
 			return other.triggerName == null;
 		} else if (!triggerName.equals(other.triggerName)) {
+			return false;
+		}
+		if (triggerStartMode == null) {
+			return other.triggerStartMode == null;
+		} else if (!triggerStartMode.equals(other.triggerStartMode)) {
 			return false;
 		}
 		if (reallocateSpanDays == null) {
