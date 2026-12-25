@@ -37,6 +37,7 @@ public class BonusModelMaster implements IModel, Serializable, Comparable<BonusM
 	private String periodEventId;
 	private Integer resetHour;
 	private String repeat;
+	private String resetOnMissedDay;
 	private List<Reward> rewards;
 	private String missedReceiveRelief;
 	private List<VerifyAction> missedReceiveReliefVerifyActions;
@@ -124,6 +125,16 @@ public class BonusModelMaster implements IModel, Serializable, Comparable<BonusM
 		this.repeat = repeat;
 		return this;
 	}
+	public String getResetOnMissedDay() {
+		return resetOnMissedDay;
+	}
+	public void setResetOnMissedDay(String resetOnMissedDay) {
+		this.resetOnMissedDay = resetOnMissedDay;
+	}
+	public BonusModelMaster withResetOnMissedDay(String resetOnMissedDay) {
+		this.resetOnMissedDay = resetOnMissedDay;
+		return this;
+	}
 	public List<Reward> getRewards() {
 		return rewards;
 	}
@@ -208,6 +219,7 @@ public class BonusModelMaster implements IModel, Serializable, Comparable<BonusM
             .withPeriodEventId(data.get("periodEventId") == null || data.get("periodEventId").isNull() ? null : data.get("periodEventId").asText())
             .withResetHour(data.get("resetHour") == null || data.get("resetHour").isNull() ? null : data.get("resetHour").intValue())
             .withRepeat(data.get("repeat") == null || data.get("repeat").isNull() ? null : data.get("repeat").asText())
+            .withResetOnMissedDay(data.get("resetOnMissedDay") == null || data.get("resetOnMissedDay").isNull() ? null : data.get("resetOnMissedDay").asText())
             .withRewards(data.get("rewards") == null || data.get("rewards").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("rewards").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
@@ -243,6 +255,7 @@ public class BonusModelMaster implements IModel, Serializable, Comparable<BonusM
                 put("periodEventId", getPeriodEventId());
                 put("resetHour", getResetHour());
                 put("repeat", getRepeat());
+                put("resetOnMissedDay", getResetOnMissedDay());
                 put("rewards", getRewards() == null ? null :
                     getRewards().stream().map(item -> {
                         //noinspection Convert2MethodRef
@@ -286,6 +299,7 @@ public class BonusModelMaster implements IModel, Serializable, Comparable<BonusM
         result = prime * result + ((this.periodEventId == null) ? 0 : this.periodEventId.hashCode());
         result = prime * result + ((this.resetHour == null) ? 0 : this.resetHour.hashCode());
         result = prime * result + ((this.repeat == null) ? 0 : this.repeat.hashCode());
+        result = prime * result + ((this.resetOnMissedDay == null) ? 0 : this.resetOnMissedDay.hashCode());
         result = prime * result + ((this.rewards == null) ? 0 : this.rewards.hashCode());
         result = prime * result + ((this.missedReceiveRelief == null) ? 0 : this.missedReceiveRelief.hashCode());
         result = prime * result + ((this.missedReceiveReliefVerifyActions == null) ? 0 : this.missedReceiveReliefVerifyActions.hashCode());
@@ -343,6 +357,11 @@ public class BonusModelMaster implements IModel, Serializable, Comparable<BonusM
 		if (repeat == null) {
 			return other.repeat == null;
 		} else if (!repeat.equals(other.repeat)) {
+			return false;
+		}
+		if (resetOnMissedDay == null) {
+			return other.resetOnMissedDay == null;
+		} else if (!resetOnMissedDay.equals(other.resetOnMissedDay)) {
 			return false;
 		}
 		if (rewards == null) {

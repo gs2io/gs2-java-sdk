@@ -36,6 +36,7 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
 	private Long lastReceivedAt;
 	private Boolean receivable;
 	private Long nextReceivableAt;
+	private Boolean streakBroken;
 	private Long createdAt;
 	private Long updatedAt;
 	private Long revision;
@@ -109,6 +110,16 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
 		this.nextReceivableAt = nextReceivableAt;
 		return this;
 	}
+	public Boolean getStreakBroken() {
+		return streakBroken;
+	}
+	public void setStreakBroken(Boolean streakBroken) {
+		this.streakBroken = streakBroken;
+	}
+	public ReceiveStatus withStreakBroken(Boolean streakBroken) {
+		this.streakBroken = streakBroken;
+		return this;
+	}
 	public Long getCreatedAt() {
 		return createdAt;
 	}
@@ -156,6 +167,7 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
             .withLastReceivedAt(data.get("lastReceivedAt") == null || data.get("lastReceivedAt").isNull() ? null : data.get("lastReceivedAt").longValue())
             .withReceivable(data.get("receivable") == null || data.get("receivable").isNull() ? null : data.get("receivable").booleanValue())
             .withNextReceivableAt(data.get("nextReceivableAt") == null || data.get("nextReceivableAt").isNull() ? null : data.get("nextReceivableAt").longValue())
+            .withStreakBroken(data.get("streakBroken") == null || data.get("streakBroken").isNull() ? null : data.get("streakBroken").booleanValue())
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
             .withRevision(data.get("revision") == null || data.get("revision").isNull() ? null : data.get("revision").longValue());
@@ -175,6 +187,7 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
                 put("lastReceivedAt", getLastReceivedAt());
                 put("receivable", getReceivable());
                 put("nextReceivableAt", getNextReceivableAt());
+                put("streakBroken", getStreakBroken());
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
                 put("revision", getRevision());
@@ -198,6 +211,7 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
         result = prime * result + ((this.lastReceivedAt == null) ? 0 : this.lastReceivedAt.hashCode());
         result = prime * result + ((this.receivable == null) ? 0 : this.receivable.hashCode());
         result = prime * result + ((this.nextReceivableAt == null) ? 0 : this.nextReceivableAt.hashCode());
+        result = prime * result + ((this.streakBroken == null) ? 0 : this.streakBroken.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
         result = prime * result + ((this.revision == null) ? 0 : this.revision.hashCode());
@@ -246,6 +260,11 @@ public class ReceiveStatus implements IModel, Serializable, Comparable<ReceiveSt
 		if (nextReceivableAt == null) {
 			return other.nextReceivableAt == null;
 		} else if (!nextReceivableAt.equals(other.nextReceivableAt)) {
+			return false;
+		}
+		if (streakBroken == null) {
+			return other.streakBroken == null;
+		} else if (!streakBroken.equals(other.streakBroken)) {
 			return false;
 		}
 		if (createdAt == null) {

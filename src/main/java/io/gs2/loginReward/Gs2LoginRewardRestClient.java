@@ -1328,6 +1328,7 @@ public class Gs2LoginRewardRestClient extends AbstractGs2Client<Gs2LoginRewardRe
                     put("periodEventId", request.getPeriodEventId());
                     put("resetHour", request.getResetHour());
                     put("repeat", request.getRepeat());
+                    put("resetOnMissedDay", request.getResetOnMissedDay());
                     put("rewards", request.getRewards() == null ? null :
                         request.getRewards().stream().map(item -> {
                             //noinspection Convert2MethodRef
@@ -1515,6 +1516,7 @@ public class Gs2LoginRewardRestClient extends AbstractGs2Client<Gs2LoginRewardRe
                     put("periodEventId", request.getPeriodEventId());
                     put("resetHour", request.getResetHour());
                     put("repeat", request.getRepeat());
+                    put("resetOnMissedDay", request.getResetOnMissedDay());
                     put("rewards", request.getRewards() == null ? null :
                         request.getRewards().stream().map(item -> {
                             //noinspection Convert2MethodRef

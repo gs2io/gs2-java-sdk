@@ -40,6 +40,7 @@ public class CreateBonusModelMasterRequest extends Gs2BasicRequest<CreateBonusMo
     private String periodEventId;
     private Integer resetHour;
     private String repeat;
+    private String resetOnMissedDay;
     private List<Reward> rewards;
     private String missedReceiveRelief;
     private List<VerifyAction> missedReceiveReliefVerifyActions;
@@ -124,6 +125,16 @@ public class CreateBonusModelMasterRequest extends Gs2BasicRequest<CreateBonusMo
 		this.repeat = repeat;
 		return this;
 	}
+	public String getResetOnMissedDay() {
+		return resetOnMissedDay;
+	}
+	public void setResetOnMissedDay(String resetOnMissedDay) {
+		this.resetOnMissedDay = resetOnMissedDay;
+	}
+	public CreateBonusModelMasterRequest withResetOnMissedDay(String resetOnMissedDay) {
+		this.resetOnMissedDay = resetOnMissedDay;
+		return this;
+	}
 	public List<Reward> getRewards() {
 		return rewards;
 	}
@@ -178,6 +189,7 @@ public class CreateBonusModelMasterRequest extends Gs2BasicRequest<CreateBonusMo
             .withPeriodEventId(data.get("periodEventId") == null || data.get("periodEventId").isNull() ? null : data.get("periodEventId").asText())
             .withResetHour(data.get("resetHour") == null || data.get("resetHour").isNull() ? null : data.get("resetHour").intValue())
             .withRepeat(data.get("repeat") == null || data.get("repeat").isNull() ? null : data.get("repeat").asText())
+            .withResetOnMissedDay(data.get("resetOnMissedDay") == null || data.get("resetOnMissedDay").isNull() ? null : data.get("resetOnMissedDay").asText())
             .withRewards(data.get("rewards") == null || data.get("rewards").isNull() ? null :
                 StreamSupport.stream(Spliterators.spliteratorUnknownSize(data.get("rewards").elements(), Spliterator.NONNULL), false).map(item -> {
                     //noinspection Convert2MethodRef
@@ -210,6 +222,7 @@ public class CreateBonusModelMasterRequest extends Gs2BasicRequest<CreateBonusMo
                 put("periodEventId", getPeriodEventId());
                 put("resetHour", getResetHour());
                 put("repeat", getRepeat());
+                put("resetOnMissedDay", getResetOnMissedDay());
                 put("rewards", getRewards() == null ? null :
                     getRewards().stream().map(item -> {
                         //noinspection Convert2MethodRef
