@@ -162,6 +162,7 @@ public class Gs2NewsRestClient extends AbstractGs2Client<Gs2NewsRestClient> {
                 new HashMap<String, Object>() {{
                     put("name", request.getName());
                     put("description", request.getDescription());
+                    put("maxPatternCount", request.getMaxPatternCount());
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);
                     put("contextStack", request.getContextStack());
                 }}
@@ -404,6 +405,7 @@ public class Gs2NewsRestClient extends AbstractGs2Client<Gs2NewsRestClient> {
             builder.setBody(new ObjectMapper().valueToTree(
                 new HashMap<String, Object>() {{
                     put("description", request.getDescription());
+                    put("maxPatternCount", request.getMaxPatternCount());
                     put("logSetting", request.getLogSetting() != null ? request.getLogSetting().toJson() : null);
                     put("contextStack", request.getContextStack());
                 }}

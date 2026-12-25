@@ -31,6 +31,7 @@ import io.gs2.news.model.LogSetting;
 public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceRequest> {
     private String name;
     private String description;
+    private Integer maxPatternCount;
     private LogSetting logSetting;
 	public String getName() {
 		return name;
@@ -52,6 +53,16 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
 		this.description = description;
 		return this;
 	}
+	public Integer getMaxPatternCount() {
+		return maxPatternCount;
+	}
+	public void setMaxPatternCount(Integer maxPatternCount) {
+		this.maxPatternCount = maxPatternCount;
+	}
+	public CreateNamespaceRequest withMaxPatternCount(Integer maxPatternCount) {
+		this.maxPatternCount = maxPatternCount;
+		return this;
+	}
 	public LogSetting getLogSetting() {
 		return logSetting;
 	}
@@ -70,6 +81,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
         return new CreateNamespaceRequest()
             .withName(data.get("name") == null || data.get("name").isNull() ? null : data.get("name").asText())
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
+            .withMaxPatternCount(data.get("maxPatternCount") == null || data.get("maxPatternCount").isNull() ? null : data.get("maxPatternCount").intValue())
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")));
     }
 
@@ -78,6 +90,7 @@ public class CreateNamespaceRequest extends Gs2BasicRequest<CreateNamespaceReque
             new HashMap<String, Object>() {{
                 put("name", getName());
                 put("description", getDescription());
+                put("maxPatternCount", getMaxPatternCount());
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
             }}
         );

@@ -33,6 +33,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	private String name;
 	private String description;
 	private String version;
+	private Integer maxPatternCount;
 	private LogSetting logSetting;
 	private Long createdAt;
 	private Long updatedAt;
@@ -75,6 +76,16 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 	}
 	public Namespace withVersion(String version) {
 		this.version = version;
+		return this;
+	}
+	public Integer getMaxPatternCount() {
+		return maxPatternCount;
+	}
+	public void setMaxPatternCount(Integer maxPatternCount) {
+		this.maxPatternCount = maxPatternCount;
+	}
+	public Namespace withMaxPatternCount(Integer maxPatternCount) {
+		this.maxPatternCount = maxPatternCount;
 		return this;
 	}
 	public LogSetting getLogSetting() {
@@ -127,6 +138,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
             .withName(data.get("name") == null || data.get("name").isNull() ? null : data.get("name").asText())
             .withDescription(data.get("description") == null || data.get("description").isNull() ? null : data.get("description").asText())
             .withVersion(data.get("version") == null || data.get("version").isNull() ? null : data.get("version").asText())
+            .withMaxPatternCount(data.get("maxPatternCount") == null || data.get("maxPatternCount").isNull() ? null : data.get("maxPatternCount").intValue())
             .withLogSetting(data.get("logSetting") == null || data.get("logSetting").isNull() ? null : LogSetting.fromJson(data.get("logSetting")))
             .withCreatedAt(data.get("createdAt") == null || data.get("createdAt").isNull() ? null : data.get("createdAt").longValue())
             .withUpdatedAt(data.get("updatedAt") == null || data.get("updatedAt").isNull() ? null : data.get("updatedAt").longValue())
@@ -140,6 +152,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
                 put("name", getName());
                 put("description", getDescription());
                 put("version", getVersion());
+                put("maxPatternCount", getMaxPatternCount());
                 put("logSetting", getLogSetting() != null ? getLogSetting().toJson() : null);
                 put("createdAt", getCreatedAt());
                 put("updatedAt", getUpdatedAt());
@@ -161,6 +174,7 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
         result = prime * result + ((this.name == null) ? 0 : this.name.hashCode());
         result = prime * result + ((this.description == null) ? 0 : this.description.hashCode());
         result = prime * result + ((this.version == null) ? 0 : this.version.hashCode());
+        result = prime * result + ((this.maxPatternCount == null) ? 0 : this.maxPatternCount.hashCode());
         result = prime * result + ((this.logSetting == null) ? 0 : this.logSetting.hashCode());
         result = prime * result + ((this.createdAt == null) ? 0 : this.createdAt.hashCode());
         result = prime * result + ((this.updatedAt == null) ? 0 : this.updatedAt.hashCode());
@@ -195,6 +209,11 @@ public class Namespace implements IModel, Serializable, Comparable<Namespace> {
 		if (version == null) {
 			return other.version == null;
 		} else if (!version.equals(other.version)) {
+			return false;
+		}
+		if (maxPatternCount == null) {
+			return other.maxPatternCount == null;
+		} else if (!maxPatternCount.equals(other.maxPatternCount)) {
 			return false;
 		}
 		if (logSetting == null) {
